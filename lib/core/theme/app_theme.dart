@@ -141,7 +141,7 @@ class AppTheme {
         fillColor: fieldFill,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        hintStyle: textTheme.bodyMedium
+        hintStyle: textTheme.labelSmall
             ?.copyWith(color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
         prefixIconColor: scheme.onSurfaceVariant,
         suffixIconColor: scheme.onSurfaceVariant,
@@ -254,7 +254,8 @@ class AppTheme {
       bodySmall: s(base.bodySmall, 12, FontWeight.w500, h: 1.4, color: muted),
       labelLarge: s(base.labelLarge, 14, FontWeight.w600, h: 1.3),
       labelMedium: s(base.labelMedium, 12, FontWeight.w600, h: 1.3),
-      labelSmall: s(base.labelSmall, 11, FontWeight.w600, h: 1.3, ls: 0.2),
+      labelSmall: s(base.labelSmall, 11, FontWeight.w600,
+          h: 1.3, ls: 0.2, color: muted.withValues(alpha: 0.2)),
     );
   }
 }

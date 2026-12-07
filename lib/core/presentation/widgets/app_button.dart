@@ -1,4 +1,5 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -45,11 +46,7 @@ class AppButton extends StatelessWidget {
           elevation: 0,
         ),
         child: isLoading
-            ? SizedBox(
-                width: 22.w,
-                height: 22.w,
-                child: CircularProgressIndicator(color: fg, strokeWidth: 2.5),
-              )
+            ? SpinKitLoadingWidget(color: fg, size: 20.w)
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

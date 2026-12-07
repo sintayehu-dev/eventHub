@@ -74,7 +74,6 @@ class _SignInScreenState extends State<SignInScreen> {
                   hintText: 'Enter your email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: AppIcons.envelopeSimple,
                   errorText: _errorFor(state, 'email'),
                   onChanged: (v) =>
                       context.read<LoginBloc>().add(LoginEvent.emailChanged(v)),
@@ -85,7 +84,6 @@ class _SignInScreenState extends State<SignInScreen> {
                   hintText: 'Enter your password',
                   controller: _passwordController,
                   obscureText: !state.showPassword,
-                  prefixIcon: AppIcons.lock,
                   errorText: _errorFor(state, 'password'),
                   suffixIcon: IconButton(
                     icon: AppIcon(

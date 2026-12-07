@@ -124,13 +124,19 @@ class AppIcon extends StatelessWidget {
     }
     final name = value as String;
     final suffix = weight == AppIconWeight.regular ? '' : '-${weight.name}';
-    return SvgPicture.asset(
-      'assets/icons/phosphor/${weight.name}/$name$suffix.svg',
-      width: resolvedSize * glyphScale,
-      height: resolvedSize * glyphScale,
-      colorFilter: resolvedColor == null
-          ? null
-          : ColorFilter.mode(resolvedColor, BlendMode.srcIn),
+    return SizedBox(
+      width: resolvedSize,
+      height: resolvedSize,
+      child: Center(
+        child: SvgPicture.asset(
+          'assets/icons/phosphor/${weight.name}/$name$suffix.svg',
+          width: resolvedSize * glyphScale,
+          height: resolvedSize * glyphScale,
+          colorFilter: resolvedColor == null
+              ? null
+              : ColorFilter.mode(resolvedColor, BlendMode.srcIn),
+        ),
+      ),
     );
   }
 }

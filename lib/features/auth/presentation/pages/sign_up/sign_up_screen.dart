@@ -84,7 +84,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   label: 'Full name',
                   hintText: 'Your full name',
                   controller: _fullNameController,
-                  prefixIcon: AppIcons.user,
                   errorText: _errorFor(state, 'fullName'),
                   onChanged: (v) => context
                       .read<RegistrationBloc>()
@@ -96,7 +95,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   hintText: 'Enter your email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: AppIcons.envelopeSimple,
                   errorText: _errorFor(state, 'email'),
                   onChanged: (v) => context
                       .read<RegistrationBloc>()
@@ -108,7 +106,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   hintText: 'Create a password',
                   controller: _passwordController,
                   obscureText: !state.showPassword,
-                  prefixIcon: AppIcons.lock,
                   errorText: _errorFor(state, 'password'),
                   suffixIcon: IconButton(
                     icon: AppIcon(
@@ -125,9 +122,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       .read<RegistrationBloc>()
                       .add(RegistrationEvent.passwordChanged(v)),
                 ),
-                SizedBox(height: 24.h),
-                Text('I want to', style: theme.textTheme.titleSmall),
-                SizedBox(height: 10.h),
+                SizedBox(height: 18.h),
+                Text('I want to', style: theme.textTheme.labelMedium),
+                SizedBox(height: 8.h),
                 Row(
                   children: [
                     Expanded(
@@ -313,7 +310,7 @@ class _RoleCard extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: theme.textTheme.labelLarge?.copyWith(
+              style: theme.textTheme.labelMedium?.copyWith(
                 color: selected ? scheme.onPrimary : scheme.onSurface,
               ),
             ),

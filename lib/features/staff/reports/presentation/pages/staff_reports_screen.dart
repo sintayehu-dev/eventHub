@@ -1,4 +1,5 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -199,13 +200,9 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                           );
                     },
               icon: state.isLoading
-                  ? SizedBox(
-                      width: 20.w,
-                      height: 20.h,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation(colorScheme.primary),
-                      ),
+                  ? SpinKitLoadingWidget(
+                      color: colorScheme.primary,
+                      size: 8.w,
                     )
                   : AppIcon(
                       AppIcons.refresh,
@@ -433,14 +430,9 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     size: 16.sp,
                   ),
                   if (isLoading)
-                    SizedBox(
-                      width: 20.w,
-                      height: 20.h,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 1.5,
-                        valueColor: AlwaysStoppedAnimation(
-                            color.withValues(alpha: 0.7)),
-                      ),
+                    SpinKitLoadingWidget(
+                      color: color.withValues(alpha: 0.7),
+                      size: 8.w,
                     ),
                 ],
               ),

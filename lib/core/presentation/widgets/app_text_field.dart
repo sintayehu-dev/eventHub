@@ -36,6 +36,10 @@ class AppTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final radius = BorderRadius.circular(32);
+    final t = theme.inputDecorationTheme;
+    InputBorder? round(InputBorder? b) =>
+        b is OutlineInputBorder ? b.copyWith(borderRadius: radius) : b;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,22 +47,44 @@ class AppTextField extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: theme.textTheme.titleSmall),
+            Text(label, style: theme.textTheme.labelMedium),
             if (trailingLabel != null) trailingLabel!,
           ],
         ),
         SizedBox(height: 8.h),
-        TextFormField(
-          controller: controller,
-          obscureText: obscureText,
-          keyboardType: keyboardType,
-          onChanged: onChanged,
-          style: theme.textTheme.bodyLarge,
-          decoration: InputDecoration(
-            hintText: hintText,
-            prefixIcon:
-                prefixIcon == null ? null : AppIcon(prefixIcon!, size: 20.sp),
-            suffixIcon: suffixIcon,
+        DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 5,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: TextFormField(
+            controller: controller,
+            obscureText: obscureText,
+            keyboardType: keyboardType,
+            onChanged: onChanged,
+            style: theme.textTheme.bodyLarge,
+            decoration: InputDecoration(
+              fillColor: theme.colorScheme.surface,
+              border: round(t.border),
+              enabledBorder: round(t.enabledBorder),
+              focusedBorder: round(t.focusedBorder),
+              errorBorder: round(t.errorBorder),
+              focusedErrorBorder: round(t.focusedErrorBorder),
+              hintText: hintText,
+              hintStyle: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant
+                    .withValues(alpha: 0.55),
+              ),
+              prefixIcon:
+                  prefixIcon == null ? null : AppIcon(prefixIcon!, size: 20.sp),
+              suffixIcon: suffixIcon,
+            ),
           ),
         ),
         if (errorText != null && errorText!.isNotEmpty)
