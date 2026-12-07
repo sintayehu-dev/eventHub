@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -30,23 +31,23 @@ class StaffShellPage extends StatelessWidget {
           navigationShell: navigationShell,
           items: const [
             CompactBottomNavigationItem(
-              icon: Icons.qr_code_scanner_outlined,
-              activeIcon: Icons.qr_code_scanner,
+              icon: AppIcons.qr,
+              activeIcon: AppIcons.qr,
               label: 'Scan',
             ),
             CompactBottomNavigationItem(
-              icon: Icons.people_outline,
-              activeIcon: Icons.people,
+              icon: AppIcons.users,
+              activeIcon: AppIcons.users,
               label: 'Attendees',
             ),
             CompactBottomNavigationItem(
-              icon: Icons.bar_chart_outlined,
-              activeIcon: Icons.bar_chart,
+              icon: AppIcons.chartBar,
+              activeIcon: AppIcons.chartBar,
               label: 'Reports',
             ),
             CompactBottomNavigationItem(
-              icon: Icons.person_outline,
-              activeIcon: Icons.person,
+              icon: AppIcons.user,
+              activeIcon: AppIcons.user,
               label: 'Profile',
             ),
           ],

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -23,24 +24,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
       title: 'Discover events\nnear you',
       description:
           'From concerts to conferences, find experiences that match your interests.',
-      icon: Icons.explore_rounded,
-      chipIcon: Icons.location_on_rounded,
+      icon: AppIcons.compass,
+      chipIcon: AppIcons.pin,
       chipLabel: 'Addis Ababa',
     ),
     OnboardingItem(
       title: 'Tickets in\nyour pocket',
       description:
           'Buy in seconds and keep every ticket ready to scan, even offline.',
-      icon: Icons.confirmation_number_rounded,
-      chipIcon: Icons.qr_code_2_rounded,
+      icon: AppIcons.ticket,
+      chipIcon: AppIcons.qr,
       chipLabel: 'Scan at the gate',
     ),
     OnboardingItem(
       title: 'Never miss\nthe moment',
       description:
           'Follow the events you love and share unforgettable nights with your people.',
-      icon: Icons.celebration_rounded,
-      chipIcon: Icons.event_available_rounded,
+      icon: AppIcons.celebration,
+      chipIcon: AppIcons.calendarCheck,
       chipLabel: 'Saturday, 8 PM',
     ),
   ];
@@ -106,7 +107,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: EdgeInsets.fromLTRB(24.w, 28.h, 24.w, 24.h),
               child: AppButton(
                 label: _isLast ? 'Get started' : 'Next',
-                icon: Icons.arrow_forward_rounded,
+                icon: AppIcons.arrowRight,
                 onPressed: _isLast ? _finishOnboarding : _nextPage,
               ),
             ),
@@ -217,7 +218,7 @@ class _Illustration extends StatelessWidget {
                           color: AppColors.accent,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(item.icon,
+                        child: AppIcon(item.icon,
                             size: 46.sp, color: AppColors.white),
                       ),
                     ),
@@ -248,7 +249,7 @@ class _Illustration extends StatelessWidget {
                         color: AppColors.white,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(item.chipIcon,
+                      child: AppIcon(item.chipIcon,
                           size: 18.sp, color: AppColors.primary),
                     ),
                     Text(
@@ -282,8 +283,8 @@ class _Illustration extends StatelessWidget {
 class OnboardingItem {
   final String title;
   final String description;
-  final IconData icon;
-  final IconData chipIcon;
+  final Object icon;
+  final Object chipIcon;
   final String chipLabel;
 
   const OnboardingItem({

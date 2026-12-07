@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -138,7 +139,7 @@ class UpcomingEventsSection extends StatelessWidget {
               color: scheme.secondaryContainer,
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.event_busy_rounded,
+            child: AppIcon(AppIcons.calendarEmpty,
                 color: scheme.secondary, size: 34.sp),
           ),
           SizedBox(height: 16.h),

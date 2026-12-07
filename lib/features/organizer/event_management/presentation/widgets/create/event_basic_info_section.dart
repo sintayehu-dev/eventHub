@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/form_section.dart';
@@ -28,7 +29,7 @@ class EventBasicInfoSection extends StatelessWidget {
     return FormSection(
       title: 'Event basics',
       subtitle: 'What is your event about?',
-      icon: Icons.edit_note_rounded,
+      icon: AppIcons.notePencil,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

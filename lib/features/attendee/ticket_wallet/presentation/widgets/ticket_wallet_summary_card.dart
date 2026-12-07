@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
@@ -5,7 +6,7 @@ import 'package:eventhub/core/theme/app_colors.dart';
 class TicketWalletSummaryCard extends StatelessWidget {
   final String title;
   final String value;
-  final IconData icon;
+  final Object icon;
 
   /// Soft background of the card.
   final Color tint;
@@ -38,7 +39,7 @@ class TicketWalletSummaryCard extends StatelessWidget {
               color: AppColors.white,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: AppColors.primary, size: 18.sp),
+            child: AppIcon(icon, color: AppColors.primary, size: 18.sp),
           ),
           SizedBox(height: 14.h),
           Text(

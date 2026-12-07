@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -86,8 +87,8 @@ class ScannerFrameWidget extends StatelessWidget {
                   width: 2,
                 ),
               ),
-              child: Icon(
-                Icons.qr_code_scanner,
+              child: AppIcon(
+                AppIcons.qr,
                 color: theme.colorScheme.primary,
                 size: 40.sp,
               ),

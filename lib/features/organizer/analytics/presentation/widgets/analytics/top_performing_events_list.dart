@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,8 +67,8 @@ class TopPerformingEventsList extends StatelessWidget {
       child: Center(
         child: Column(
           children: [
-            Icon(
-              Icons.event_note,
+            AppIcon(
+              AppIcons.event,
               color: colorScheme.onSurfaceVariant,
               size: 48.sp,
             ),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -136,7 +137,7 @@ class ActiveEventCard extends StatelessWidget {
           colors: [scheme.primaryContainer, scheme.secondaryContainer],
         ),
       ),
-      child: Icon(Icons.celebration_rounded,
+      child: AppIcon(AppIcons.celebration,
           size: 26.sp, color: scheme.primary.withValues(alpha: 0.4)),
     );
   }

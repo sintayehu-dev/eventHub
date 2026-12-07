@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -105,7 +106,7 @@ class OrganizerActiveEventsSection extends StatelessWidget {
                   color: scheme.secondaryContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.event_note_rounded,
+                child: AppIcon(AppIcons.event,
                     color: scheme.secondary, size: 32.sp),
               ),
               SizedBox(height: 16.h),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
@@ -22,7 +23,7 @@ class TicketWalletSummarySection extends StatelessWidget {
             child: TicketWalletSummaryCard(
               title: 'Total',
               value: walletData.totalTickets.toString(),
-              icon: Icons.confirmation_number_rounded,
+              icon: AppIcons.ticket,
               tint: AppColors.sky,
             ),
           ),
@@ -31,7 +32,7 @@ class TicketWalletSummarySection extends StatelessWidget {
             child: TicketWalletSummaryCard(
               title: 'Active',
               value: walletData.activeTickets.toString(),
-              icon: Icons.check_circle_rounded,
+              icon: AppIcons.checkCircle,
               tint: AppColors.mint,
             ),
           ),
@@ -40,7 +41,7 @@ class TicketWalletSummarySection extends StatelessWidget {
             child: TicketWalletSummaryCard(
               title: 'Upcoming',
               value: walletData.upcomingTickets.length.toString(),
-              icon: Icons.schedule_rounded,
+              icon: AppIcons.clock,
               tint: AppColors.peach,
             ),
           ),

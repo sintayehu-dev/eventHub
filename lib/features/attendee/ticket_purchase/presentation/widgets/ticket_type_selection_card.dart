@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
@@ -102,7 +103,7 @@ class TicketTypeSelectionCard extends StatelessWidget {
     final canAdd = quantity < ticketType.availableQuantity;
     final canRemove = quantity > 0;
 
-    Widget stepper(IconData icon, bool enabled, VoidCallback onTap,
+    Widget stepper(Object icon, bool enabled, VoidCallback onTap,
         {required bool filled}) {
       return GestureDetector(
         onTap: enabled ? onTap : null,
@@ -115,7 +116,7 @@ class TicketTypeSelectionCard extends StatelessWidget {
                 ? scheme.secondary
                 : scheme.surfaceContainerHighest,
           ),
-          child: Icon(
+          child: AppIcon(
             icon,
             size: 18.sp,
             color: enabled
@@ -128,7 +129,7 @@ class TicketTypeSelectionCard extends StatelessWidget {
 
     return Row(
       children: [
-        stepper(Icons.remove_rounded, canRemove,
+        stepper(AppIcons.minus, canRemove,
             () => onQuantityChanged(quantity - 1),
             filled: false),
         SizedBox(
@@ -140,7 +141,7 @@ class TicketTypeSelectionCard extends StatelessWidget {
           ),
         ),
         stepper(
-            Icons.add_rounded, canAdd, () => onQuantityChanged(quantity + 1),
+            AppIcons.plus, canAdd, () => onQuantityChanged(quantity + 1),
             filled: true),
       ],
     );

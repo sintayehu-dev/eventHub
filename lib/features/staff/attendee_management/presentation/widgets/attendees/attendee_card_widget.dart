@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/staff/attendee_management/domain/entities/attendee_entity.dart';
@@ -113,7 +114,7 @@ class AttendeeCardWidget extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
+                    AppIcon(
                       _getStatusIcon(attendee.status),
                       color: statusColor,
                       size: 12.sp,
@@ -181,16 +182,16 @@ class AttendeeCardWidget extends StatelessWidget {
     }
   }
 
-  IconData _getStatusIcon(AttendeeStatus status) {
+  Object _getStatusIcon(AttendeeStatus status) {
     switch (status) {
       case AttendeeStatus.checkedIn:
-        return Icons.check_circle;
+        return AppIcons.checkCircle;
       case AttendeeStatus.registered:
-        return Icons.pending;
+        return AppIcons.pending;
       case AttendeeStatus.noShow:
-        return Icons.cancel;
+        return AppIcons.cancel;
       case AttendeeStatus.cancelled:
-        return Icons.block;
+        return AppIcons.prohibit;
     }
   }
 

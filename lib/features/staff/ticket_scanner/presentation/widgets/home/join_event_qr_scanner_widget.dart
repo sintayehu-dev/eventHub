@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,8 +39,8 @@ class JoinEventQRScannerWidget extends StatelessWidget {
                   color: const Color(0xFF8B5CF6).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(8.r),
                 ),
-                child: Icon(
-                  Icons.qr_code_scanner,
+                child: AppIcon(
+                  AppIcons.qr,
                   color: const Color(0xFF8B5CF6),
                   size: 24.sp,
                 ),
@@ -99,8 +100,8 @@ class JoinEventQRScannerWidget extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.qr_code_scanner,
+                  AppIcon(
+                    AppIcons.qr,
                     size: 20.sp,
                   ),
                   SizedBox(width: 8.w),
@@ -200,8 +201,8 @@ class JoinEventQRScannerWidget extends StatelessWidget {
         ),
         title: Row(
           children: [
-            Icon(
-              Icons.check_circle,
+            AppIcon(
+              AppIcons.checkCircle,
               color: Colors.green,
               size: 24.sp,
             ),

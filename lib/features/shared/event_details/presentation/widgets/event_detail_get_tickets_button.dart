@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -59,7 +60,7 @@ class EventDetailGetTicketsButton extends StatelessWidget {
           Expanded(
             child: AppButton(
               label: event.isSoldOut ? 'Sold out' : 'Get tickets',
-              icon: event.isSoldOut ? null : Icons.arrow_forward_rounded,
+              icon: event.isSoldOut ? null : AppIcons.arrowRight,
               variant: AppButtonVariant.accent,
               onPressed: isAvailable
                   ? () => context.pushNamed(

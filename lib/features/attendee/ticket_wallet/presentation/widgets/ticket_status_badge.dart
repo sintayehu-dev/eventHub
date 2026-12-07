@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/attendee/ticket_purchase/domain/entities/ticket_entity.dart';
@@ -14,29 +15,29 @@ class TicketStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     Color statusColor;
     String statusText;
-    IconData statusIcon;
+    Object statusIcon;
 
     switch (status) {
       case TicketStatus.confirmed:
         statusColor = Colors.green;
         statusText = 'Valid Ticket';
-        statusIcon = Icons.check_circle;
+        statusIcon = AppIcons.checkCircle;
         break;
       case TicketStatus.pending:
         statusColor = Colors.orange;
         statusText = 'Pending Confirmation';
-        statusIcon = Icons.pending;
+        statusIcon = AppIcons.pending;
         break;
       case TicketStatus.used:
         statusColor = Colors.blue;
         statusText = 'Already Used';
-        statusIcon = Icons.check_circle_outline;
+        statusIcon = AppIcons.checkCircle;
         break;
       case TicketStatus.cancelled:
       case TicketStatus.refunded:
         statusColor = Colors.red;
         statusText = 'Invalid Ticket';
-        statusIcon = Icons.cancel;
+        statusIcon = AppIcons.cancel;
         break;
     }
 
@@ -50,7 +51,7 @@ class TicketStatusBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
+          AppIcon(
             statusIcon,
             color: statusColor,
             size: 20.sp,

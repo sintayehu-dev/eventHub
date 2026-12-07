@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +24,7 @@ class TicketDetailsActions extends StatelessWidget {
           width: double.infinity,
           child: ElevatedButton.icon(
             onPressed: () => _showQRCode(context),
-            icon: const Icon(Icons.qr_code_rounded),
+            icon: const AppIcon(AppIcons.qr),
             label: const Text('Show QR Code'),
             style: ElevatedButton.styleFrom(
               backgroundColor: colorScheme.secondary,
@@ -39,7 +40,7 @@ class TicketDetailsActions extends StatelessWidget {
           width: double.infinity,
           child: OutlinedButton.icon(
             onPressed: () => _shareTicket(context),
-            icon: const Icon(Icons.share_rounded),
+            icon: const AppIcon(AppIcons.share),
             label: const Text('Share Ticket'),
             style: OutlinedButton.styleFrom(
               foregroundColor: colorScheme.primary,

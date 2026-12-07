@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,7 +36,7 @@ class DiscoverSearchBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.search_rounded,
+            AppIcon(AppIcons.search,
                 color: scheme.onSurfaceVariant, size: 22.sp),
             SizedBox(width: 12.w),
             Expanded(
@@ -71,8 +72,8 @@ class DiscoverSearchBar extends StatelessWidget {
                     );
               },
               behavior: HitTestBehavior.opaque,
-              child: Icon(
-                Icons.close_rounded,
+              child: AppIcon(
+                AppIcons.close,
                 color: scheme.onSurfaceVariant,
                 size: 20.sp,
               ),

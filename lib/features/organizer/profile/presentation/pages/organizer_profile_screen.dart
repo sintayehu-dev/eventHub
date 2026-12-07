@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,7 +52,7 @@ class _OrganizerProfileViewState extends State<OrganizerProfileView> {
         title: Text('Profile', style: theme.textTheme.titleMedium),
         actions: [
           _CircleAction(
-            icon: Icons.edit_outlined,
+            icon: AppIcons.edit,
             onTap: _showEditProfileDialog,
           ),
           SizedBox(width: 10.w),
@@ -59,8 +60,8 @@ class _OrganizerProfileViewState extends State<OrganizerProfileView> {
             builder: (context, appState) {
               return _CircleAction(
                 icon: appState.isDarkMode
-                    ? Icons.light_mode_outlined
-                    : Icons.dark_mode_outlined,
+                    ? AppIcons.sun
+                    : AppIcons.moon,
                 onTap: () => context.read<AppBloc>().add(
                     AppEvent.changeTheme(isDarkMode: !appState.isDarkMode)),
               );
@@ -165,7 +166,7 @@ class _OrganizerProfileViewState extends State<OrganizerProfileView> {
 class _CircleAction extends StatelessWidget {
   const _CircleAction({required this.icon, required this.onTap});
 
-  final IconData icon;
+  final Object icon;
   final VoidCallback onTap;
 
   @override
@@ -180,7 +181,7 @@ class _CircleAction extends StatelessWidget {
           color: scheme.surface,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: scheme.primary, size: 20.sp),
+        child: AppIcon(icon, color: scheme.primary, size: 20.sp),
       ),
     );
   }

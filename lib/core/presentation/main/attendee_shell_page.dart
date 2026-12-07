@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:go_router/go_router.dart';
 import 'package:eventhub/core/widgets/floating_pill_navigation_bar.dart';
 
@@ -19,23 +20,23 @@ class AttendeeShellPage extends StatelessWidget {
         navigationShell: navigationShell,
         items: const [
           PillNavItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
+            icon: AppIcons.home,
+            activeIcon: AppIcons.home,
             label: 'Home',
           ),
           PillNavItem(
-            icon: Icons.search_rounded,
-            activeIcon: Icons.search_rounded,
+            icon: AppIcons.search,
+            activeIcon: AppIcons.search,
             label: 'Explore',
           ),
           PillNavItem(
-            icon: Icons.confirmation_number_outlined,
-            activeIcon: Icons.confirmation_number_rounded,
+            icon: AppIcons.ticket,
+            activeIcon: AppIcons.ticket,
             label: 'Tickets',
           ),
           PillNavItem(
-            icon: Icons.person_outline_rounded,
-            activeIcon: Icons.person_rounded,
+            icon: AppIcons.user,
+            activeIcon: AppIcons.user,
             label: 'Profile',
           ),
         ],

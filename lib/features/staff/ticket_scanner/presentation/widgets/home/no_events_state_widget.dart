@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -41,8 +42,8 @@ class NoEventsStateWidget extends StatelessWidget {
                         color: colorScheme.primaryContainer,
                         borderRadius: BorderRadius.circular(12.r),
                       ),
-                      child: Icon(
-                        Icons.badge,
+                      child: AppIcon(
+                        AppIcons.identificationBadge,
                         color: colorScheme.primary,
                         size: 24.sp,
                       ),
@@ -139,8 +140,8 @@ class NoEventsStateWidget extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            child: Icon(
-                              Icons.event_available,
+                            child: AppIcon(
+                              AppIcons.calendarCheck,
                               color: colorScheme.primary,
                               size: 32.sp,
                             ),
@@ -183,7 +184,7 @@ class NoEventsStateWidget extends StatelessWidget {
                       children: [
                         Expanded(
                           child: _buildActionCard(
-                            icon: Icons.refresh,
+                            icon: AppIcons.refresh,
                             title: 'Refresh',
                             subtitle: 'Check for new assignments',
                             color: colorScheme.primary,
@@ -200,7 +201,7 @@ class NoEventsStateWidget extends StatelessWidget {
                         SizedBox(width: 16.w),
                         Expanded(
                           child: _buildActionCard(
-                            icon: Icons.support_agent,
+                            icon: AppIcons.headset,
                             title: 'Contact',
                             subtitle: 'Reach out to manager',
                             color: colorScheme.tertiary,
@@ -227,8 +228,8 @@ class NoEventsStateWidget extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.info_outline,
+                    AppIcon(
+                      AppIcons.info,
                       color: colorScheme.primary,
                       size: 20.sp,
                     ),
@@ -252,7 +253,7 @@ class NoEventsStateWidget extends StatelessWidget {
   }
 
   Widget _buildActionCard({
-    required IconData icon,
+    required Object icon,
     required String title,
     required String subtitle,
     required Color color,
@@ -289,7 +290,7 @@ class NoEventsStateWidget extends StatelessWidget {
                 color: color.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12.r),
               ),
-              child: Icon(
+              child: AppIcon(
                 icon,
                 color: color,
                 size: 24.sp,
@@ -329,8 +330,8 @@ class NoEventsStateWidget extends StatelessWidget {
         ),
         title: Row(
           children: [
-            Icon(
-              Icons.support_agent,
+            AppIcon(
+              AppIcons.headset,
               color: colorScheme.primary,
               size: 24.sp,
             ),
@@ -356,7 +357,7 @@ class NoEventsStateWidget extends StatelessWidget {
             ),
             SizedBox(height: 16.h),
             _buildContactOption(
-              icon: Icons.email,
+              icon: AppIcons.envelopeSimple,
               title: 'Email Support',
               subtitle: 'support@eventhub.com',
               onTap: () {
@@ -367,7 +368,7 @@ class NoEventsStateWidget extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             _buildContactOption(
-              icon: Icons.phone,
+              icon: AppIcons.phoneCall,
               title: 'Call Manager',
               subtitle: '+1 (555) 123-4567',
               onTap: () {
@@ -378,7 +379,7 @@ class NoEventsStateWidget extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             _buildContactOption(
-              icon: Icons.chat,
+              icon: AppIcons.chatCircle,
               title: 'Live Chat',
               subtitle: 'Available 9 AM - 6 PM',
               onTap: () {
@@ -403,7 +404,7 @@ class NoEventsStateWidget extends StatelessWidget {
   }
 
   Widget _buildContactOption({
-    required IconData icon,
+    required Object icon,
     required String title,
     required String subtitle,
     required VoidCallback onTap,
@@ -425,7 +426,7 @@ class NoEventsStateWidget extends StatelessWidget {
                 color: colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: Icon(
+              child: AppIcon(
                 icon,
                 color: colorScheme.primary,
                 size: 20.sp,
@@ -452,8 +453,8 @@ class NoEventsStateWidget extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
-              Icons.arrow_forward_ios,
+            AppIcon(
+              AppIcons.chevronRight,
               color: colorScheme.onSurfaceVariant,
               size: 16.sp,
             ),

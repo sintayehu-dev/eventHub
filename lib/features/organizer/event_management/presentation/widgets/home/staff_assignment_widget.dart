@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/staff/event_assignment/domain/entities/staff_event_assignment_entity.dart';
@@ -203,8 +204,8 @@ class _StaffAssignmentWidgetState extends State<StaffAssignmentWidget> {
         ),
         child: Column(
           children: [
-            Icon(
-              Icons.people_outline,
+            AppIcon(
+              AppIcons.users,
               size: 32.sp,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -252,8 +253,8 @@ class _StaffAssignmentWidgetState extends State<StaffAssignmentWidget> {
               padding: EdgeInsets.all(16.w),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.people,
+                  AppIcon(
+                    AppIcons.users,
                     color: Theme.of(context).colorScheme.primary,
                     size: 20.sp,
                   ),
@@ -272,10 +273,10 @@ class _StaffAssignmentWidgetState extends State<StaffAssignmentWidget> {
                       ),
                     ),
                   ),
-                  Icon(
+                  AppIcon(
                     _isDropdownOpen
-                        ? Icons.keyboard_arrow_up
-                        : Icons.keyboard_arrow_down,
+                        ? AppIcons.caretUp
+                        : AppIcons.caretDown,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     size: 20.sp,
                   ),
@@ -342,8 +343,8 @@ class _StaffAssignmentWidgetState extends State<StaffAssignmentWidget> {
                 borderRadius: BorderRadius.circular(4.r),
               ),
               child: isSelected
-                  ? Icon(
-                      Icons.check,
+                  ? AppIcon(
+                      AppIcons.check,
                       color: Theme.of(context).colorScheme.onSurface,
                       size: 14.sp,
                     )
@@ -473,7 +474,7 @@ class _StaffAssignmentWidgetState extends State<StaffAssignmentWidget> {
                 isDense: true,
                 dropdownColor:
                     Theme.of(context).colorScheme.surfaceContainerHighest,
-                icon: Icon(Icons.keyboard_arrow_down,
+                icon: AppIcon(AppIcons.caretDown,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     size: 16.sp),
                 items: StaffRole.values.map((r) {
@@ -507,8 +508,8 @@ class _StaffAssignmentWidgetState extends State<StaffAssignmentWidget> {
                     Theme.of(context).colorScheme.error.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(6.r),
               ),
-              child: Icon(
-                Icons.close,
+              child: AppIcon(
+                AppIcons.close,
                 color: Theme.of(context).colorScheme.error,
                 size: 16.sp,
               ),

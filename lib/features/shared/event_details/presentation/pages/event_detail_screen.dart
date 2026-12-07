@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -261,13 +262,13 @@ class EventDetailView extends StatelessWidget {
                   Text(event.title, style: theme.textTheme.headlineMedium),
                   SizedBox(height: 22.h),
                   EventDetailInfoCard(
-                    icon: Icons.calendar_today_rounded,
+                    icon: AppIcons.calendar,
                     title: 'Date & time',
                     subtitle: _formatDateTime(event.dateTime),
                   ),
                   SizedBox(height: 12.h),
                   EventDetailInfoCard(
-                    icon: Icons.location_on_rounded,
+                    icon: AppIcons.pin,
                     title: 'Location',
                     subtitle: event.distance != null
                         ? '${event.location} • ${event.distance!.toStringAsFixed(1)} km away'

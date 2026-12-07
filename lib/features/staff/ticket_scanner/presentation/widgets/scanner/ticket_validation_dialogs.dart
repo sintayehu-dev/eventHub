@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:eventhub/features/staff/ticket_scanner/application/ticket_scanner/bloc/ticket_scanner_bloc.dart';
@@ -35,7 +36,7 @@ class TicketValidationDialogs {
       builder: (dialogContext) => AlertDialog(
         title: const Row(
           children: [
-            Icon(Icons.check_circle, color: Colors.green),
+            AppIcon(AppIcons.checkCircle, color: Colors.green),
             SizedBox(width: 8),
             Text('Valid Ticket'),
           ],
@@ -95,7 +96,7 @@ class TicketValidationDialogs {
       builder: (context) => AlertDialog(
         title: Row(
           children: [
-            Icon(Icons.error, color: Theme.of(context).colorScheme.error),
+            AppIcon(AppIcons.error, color: Theme.of(context).colorScheme.error),
             const SizedBox(width: 8),
             Text(result.status.displayName),
           ],

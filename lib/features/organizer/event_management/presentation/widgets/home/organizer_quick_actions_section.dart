@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +23,7 @@ class OrganizerQuickActionsSection extends StatelessWidget {
             Expanded(
               child: _QuickActionCard(
                 title: 'New event',
-                icon: Icons.add_rounded,
+                icon: AppIcons.plus,
                 tint: AppColors.accent,
                 onTap: () => context.pushNamed(RouteName.createEventScreen),
               ),
@@ -31,7 +32,7 @@ class OrganizerQuickActionsSection extends StatelessWidget {
             Expanded(
               child: _QuickActionCard(
                 title: 'My events',
-                icon: Icons.event_note_rounded,
+                icon: AppIcons.event,
                 tint: AppColors.sky,
                 onTap: () => context.goNamed(RouteName.organizerEvents),
               ),
@@ -40,7 +41,7 @@ class OrganizerQuickActionsSection extends StatelessWidget {
             Expanded(
               child: _QuickActionCard(
                 title: 'Analytics',
-                icon: Icons.insights_rounded,
+                icon: AppIcons.chartLineUp,
                 tint: AppColors.mint,
                 onTap: () => context.goNamed(RouteName.organizerAnalytics),
               ),
@@ -54,7 +55,7 @@ class OrganizerQuickActionsSection extends StatelessWidget {
 
 class _QuickActionCard extends StatelessWidget {
   final String title;
-  final IconData icon;
+  final Object icon;
   final Color tint;
   final VoidCallback onTap;
 
@@ -93,7 +94,7 @@ class _QuickActionCard extends StatelessWidget {
                 color: tint,
                 borderRadius: BorderRadius.circular(18.r),
               ),
-              child: Icon(icon, color: AppColors.primaryDark, size: 24.sp),
+              child: AppIcon(icon, color: AppColors.primaryDark, size: 24.sp),
             ),
             SizedBox(height: 10.h),
             Text(

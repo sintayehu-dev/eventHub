@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
@@ -43,7 +44,7 @@ class _StaffJoinQRScannerView extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.white),
+          icon: const AppIcon(AppIcons.close, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(

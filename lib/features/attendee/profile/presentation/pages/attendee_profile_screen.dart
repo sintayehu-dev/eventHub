@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/confirm_sheet.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -59,7 +60,7 @@ class _AttendeeProfileViewState extends State<AttendeeProfileView> {
         title: Text('Profile', style: theme.textTheme.titleMedium),
         actions: [
           _CircleAction(
-            icon: Icons.edit_outlined,
+            icon: AppIcons.edit,
             onTap: _showEditProfileDialog,
           ),
           SizedBox(width: 10.w),
@@ -67,8 +68,8 @@ class _AttendeeProfileViewState extends State<AttendeeProfileView> {
             builder: (context, appState) {
               return _CircleAction(
                 icon: appState.isDarkMode
-                    ? Icons.light_mode_outlined
-                    : Icons.dark_mode_outlined,
+                    ? AppIcons.sun
+                    : AppIcons.moon,
                 onTap: () => context.read<AppBloc>().add(
                     AppEvent.changeTheme(isDarkMode: !appState.isDarkMode)),
               );
@@ -93,8 +94,8 @@ class _AttendeeProfileViewState extends State<AttendeeProfileView> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.error_outline,
+                  AppIcon(
+                    AppIcons.error,
                     color: colorScheme.error,
                     size: 48.sp,
                   ),
@@ -265,7 +266,7 @@ class _AttendeeProfileViewState extends State<AttendeeProfileView> {
     final confirmed = await showConfirmSheet(
       context,
       confirmLabel: 'Sign out',
-      icon: Icons.logout_rounded,
+      icon: AppIcons.logout,
       destructive: true,
     );
     if (confirmed && context.mounted) {
@@ -287,8 +288,8 @@ class _AttendeeProfileViewState extends State<AttendeeProfileView> {
           ),
           title: Row(
             children: [
-              Icon(
-                Icons.warning_amber_rounded,
+              AppIcon(
+                AppIcons.warning,
                 color: colorScheme.error,
                 size: 28.sp,
               ),
@@ -451,7 +452,7 @@ class _AttendeeProfileViewState extends State<AttendeeProfileView> {
 class _CircleAction extends StatelessWidget {
   const _CircleAction({required this.icon, required this.onTap});
 
-  final IconData icon;
+  final Object icon;
   final VoidCallback onTap;
 
   @override
@@ -466,7 +467,7 @@ class _CircleAction extends StatelessWidget {
           color: scheme.surface,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: scheme.primary, size: 20.sp),
+        child: AppIcon(icon, color: scheme.primary, size: 20.sp),
       ),
     );
   }

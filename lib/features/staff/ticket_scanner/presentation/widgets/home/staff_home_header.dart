@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -47,8 +48,8 @@ class StaffHomeHeader extends StatelessWidget {
               ],
             ),
             PopupMenuButton<String>(
-              icon: Icon(
-                Icons.more_vert,
+              icon: AppIcon(
+                AppIcons.dotsThreeVertical,
                 color: theme.colorScheme.onSurface,
                 size: 24.sp,
               ),
@@ -94,8 +95,8 @@ class StaffHomeHeader extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.event,
+                AppIcon(
+                  AppIcons.event,
                   size: 16.sp,
                   color: theme.colorScheme.onPrimaryContainer,
                 ),

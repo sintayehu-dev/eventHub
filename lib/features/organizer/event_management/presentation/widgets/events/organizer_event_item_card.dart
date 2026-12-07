@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -197,12 +198,12 @@ class OrganizerEventItemCard extends StatelessWidget {
                   SizedBox(height: 8.h),
                   _buildInfoRow(
                       context,
-                      Icons.calendar_today,
+                      AppIcons.calendar,
                       OrganizerEventUtils.formatDateTime(event.dateTime),
                       colorScheme,
                       theme),
                   SizedBox(height: 4.h),
-                  _buildInfoRow(context, Icons.location_on, event.location,
+                  _buildInfoRow(context, AppIcons.pin, event.location,
                       colorScheme, theme),
                   SizedBox(height: 16.h),
                   _buildStats(context, theme, colorScheme, statusColor,
@@ -274,7 +275,7 @@ class OrganizerEventItemCard extends StatelessWidget {
           ),
         ),
         PopupMenuButton<String>(
-          icon: Icon(Icons.more_vert,
+          icon: AppIcon(AppIcons.dotsThreeVertical,
               color: colorScheme.onSurfaceVariant, size: 20.sp),
           color: colorScheme.surface,
           shape:
@@ -299,11 +300,11 @@ class OrganizerEventItemCard extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(BuildContext context, IconData icon, String text,
+  Widget _buildInfoRow(BuildContext context, Object icon, String text,
       ColorScheme colorScheme, ThemeData theme) {
     return Row(
       children: [
-        Icon(icon, color: colorScheme.onSurfaceVariant, size: 14.sp),
+        AppIcon(icon, color: colorScheme.onSurfaceVariant, size: 14.sp),
         SizedBox(width: 6.w),
         Expanded(
           child: Text(
@@ -385,7 +386,7 @@ class OrganizerEventItemCard extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: Icon(Icons.celebration_rounded,
+        child: AppIcon(AppIcons.celebration,
             color: colorScheme.primary.withValues(alpha: 0.4), size: 44.sp),
       ),
     );

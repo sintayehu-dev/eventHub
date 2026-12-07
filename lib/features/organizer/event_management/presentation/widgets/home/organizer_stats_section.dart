@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -71,7 +72,7 @@ class OrganizerStatsSection extends StatelessWidget {
               child: _StatTile(
                 title: 'Active events',
                 value: '${events.length}',
-                icon: Icons.event_rounded,
+                icon: AppIcons.event,
                 tint: AppColors.sky,
               ),
             ),
@@ -80,7 +81,7 @@ class OrganizerStatsSection extends StatelessWidget {
               child: _StatTile(
                 title: 'Tickets sold',
                 value: '$totalTicketsSold',
-                icon: Icons.confirmation_number_rounded,
+                icon: AppIcons.ticket,
                 tint: AppColors.peach,
               ),
             ),
@@ -89,7 +90,7 @@ class OrganizerStatsSection extends StatelessWidget {
               child: _StatTile(
                 title: 'Filled',
                 value: '${avgAttendance.toInt()}%',
-                icon: Icons.people_rounded,
+                icon: AppIcons.users,
                 tint: AppColors.mint,
               ),
             ),
@@ -197,7 +198,7 @@ class _RevenueCard extends StatelessWidget {
                       color: AppColors.accent,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.payments_rounded,
+                    child: AppIcon(AppIcons.money,
                         size: 16.sp, color: AppColors.ink),
                   ),
                   SizedBox(width: 10.w),
@@ -233,7 +234,7 @@ class _RevenueCard extends StatelessWidget {
 class _StatTile extends StatelessWidget {
   final String title;
   final String value;
-  final IconData icon;
+  final Object icon;
   final Color tint;
 
   const _StatTile({
@@ -263,7 +264,7 @@ class _StatTile extends StatelessWidget {
               color: AppColors.white,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: AppColors.primary, size: 18.sp),
+            child: AppIcon(icon, color: AppColors.primary, size: 18.sp),
           ),
           SizedBox(height: 14.h),
           Text(

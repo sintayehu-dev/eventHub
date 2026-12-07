@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/widgets/app_validation_error_widget.dart';
@@ -22,7 +23,7 @@ class AppTextField extends StatelessWidget {
   final String label;
   final String hintText;
   final TextEditingController? controller;
-  final IconData? prefixIcon;
+  final Object? prefixIcon;
   final Widget? suffixIcon;
   final bool obscureText;
   final TextInputType? keyboardType;
@@ -56,7 +57,7 @@ class AppTextField extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hintText,
             prefixIcon:
-                prefixIcon == null ? null : Icon(prefixIcon, size: 20.sp),
+                prefixIcon == null ? null : AppIcon(prefixIcon!, size: 20.sp),
             suffixIcon: suffixIcon,
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/form_section.dart';
 
@@ -16,7 +17,7 @@ class EventCapacitySection extends StatelessWidget {
     return FormSection(
       title: 'Capacity',
       subtitle: 'The venue limit across all ticket types',
-      icon: Icons.people_alt_rounded,
+      icon: AppIcons.usersThree,
       child: TextFormField(
         controller: capacityController,
         style: theme.textTheme.bodyLarge,

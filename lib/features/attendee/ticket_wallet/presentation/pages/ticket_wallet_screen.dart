@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -67,8 +68,8 @@ class _TicketWalletScreenContentState extends State<_TicketWalletScreenContent>
                       color: colorScheme.surface,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      Icons.refresh_rounded,
+                    child: AppIcon(
+                      AppIcons.refresh,
                       color: colorScheme.primary,
                       size: 22.sp,
                     ),

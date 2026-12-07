@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -169,8 +170,8 @@ class _EditProfileViewState extends State<EditProfileView> {
             backgroundColor: colorScheme.primaryContainer,
             backgroundImage: _getProfileImage(),
             child: _getProfileImage() == null
-                ? Icon(
-                    Icons.person,
+                ? AppIcon(
+                    AppIcons.user,
                     size: 60.sp,
                     color: colorScheme.onPrimaryContainer,
                   )
@@ -191,8 +192,8 @@ class _EditProfileViewState extends State<EditProfileView> {
                     width: 2,
                   ),
                 ),
-                child: Icon(
-                  Icons.camera_alt,
+                child: AppIcon(
+                  AppIcons.camera,
                   color: colorScheme.onPrimary,
                   size: 16.sp,
                 ),

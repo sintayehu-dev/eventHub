@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -90,7 +91,7 @@ class FeaturedEventCard extends StatelessWidget {
                 SizedBox(height: 10.h),
                 Row(
                   children: [
-                    Icon(Icons.calendar_today_rounded,
+                    AppIcon(AppIcons.calendar,
                         size: 14.sp,
                         color: AppColors.white.withValues(alpha: 0.75)),
                     SizedBox(width: 6.w),
@@ -101,7 +102,7 @@ class FeaturedEventCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 14.w),
-                    Icon(Icons.location_on_rounded,
+                    AppIcon(AppIcons.pin,
                         size: 14.sp,
                         color: AppColors.white.withValues(alpha: 0.75)),
                     SizedBox(width: 4.w),

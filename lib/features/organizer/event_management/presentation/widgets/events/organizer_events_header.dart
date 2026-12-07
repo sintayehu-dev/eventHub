@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -32,7 +33,7 @@ class OrganizerEventsHeader extends StatelessWidget {
               ],
             ),
             child:
-                Icon(Icons.add_rounded, color: scheme.onSecondary, size: 24.sp),
+                AppIcon(AppIcons.plus, color: scheme.onSecondary, size: 24.sp),
           ),
         ),
       ],

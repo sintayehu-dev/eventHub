@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -91,7 +92,7 @@ class DiscoverEventCard extends StatelessWidget {
                   SizedBox(height: 6.h),
                   Row(
                     children: [
-                      Icon(Icons.location_on_rounded,
+                      AppIcon(AppIcons.pin,
                           size: 14.sp, color: scheme.onSurfaceVariant),
                       SizedBox(width: 4.w),
                       Expanded(
@@ -136,7 +137,7 @@ class DiscoverEventCard extends StatelessWidget {
           colors: [scheme.primaryContainer, scheme.secondaryContainer],
         ),
       ),
-      child: Icon(Icons.celebration_rounded,
+      child: AppIcon(AppIcons.celebration,
           size: 32.sp, color: scheme.primary.withValues(alpha: 0.4)),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -96,7 +97,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
         elevation: 0,
         leading: IconButton(
           onPressed: () => context.pop(),
-          icon: Icon(Icons.arrow_back, color: colorScheme.onSurface),
+          icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
         ),
         title: Text(
           'Attendee List',
@@ -117,8 +118,8 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                   borderRadius: BorderRadius.circular(20.r),
                 ),
               ),
-              icon: Icon(
-                Icons.download_outlined,
+              icon: AppIcon(
+                AppIcons.downloadSimple,
                 color: colorScheme.onPrimary,
                 size: 16.sp,
               ),
@@ -159,8 +160,8 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.search,
+          AppIcon(
+            AppIcons.search,
             color: colorScheme.onSurfaceVariant,
             size: 20.sp,
           ),
@@ -387,8 +388,8 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
           
           // Actions Menu
           PopupMenuButton<String>(
-            icon: Icon(
-              Icons.more_vert,
+            icon: AppIcon(
+              AppIcons.dotsThreeVertical,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               size: 20.sp,
             ),
@@ -404,7 +405,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 value: 'view',
                 child: Row(
                   children: [
-                    Icon(Icons.visibility_outlined, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
+                    AppIcon(AppIcons.eye, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
                     SizedBox(width: 8.w),
                     Text('View Profile', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12.sp)),
                   ],
@@ -414,8 +415,8 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 value: 'checkin',
                 child: Row(
                   children: [
-                    Icon(
-                      attendee['isCheckedIn'] ? Icons.check_circle : Icons.check_circle_outline,
+                    AppIcon(
+                      attendee['isCheckedIn'] ? AppIcons.checkCircle : AppIcons.checkCircle,
                       color: attendee['isCheckedIn'] ? AppColors.success : Theme.of(context).colorScheme.onSurfaceVariant,
                       size: 16.sp,
                     ),
@@ -431,7 +432,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 value: 'contact',
                 child: Row(
                   children: [
-                    Icon(Icons.email_outlined, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
+                    AppIcon(AppIcons.envelopeSimple, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
                     SizedBox(width: 8.w),
                     Text('Send Message', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12.sp)),
                   ],
@@ -441,7 +442,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 value: 'refund',
                 child: Row(
                   children: [
-                    Icon(Icons.money_off_outlined, color: Theme.of(context).colorScheme.error, size: 16.sp),
+                    AppIcon(AppIcons.prohibit, color: Theme.of(context).colorScheme.error, size: 16.sp),
                     SizedBox(width: 8.w),
                     Text('Issue Refund', style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12.sp)),
                   ],
@@ -481,11 +482,11 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildExportOption(context, 'CSV Format', Icons.table_chart_outlined),
+            _buildExportOption(context, 'CSV Format', AppIcons.table),
             SizedBox(height: 12.h),
-            _buildExportOption(context, 'PDF Report', Icons.picture_as_pdf_outlined),
+            _buildExportOption(context, 'PDF Report', AppIcons.filePdf),
             SizedBox(height: 12.h),
-            _buildExportOption(context, 'Excel Format', Icons.grid_on_outlined),
+            _buildExportOption(context, 'Excel Format', AppIcons.table),
           ],
         ),
         actions: [
@@ -501,7 +502,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
     );
   }
 
-  Widget _buildExportOption(BuildContext context, String title, IconData icon) {
+  Widget _buildExportOption(BuildContext context, String title, Object icon) {
     return GestureDetector(
       onTap: () {
         context.pop();
@@ -525,7 +526,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
         ),
         child: Row(
           children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
+            AppIcon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
             SizedBox(width: 12.w),
             Text(
               title,

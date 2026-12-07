@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
@@ -22,8 +23,8 @@ class OrganizerHeader extends StatelessWidget {
                 color: AppColors.accent,
                 borderRadius: BorderRadius.circular(14.r),
               ),
-              child: Icon(
-                Icons.confirmation_number_rounded,
+              child: AppIcon(
+                AppIcons.ticket,
                 color: AppColors.white,
                 size: 20.sp,
               ),
@@ -39,8 +40,8 @@ class OrganizerHeader extends StatelessWidget {
             color: scheme.surface,
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            Icons.notifications_none_rounded,
+          child: AppIcon(
+            AppIcons.bell,
             color: scheme.primary,
             size: 22.sp,
           ),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -175,7 +176,7 @@ class _OrganizerEventDetailViewState extends State<OrganizerEventDetailView> {
         backgroundColor: colorScheme.surface,
         leading: IconButton(
           onPressed: () => context.pop(),
-          icon: Icon(Icons.arrow_back, color: colorScheme.onSurface),
+          icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
         ),
         title: Text(
           'Event Details',
@@ -243,32 +244,32 @@ class _OrganizerEventDetailViewState extends State<OrganizerEventDetailView> {
             _buildBottomSheetOption(
               bottomSheetContext,
               'Duplicate Event',
-              Icons.copy_outlined,
+              AppIcons.copy,
               () => _duplicateEvent(context, event),
             ),
             _buildBottomSheetOption(
               bottomSheetContext,
               'Share Event',
-              Icons.share_outlined,
+              AppIcons.share,
               () => _shareEvent(context, event),
             ),
             _buildBottomSheetOption(
               bottomSheetContext,
               'Export Data',
-              Icons.download_outlined,
+              AppIcons.downloadSimple,
               () => _exportData(context, event),
             ),
             _buildBottomSheetOption(
               bottomSheetContext,
               'Event Settings',
-              Icons.settings_outlined,
+              AppIcons.gear,
               () => _eventSettings(context, event),
             ),
             if (event.status != EventStatus.cancelled)
               _buildBottomSheetOption(
                 bottomSheetContext,
                 'Delete Event',
-                Icons.delete_outline,
+                AppIcons.trash,
                 () => _deleteEventFromBottomSheet(
                     context, event, eventManagementBloc),
                 isDestructive: true,
@@ -283,7 +284,7 @@ class _OrganizerEventDetailViewState extends State<OrganizerEventDetailView> {
   Widget _buildBottomSheetOption(
     BuildContext bottomSheetContext,
     String title,
-    IconData icon,
+    Object icon,
     VoidCallback onTap, {
     bool isDestructive = false,
   }) {
@@ -305,7 +306,7 @@ class _OrganizerEventDetailViewState extends State<OrganizerEventDetailView> {
         ),
         child: Row(
           children: [
-            Icon(
+            AppIcon(
               icon,
               color: isDestructive ? colorScheme.error : colorScheme.primary,
               size: 20.sp,

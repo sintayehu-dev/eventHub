@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/confirm_sheet.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,7 +19,7 @@ class OrganizerProfileLogoutCard extends StatelessWidget {
       height: 56.h,
       child: OutlinedButton.icon(
         onPressed: () => _showLogoutDialog(context),
-        icon: Icon(Icons.logout_rounded, size: 20.sp),
+        icon: AppIcon(AppIcons.logout, size: 20.sp),
         label: const Text('Sign out'),
         style: OutlinedButton.styleFrom(
           foregroundColor: colorScheme.error,
@@ -32,7 +33,7 @@ class OrganizerProfileLogoutCard extends StatelessWidget {
     final confirmed = await showConfirmSheet(
       context,
       confirmLabel: 'Sign out',
-      icon: Icons.logout_rounded,
+      icon: AppIcons.logout,
       destructive: true,
     );
     if (confirmed && context.mounted) {

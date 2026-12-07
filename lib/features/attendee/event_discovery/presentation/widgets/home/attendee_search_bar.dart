@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,7 +33,7 @@ class AttendeeSearchBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.search_rounded,
+            AppIcon(AppIcons.search,
                 color: scheme.onSurfaceVariant, size: 22.sp),
             SizedBox(width: 12.w),
             Expanded(
@@ -50,7 +51,7 @@ class AttendeeSearchBar extends StatelessWidget {
                 color: scheme.secondary,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.tune_rounded,
+              child: AppIcon(AppIcons.filter,
                   color: scheme.onSecondary, size: 20.sp),
             ),
           ],

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/utils/password_generator.dart';
@@ -150,8 +151,8 @@ class _StaffCreationWidgetState extends State<StaffCreationWidget> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.add_circle_outline,
+                AppIcon(
+                  AppIcons.plusCircle,
                   color: Theme.of(context).colorScheme.primary,
                   size: 20.sp,
                 ),
@@ -221,8 +222,8 @@ class _StaffCreationWidgetState extends State<StaffCreationWidget> {
                         .withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(6.r),
                   ),
-                  child: Icon(
-                    Icons.close,
+                  child: AppIcon(
+                    AppIcons.close,
                     color: Theme.of(context).colorScheme.error,
                     size: 16.sp,
                   ),
@@ -301,8 +302,8 @@ class _StaffCreationWidgetState extends State<StaffCreationWidget> {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.info_outline,
+                AppIcon(
+                  AppIcons.info,
                   color: Theme.of(context).colorScheme.primary,
                   size: 16.sp,
                 ),
@@ -419,8 +420,8 @@ class _StaffCreationWidgetState extends State<StaffCreationWidget> {
                   _passwordVisibility[index] = !isVisible;
                 });
               },
-              child: Icon(
-                isVisible ? Icons.visibility : Icons.visibility_off,
+              child: AppIcon(
+                isVisible ? AppIcons.eye : AppIcons.eyeSlash,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 20.sp,
               ),

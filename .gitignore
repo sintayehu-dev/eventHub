@@ -108,3 +108,5 @@ macos/build/
 linux/build/
 windows/build/
 web/build/
+# Phosphor icon assets (downloaded locally)
+assets/icons/phosphor/

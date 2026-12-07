@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
@@ -74,7 +75,7 @@ class _StaffDashboardViewState extends State<StaffDashboardView> {
         actions: [
           IconButton(
             onPressed: _refreshStats,
-            icon: const Icon(Icons.refresh),
+            icon: const AppIcon(AppIcons.refresh),
           ),
         ],
       ),
@@ -120,7 +121,7 @@ class _StaffDashboardViewState extends State<StaffDashboardView> {
         onPressed: _startScanning,
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
-        icon: const Icon(Icons.qr_code_scanner),
+        icon: const AppIcon(AppIcons.qr),
         label: const Text('Start Scanning'),
       ),
     );

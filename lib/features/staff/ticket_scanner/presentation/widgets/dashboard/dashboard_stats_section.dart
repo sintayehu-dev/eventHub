@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/features/staff/ticket_scanner/domain/entities/check_in_entity.dart';
 
@@ -32,7 +33,7 @@ class DashboardStatsSection extends StatelessWidget {
                 context,
                 'Total Tickets',
                 stats.totalTickets.toString(),
-                Icons.confirmation_number,
+                AppIcons.ticket,
                 colorScheme.primary,
               ),
             ),
@@ -42,7 +43,7 @@ class DashboardStatsSection extends StatelessWidget {
                 context,
                 'Checked In',
                 stats.checkedIn.toString(),
-                Icons.check_circle,
+                AppIcons.checkCircle,
                 colorScheme.tertiary,
               ),
             ),
@@ -56,7 +57,7 @@ class DashboardStatsSection extends StatelessWidget {
                 context,
                 'Remaining',
                 stats.remaining.toString(),
-                Icons.pending,
+                AppIcons.pending,
                 colorScheme.secondary,
               ),
             ),
@@ -66,7 +67,7 @@ class DashboardStatsSection extends StatelessWidget {
                 context,
                 'Check-in Rate',
                 '${stats.checkInRate.toStringAsFixed(1)}%',
-                Icons.trending_up,
+                AppIcons.trendUp,
                 colorScheme.primary,
               ),
             ),
@@ -82,7 +83,7 @@ class DashboardStatsSection extends StatelessWidget {
     BuildContext context,
     String title,
     String value,
-    IconData icon,
+    Object icon,
     Color color,
   ) {
     final theme = Theme.of(context);
@@ -94,7 +95,7 @@ class DashboardStatsSection extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Icon(icon, color: color, size: 32),
+            AppIcon(icon, color: color, size: 32),
             const SizedBox(height: 8),
             Text(
               value,

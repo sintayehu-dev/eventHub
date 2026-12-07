@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
@@ -156,7 +157,7 @@ class ImagePickerService {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                leading: const Icon(Icons.camera_alt_rounded),
+                leading: const AppIcon(AppIcons.camera),
                 title: Text('Take a Photo', style: GoogleFonts.outfit()),
                 onTap: () async {
                   if (optionSelected) return;
@@ -179,7 +180,7 @@ class ImagePickerService {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.photo_library_rounded),
+                leading: const AppIcon(AppIcons.images),
                 title: Text('Choose from Gallery', style: GoogleFonts.outfit()),
                 onTap: () async {
                   if (optionSelected) return;
@@ -203,7 +204,7 @@ class ImagePickerService {
               ),
               if (currentImagePath != null)
                 ListTile(
-                  leading: const Icon(Icons.delete_outline_rounded,
+                  leading: const AppIcon(AppIcons.trash,
                       color: Colors.red),
                   title: Text('Remove Photo',
                       style: GoogleFonts.outfit(color: Colors.red)),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,7 +20,7 @@ class QuickActionsWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildQuickActionButton(
-          icon: Icons.refresh,
+          icon: AppIcons.refresh,
           label: 'Reset',
           onTap: () {
             context.read<StaffEventAssignmentBloc>().add(
@@ -33,7 +34,7 @@ class QuickActionsWidget extends StatelessWidget {
   }
 
   Widget _buildQuickActionButton({
-    required IconData icon,
+    required Object icon,
     required String label,
     VoidCallback? onTap,
     required ThemeData theme,
@@ -56,7 +57,7 @@ class QuickActionsWidget extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Icon(
+            AppIcon(
               icon,
               color: theme.colorScheme.onSurface
                   .withValues(alpha: onTap != null ? 0.7 : 0.3),

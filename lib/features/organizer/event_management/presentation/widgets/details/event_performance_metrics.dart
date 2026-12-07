@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
@@ -92,7 +93,7 @@ class EventPerformanceMetrics extends StatelessWidget {
               child: _MetricTile(
                 title: 'Remaining',
                 value: '${totalTickets - soldTickets}',
-                icon: Icons.confirmation_number_rounded,
+                icon: AppIcons.ticket,
                 tint: AppColors.sky,
               ),
             ),
@@ -101,7 +102,7 @@ class EventPerformanceMetrics extends StatelessWidget {
               child: _MetricTile(
                 title: 'Revenue',
                 value: '${revenue.toStringAsFixed(0)} Birr',
-                icon: Icons.payments_rounded,
+                icon: AppIcons.money,
                 tint: AppColors.peach,
               ),
             ),
@@ -115,7 +116,7 @@ class EventPerformanceMetrics extends StatelessWidget {
 class _MetricTile extends StatelessWidget {
   final String title;
   final String value;
-  final IconData icon;
+  final Object icon;
   final Color tint;
 
   const _MetricTile({
@@ -145,7 +146,7 @@ class _MetricTile extends StatelessWidget {
               color: AppColors.white,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: AppColors.primary, size: 18.sp),
+            child: AppIcon(icon, color: AppColors.primary, size: 18.sp),
           ),
           SizedBox(height: 14.h),
           FittedBox(

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,7 +13,7 @@ Future<bool> showConfirmSheet(
   String? message,
   required String confirmLabel,
   String? cancelLabel,
-  IconData icon = Icons.help_outline_rounded,
+  Object icon = AppIcons.help,
   bool destructive = false,
 }) async {
   HapticFeedback.selectionClick();
@@ -56,7 +57,7 @@ class _ConfirmSheet extends StatelessWidget {
   final String? message;
   final String confirmLabel;
   final String? cancelLabel;
-  final IconData icon;
+  final Object icon;
   final bool destructive;
 
   @override
@@ -91,8 +92,8 @@ class _ConfirmSheet extends StatelessWidget {
                       color: scheme.surfaceContainerHighest,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      Icons.arrow_back_ios_new_rounded,
+                    child: AppIcon(
+                      AppIcons.caretLeft,
                       size: 16.sp,
                       color: scheme.onSurface,
                     ),
@@ -125,7 +126,7 @@ class _ConfirmSheet extends StatelessWidget {
                 color: accent.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, color: accent, size: 30.sp),
+              child: AppIcon(icon, color: accent, size: 30.sp),
             ),
           ),
           if (title != null) ...[

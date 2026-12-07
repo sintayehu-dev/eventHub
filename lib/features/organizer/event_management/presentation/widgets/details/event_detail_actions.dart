@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/app_button.dart';
@@ -26,7 +27,7 @@ class EventDetailActions extends StatelessWidget {
       children: [
         AppButton(
           label: 'View all attendees',
-          icon: Icons.people_alt_rounded,
+          icon: AppIcons.usersThree,
           variant: AppButtonVariant.accent,
           onPressed: onViewAttendees,
         ),
@@ -38,7 +39,7 @@ class EventDetailActions extends StatelessWidget {
                 height: 52.h,
                 child: OutlinedButton.icon(
                   onPressed: onBroadcast,
-                  icon: Icon(Icons.campaign_outlined, size: 18.sp),
+                  icon: AppIcon(AppIcons.megaphone, size: 18.sp),
                   label: const Text('Broadcast'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: scheme.onSurface,
@@ -53,7 +54,7 @@ class EventDetailActions extends StatelessWidget {
                 height: 52.h,
                 child: OutlinedButton.icon(
                   onPressed: canCancel ? onCancel : null,
-                  icon: Icon(Icons.cancel_outlined, size: 18.sp),
+                  icon: AppIcon(AppIcons.cancel, size: 18.sp),
                   label: const Text('Cancel'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: scheme.error,

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/confirm_sheet.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,8 +61,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
         actions: [
           IconButton(
             onPressed: () => _showEditProfileDialog(),
-            icon: Icon(
-              Icons.edit,
+            icon: AppIcon(
+              AppIcons.edit,
               color: colorScheme.primary,
               size: 24.sp,
             ),
@@ -73,8 +74,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
                   context.read<AppBloc>().add(
                       AppEvent.changeTheme(isDarkMode: !appState.isDarkMode));
                 },
-                icon: Icon(
-                  appState.isDarkMode ? Icons.light_mode : Icons.dark_mode,
+                icon: AppIcon(
+                  appState.isDarkMode ? AppIcons.sun : AppIcons.moon,
                   color: colorScheme.primary,
                   size: 24.sp,
                 ),
@@ -99,8 +100,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.error_outline,
+                  AppIcon(
+                    AppIcons.error,
                     color: colorScheme.error,
                     size: 48.sp,
                   ),
@@ -281,8 +282,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
                               ],
                             ),
                           ),
-                          child: Icon(
-                            Icons.badge_rounded,
+                          child: AppIcon(
+                            AppIcons.identificationBadge,
                             color: colorScheme.onPrimary,
                             size: 28.sp,
                           ),
@@ -297,8 +298,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
                             ],
                           ),
                         ),
-                        child: Icon(
-                          Icons.badge_rounded,
+                        child: AppIcon(
+                          AppIcons.identificationBadge,
                           color: colorScheme.onPrimary,
                           size: 28.sp,
                         ),
@@ -343,8 +344,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.work_rounded,
+                      AppIcon(
+                        AppIcons.briefcase,
                         size: 14.sp,
                         color: colorScheme.primary,
                       ),
@@ -370,20 +371,20 @@ class _StaffProfileViewState extends State<StaffProfileView> {
   Widget _buildMenuCards(ThemeData theme, ColorScheme colorScheme) {
     return Column(
       children: [
-        _buildMenuCard('My Assignments', Icons.assignment_outlined, theme,
+        _buildMenuCard('My Assignments', AppIcons.clipboardText, theme,
             colorScheme, null),
         SizedBox(height: 10.h),
-        _buildMenuCard('Check-in Scanner', Icons.qr_code_scanner_outlined,
+        _buildMenuCard('Check-in Scanner', AppIcons.qr,
             theme, colorScheme, null),
         SizedBox(height: 10.h),
         _buildMenuCard(
-            'Work Schedule', Icons.schedule_outlined, theme, colorScheme, null),
+            'Work Schedule', AppIcons.clock, theme, colorScheme, null),
         SizedBox(height: 10.h),
-        _buildMenuCard('Performance Report', Icons.bar_chart_outlined, theme,
+        _buildMenuCard('Performance Report', AppIcons.chartBar, theme,
             colorScheme, null),
         SizedBox(height: 10.h),
         _buildMenuCard(
-            'Help & Support', Icons.help_outline, theme, colorScheme, null),
+            'Help & Support', AppIcons.help, theme, colorScheme, null),
 
         // Divider for Legal & Info section
         Padding(
@@ -414,20 +415,20 @@ class _StaffProfileViewState extends State<StaffProfileView> {
           ),
         ),
 
-        _buildMenuCard('About Ethio Events', Icons.info_outline, theme,
+        _buildMenuCard('About Ethio Events', AppIcons.info, theme,
             colorScheme, () => context.pushNamed(RouteName.about)),
         SizedBox(height: 10.h),
-        _buildMenuCard('Terms & Conditions', Icons.description_outlined, theme,
+        _buildMenuCard('Terms & Conditions', AppIcons.document, theme,
             colorScheme, () => context.pushNamed(RouteName.terms)),
         SizedBox(height: 10.h),
-        _buildMenuCard('Privacy Policy', Icons.privacy_tip_outlined, theme,
+        _buildMenuCard('Privacy Policy', AppIcons.shield, theme,
             colorScheme, () => context.pushNamed(RouteName.privacyPolicy)),
       ],
     );
   }
 
   Widget _buildMenuCard(
-      String title, IconData icon, ThemeData theme,
+      String title, Object icon, ThemeData theme,
       ColorScheme colorScheme, VoidCallback? onTap) {
     return InkWell(
       onTap: onTap ?? () => _showToBeImplemented(context),
@@ -450,7 +451,7 @@ class _StaffProfileViewState extends State<StaffProfileView> {
                 color: colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: Icon(
+              child: AppIcon(
                 icon,
                 color: colorScheme.primary,
                 size: 18.sp,
@@ -465,8 +466,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
                 ),
               ),
             ),
-            Icon(
-              Icons.chevron_right,
+            AppIcon(
+              AppIcons.chevronRight,
               color: colorScheme.onSurfaceVariant,
               size: 18.sp,
             ),
@@ -497,8 +498,8 @@ class _StaffProfileViewState extends State<StaffProfileView> {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.logout,
+          AppIcon(
+            AppIcons.logout,
             color: colorScheme.error,
             size: 24.sp,
           ),
@@ -583,7 +584,7 @@ class _StaffProfileViewState extends State<StaffProfileView> {
     final confirmed = await showConfirmSheet(
       context,
       confirmLabel: 'Sign out',
-      icon: Icons.logout_rounded,
+      icon: AppIcons.logout,
       destructive: true,
     );
     if (confirmed && context.mounted) {

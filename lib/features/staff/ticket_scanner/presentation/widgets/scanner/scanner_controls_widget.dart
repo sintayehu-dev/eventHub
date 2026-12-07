@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 
 class ScannerControlsWidget extends StatelessWidget {
@@ -41,13 +42,13 @@ class ScannerControlsWidget extends StatelessWidget {
             children: [
               _buildControlButton(
                 context: context,
-                icon: Icons.refresh,
+                icon: AppIcons.refresh,
                 label: 'Reset',
                 onTap: onReset,
               ),
               _buildControlButton(
                 context: context,
-                icon: Icons.dashboard,
+                icon: AppIcons.grid,
                 label: 'Dashboard',
                 onTap: onGoToDashboard,
               ),
@@ -60,7 +61,7 @@ class ScannerControlsWidget extends StatelessWidget {
 
   Widget _buildControlButton({
     required BuildContext context,
-    required IconData icon,
+    required Object icon,
     required String label,
     required VoidCallback onTap,
   }) {
@@ -82,7 +83,7 @@ class ScannerControlsWidget extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Icon(
+            AppIcon(
               icon,
               color: colorScheme.primary,
               size: 24,

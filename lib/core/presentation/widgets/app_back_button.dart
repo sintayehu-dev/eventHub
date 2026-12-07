@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -45,8 +46,8 @@ class AppBackButton extends StatelessWidget {
             ),
           ],
         ),
-        child: Icon(
-          Icons.arrow_back_ios_new_rounded,
+        child: AppIcon(
+          AppIcons.caretLeft,
           color: iconColor ?? theme.colorScheme.onSurface,
           size: size ?? 18.sp,
         ),

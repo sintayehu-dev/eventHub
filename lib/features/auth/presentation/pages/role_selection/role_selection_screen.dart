@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,7 +60,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                   ),
                   SizedBox(height: 32.h),
                   _RoleCard(
-                    icon: Icons.confirmation_number_rounded,
+                    icon: AppIcons.ticket,
                     title: 'Attendee',
                     description:
                         'Discover events, buy tickets and keep them in your wallet.',
@@ -68,7 +69,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                   ),
                   SizedBox(height: 16.h),
                   _RoleCard(
-                    icon: Icons.event_note_rounded,
+                    icon: AppIcons.event,
                     title: 'Organizer',
                     description:
                         'Create events, manage staff and track ticket sales.',
@@ -78,7 +79,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                   const Spacer(),
                   AppButton(
                     label: 'Continue',
-                    icon: Icons.arrow_forward_rounded,
+                    icon: AppIcons.arrowRight,
                     isLoading: state.isLoading,
                     onPressed: _selectedRole == null
                         ? null
@@ -105,7 +106,7 @@ class _RoleCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Object icon;
   final String title;
   final String description;
   final bool selected;
@@ -149,7 +150,7 @@ class _RoleCard extends StatelessWidget {
                 color: selected ? scheme.secondary : scheme.secondaryContainer,
                 borderRadius: BorderRadius.circular(18.r),
               ),
-              child: Icon(
+              child: AppIcon(
                 icon,
                 size: 26.sp,
                 color: selected ? scheme.onSecondary : scheme.secondary,
@@ -192,7 +193,7 @@ class _RoleCard extends StatelessWidget {
                 ),
               ),
               child: selected
-                  ? Icon(Icons.check_rounded,
+                  ? AppIcon(AppIcons.check,
                       size: 16.sp, color: scheme.onSecondary)
                   : null,
             ),

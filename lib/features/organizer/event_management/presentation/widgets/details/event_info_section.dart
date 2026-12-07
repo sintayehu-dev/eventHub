@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/organizer/event_management/domain/entities/event_entity.dart';
@@ -58,21 +59,21 @@ class EventInfoSection extends StatelessWidget {
                 context,
                 'Date & time',
                 _formatDateTime(event.dateTime),
-                Icons.calendar_today_rounded,
+                AppIcons.calendar,
               ),
               SizedBox(height: 16.h),
               _buildInfoRow(
                 context,
                 'Location',
                 event.location,
-                Icons.location_on_rounded,
+                AppIcons.pin,
               ),
               SizedBox(height: 16.h),
               _buildInfoRow(
                 context,
                 'Capacity',
                 '${event.maxCapacity} attendees',
-                Icons.people_rounded,
+                AppIcons.users,
               ),
               if (event.ticketTypes.isNotEmpty) ...[
                 SizedBox(height: 16.h),
@@ -80,7 +81,7 @@ class EventInfoSection extends StatelessWidget {
                   context,
                   'Ticket types',
                   '${event.ticketTypes.length} type${event.ticketTypes.length > 1 ? 's' : ''}',
-                  Icons.confirmation_number_rounded,
+                  AppIcons.ticket,
                 ),
               ],
             ],
@@ -91,7 +92,7 @@ class EventInfoSection extends StatelessWidget {
   }
 
   Widget _buildInfoRow(
-      BuildContext context, String label, String value, IconData icon) {
+      BuildContext context, String label, String value, Object icon) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
@@ -104,7 +105,7 @@ class EventInfoSection extends StatelessWidget {
             color: scheme.secondaryContainer,
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, color: scheme.primary, size: 18.sp),
+          child: AppIcon(icon, color: scheme.primary, size: 18.sp),
         ),
         SizedBox(width: 14.w),
         Expanded(

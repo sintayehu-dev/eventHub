@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/staff/attendee_management/domain/entities/attendee_entity.dart';
@@ -24,8 +25,8 @@ class AttendeesListWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.people_outline,
+            AppIcon(
+              AppIcons.users,
               size: 64.sp,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
             ),

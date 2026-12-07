@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:eventhub/core/widgets/floating_pill_navigation_bar.dart';
@@ -19,23 +20,23 @@ class OrganizerShellPage extends StatelessWidget {
         navigationShell: navigationShell,
         items: const [
           PillNavItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
+            icon: AppIcons.home,
+            activeIcon: AppIcons.home,
             label: 'Home',
           ),
           PillNavItem(
-            icon: Icons.event_outlined,
-            activeIcon: Icons.event_rounded,
+            icon: AppIcons.event,
+            activeIcon: AppIcons.event,
             label: 'Events',
           ),
           PillNavItem(
-            icon: Icons.insights_outlined,
-            activeIcon: Icons.insights_rounded,
+            icon: AppIcons.chartLineUp,
+            activeIcon: AppIcons.chartLineUp,
             label: 'Insights',
           ),
           PillNavItem(
-            icon: Icons.person_outline_rounded,
-            activeIcon: Icons.person_rounded,
+            icon: AppIcons.user,
+            activeIcon: AppIcons.user,
             label: 'Profile',
           ),
         ],

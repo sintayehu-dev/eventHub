@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -187,7 +188,7 @@ class AdaptiveBottomNavigationBar extends StatelessWidget {
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(4.r),
                   ),
-                  child: Icon(
+                  child: AppIcon(
                     isSelected ? item.activeIcon : item.icon,
                     size: dimensions.iconSize,
                     color: isSelected
@@ -258,8 +259,8 @@ class AdaptiveDimensions {
 }
 
 class AdaptiveBottomNavigationItem {
-  final IconData icon;
-  final IconData activeIcon;
+  final Object icon;
+  final Object activeIcon;
   final String label;
   final Widget? badge;
 

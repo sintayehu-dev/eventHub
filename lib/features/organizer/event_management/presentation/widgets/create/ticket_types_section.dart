@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/form_section.dart';
@@ -23,7 +24,7 @@ class TicketTypesSection extends StatelessWidget {
     return FormSection(
       title: 'Tickets',
       subtitle: 'Set a price of 0 for a free ticket',
-      icon: Icons.confirmation_number_rounded,
+      icon: AppIcons.ticket,
       trailing: GestureDetector(
         onTap: onAddTicketType,
         child: Container(
@@ -35,7 +36,7 @@ class TicketTypesSection extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.add_rounded, size: 16.sp, color: scheme.onSecondary),
+              AppIcon(AppIcons.plus, size: 16.sp, color: scheme.onSecondary),
               SizedBox(width: 4.w),
               Text(
                 'Add',
@@ -89,7 +90,7 @@ class TicketTypesSection extends StatelessWidget {
               if (ticketTypes.length > 1)
                 GestureDetector(
                   onTap: () => onRemoveTicketType(index),
-                  child: Icon(Icons.delete_outline_rounded,
+                  child: AppIcon(AppIcons.trash,
                       color: scheme.error, size: 22.sp),
                 ),
             ],

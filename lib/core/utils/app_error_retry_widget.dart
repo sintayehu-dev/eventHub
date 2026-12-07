@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -5,7 +6,7 @@ class AppErrorRetryWidget extends StatelessWidget {
   final String errorMessage;
   final VoidCallback onRetry;
   final String? buttonText;
-  final IconData? icon;
+  final Object? icon;
   final Color? iconColor;
   final Color? textColor;
 
@@ -37,8 +38,8 @@ class AppErrorRetryWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  icon ?? Icons.error_outline,
+                AppIcon(
+                  icon ?? AppIcons.error,
                   color: iconColor ?? colorScheme.error,
                   size: 32.sp,
                 ),
@@ -58,8 +59,8 @@ class AppErrorRetryWidget extends StatelessWidget {
                 SizedBox(height: 16.h),
                 ElevatedButton.icon(
                   onPressed: onRetry,
-                  icon: Icon(
-                    Icons.refresh_rounded,
+                  icon: AppIcon(
+                    AppIcons.refresh,
                     size: 18.sp,
                   ),
                   label: Text(buttonText ?? 'Try Again'),

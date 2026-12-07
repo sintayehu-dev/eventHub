@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,7 +35,7 @@ class AnalyticsKeyMetricsGrid extends StatelessWidget {
                 value: '${analytics.totalRevenue.toStringAsFixed(0)} Birr',
                 change: changes?.revenueChangeFormatted,
                 isPositive: changes?.isRevenuePositive ?? true,
-                icon: Icons.payments_rounded,
+                icon: AppIcons.money,
                 tint: AppColors.sky,
               ),
             ),
@@ -45,7 +46,7 @@ class AnalyticsKeyMetricsGrid extends StatelessWidget {
                 value: '${analytics.totalTicketsSold}',
                 change: changes?.ticketsSoldChangeFormatted,
                 isPositive: changes?.isTicketsSoldPositive ?? true,
-                icon: Icons.confirmation_number_rounded,
+                icon: AppIcons.ticket,
                 tint: AppColors.peach,
               ),
             ),
@@ -61,7 +62,7 @@ class AnalyticsKeyMetricsGrid extends StatelessWidget {
                     '${analytics.averageTicketPrice.toStringAsFixed(2)} Birr',
                 change: changes?.averageTicketPriceChangeFormatted,
                 isPositive: changes?.isAverageTicketPricePositive ?? true,
-                icon: Icons.sell_rounded,
+                icon: AppIcons.tag,
                 tint: AppColors.mint,
               ),
             ),
@@ -72,7 +73,7 @@ class AnalyticsKeyMetricsGrid extends StatelessWidget {
                 value: '${analytics.conversionRate.toStringAsFixed(1)}%',
                 change: changes?.conversionRateChangeFormatted,
                 isPositive: changes?.isConversionRatePositive ?? true,
-                icon: Icons.trending_up_rounded,
+                icon: AppIcons.trendUp,
                 tint: AppColors.peachDeep,
               ),
             ),
@@ -91,7 +92,7 @@ class _MetricCard extends StatelessWidget {
   /// is hidden rather than showing a made-up number.
   final String? change;
   final bool isPositive;
-  final IconData icon;
+  final Object icon;
   final Color tint;
 
   const _MetricCard({
@@ -124,7 +125,7 @@ class _MetricCard extends StatelessWidget {
               color: AppColors.white,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: AppColors.primary, size: 18.sp),
+            child: AppIcon(icon, color: AppColors.primary, size: 18.sp),
           ),
           SizedBox(height: 14.h),
           Text(
@@ -152,10 +153,10 @@ class _MetricCard extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
+                  AppIcon(
                     isPositive
-                        ? Icons.trending_up_rounded
-                        : Icons.trending_down_rounded,
+                        ? AppIcons.trendUp
+                        : AppIcons.trendDown,
                     color: trendColor,
                     size: 14.sp,
                   ),

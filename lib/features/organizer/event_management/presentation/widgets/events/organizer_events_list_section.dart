@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -106,7 +107,7 @@ class _EmptyState extends StatelessWidget {
                   color: colorScheme.secondaryContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.event_note_rounded,
+                child: AppIcon(AppIcons.event,
                     color: colorScheme.secondary, size: 40.sp),
               ),
               SizedBox(height: 20.h),

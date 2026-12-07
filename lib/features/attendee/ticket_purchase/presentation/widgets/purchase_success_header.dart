@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -33,8 +34,8 @@ class PurchaseSuccessHeader extends StatelessWidget {
                 ),
               ],
             ),
-            child: Icon(
-              Icons.check_rounded,
+            child: AppIcon(
+              AppIcons.check,
               color: colorScheme.onSecondary,
               size: 50.sp,
             ),

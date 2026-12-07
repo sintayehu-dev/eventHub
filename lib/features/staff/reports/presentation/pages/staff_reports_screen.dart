@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -206,8 +207,8 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                         valueColor: AlwaysStoppedAnimation(colorScheme.primary),
                       ),
                     )
-                  : Icon(
-                      Icons.refresh,
+                  : AppIcon(
+                      AppIcons.refresh,
                       color: colorScheme.primary,
                       size: 24.sp,
                     ),
@@ -340,7 +341,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     value: '${metrics.totalCheckIns}',
                     change: '+${metrics.todayCheckIns} today',
                     color: const Color(0xFF4ADE80),
-                    icon: Icons.check_circle,
+                    icon: AppIcons.checkCircle,
                     isLoading: state.isLoadingMetrics,
                   ),
                 ),
@@ -351,7 +352,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     value: '${metrics.averageWaitTime.toStringAsFixed(1)} min',
                     change: 'Real-time data',
                     color: const Color(0xFF06B6D4),
-                    icon: Icons.timer,
+                    icon: AppIcons.timer,
                     isLoading: state.isLoadingMetrics,
                   ),
                 ),
@@ -366,7 +367,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     value: metrics.peakHour,
                     change: '${metrics.peakHourCheckIns} entries',
                     color: const Color(0xFFF59E0B),
-                    icon: Icons.trending_up,
+                    icon: AppIcons.trendUp,
                     isLoading: state.isLoadingMetrics,
                   ),
                 ),
@@ -378,7 +379,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     change:
                         '${metrics.checkedInAttendees}/${metrics.totalAttendees}',
                     color: const Color(0xFF8B5CF6),
-                    icon: Icons.analytics,
+                    icon: AppIcons.chartLineUp,
                     isLoading: state.isLoadingMetrics,
                   ),
                 ),
@@ -395,7 +396,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
     required String value,
     required String change,
     required Color color,
-    required IconData icon,
+    required Object icon,
     bool isLoading = false,
   }) {
     final theme = Theme.of(context);
@@ -426,7 +427,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  Icon(
+                  AppIcon(
                     icon,
                     color: color,
                     size: 16.sp,
@@ -584,8 +585,8 @@ class _StaffReportsViewState extends State<StaffReportsView> {
               color: color.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(10.r),
             ),
-            child: Icon(
-              Icons.person,
+            child: AppIcon(
+              AppIcons.user,
               color: color,
               size: 20.sp,
             ),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -15,26 +16,26 @@ class OrganizerProfileMenuItems extends StatelessWidget {
         _MenuGroup(
           title: 'Manage',
           items: [
-            _Entry('My events', Icons.event_outlined,
+            _Entry('My events', AppIcons.event,
                 () => context.goNamed(RouteName.organizerEvents)),
-            _Entry('Create event', Icons.add_circle_outline,
+            _Entry('Create event', AppIcons.plusCircle,
                 () => context.pushNamed(RouteName.createEventScreen)),
-            _Entry('Revenue & analytics', Icons.bar_chart_outlined,
+            _Entry('Revenue & analytics', AppIcons.chartBar,
                 () => context.goNamed(RouteName.organizerAnalytics)),
-            _Entry('Staff management', Icons.people_outline, null),
-            _Entry('Promotion tools', Icons.campaign_outlined, null),
-            _Entry('Help & support', Icons.help_outline, null),
+            _Entry('Staff management', AppIcons.users, null),
+            _Entry('Promotion tools', AppIcons.megaphone, null),
+            _Entry('Help & support', AppIcons.help, null),
           ],
         ),
         SizedBox(height: 20.h),
         _MenuGroup(
           title: 'Legal & information',
           items: [
-            _Entry('About Ethio Events', Icons.info_outline,
+            _Entry('About Ethio Events', AppIcons.info,
                 () => context.pushNamed(RouteName.about)),
-            _Entry('Terms & conditions', Icons.description_outlined,
+            _Entry('Terms & conditions', AppIcons.document,
                 () => context.pushNamed(RouteName.terms)),
-            _Entry('Privacy policy', Icons.privacy_tip_outlined,
+            _Entry('Privacy policy', AppIcons.shield,
                 () => context.pushNamed(RouteName.privacyPolicy)),
           ],
         ),
@@ -45,7 +46,7 @@ class OrganizerProfileMenuItems extends StatelessWidget {
 
 class _Entry {
   final String title;
-  final IconData icon;
+  final Object icon;
   final VoidCallback? onTap;
 
   const _Entry(this.title, this.icon, this.onTap);
@@ -102,7 +103,7 @@ class _MenuGroup extends StatelessWidget {
                               color: scheme.secondaryContainer,
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(items[i].icon,
+                            child: AppIcon(items[i].icon,
                                 color: scheme.primary, size: 19.sp),
                           ),
                           SizedBox(width: 14.w),
@@ -110,7 +111,7 @@ class _MenuGroup extends StatelessWidget {
                             child: Text(items[i].title,
                                 style: theme.textTheme.titleSmall),
                           ),
-                          Icon(Icons.chevron_right_rounded,
+                          AppIcon(AppIcons.chevronRight,
                               color: scheme.onSurfaceVariant, size: 22.sp),
                         ],
                       ),

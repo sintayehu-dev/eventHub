@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/app_button.dart';
@@ -68,7 +69,7 @@ class TicketPurchaseSummary extends StatelessWidget {
           SizedBox(height: 18.h),
           AppButton(
             label: isFree ? 'Get ticket' : 'Continue to payment',
-            icon: Icons.arrow_forward_rounded,
+            icon: AppIcons.arrowRight,
             variant: AppButtonVariant.accent,
             onPressed: onProceed,
           ),

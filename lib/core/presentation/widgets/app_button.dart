@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,7 +18,7 @@ class AppButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String label;
   final bool isLoading;
-  final IconData? icon;
+  final Object? icon;
   final AppButtonVariant variant;
 
   @override
@@ -61,7 +62,7 @@ class AppButton extends StatelessWidget {
                   ),
                   if (icon != null) ...[
                     SizedBox(width: 8.w),
-                    Icon(icon, size: 20.sp),
+                    AppIcon(icon!, size: 20.sp),
                   ],
                 ],
               ),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/section_header.dart';
@@ -15,25 +16,25 @@ class AttendeeCategoriesSection extends StatelessWidget {
   static const _categories = [
     (
       name: 'Music',
-      icon: Icons.music_note_rounded,
+      icon: AppIcons.music,
       category: EventCategory.music,
       tint: AppColors.peach,
     ),
     (
       name: 'Tech',
-      icon: Icons.computer_rounded,
+      icon: AppIcons.tech,
       category: EventCategory.technology,
       tint: AppColors.sky,
     ),
     (
       name: 'Sports',
-      icon: Icons.sports_soccer_rounded,
+      icon: AppIcons.sports,
       category: EventCategory.sports,
       tint: AppColors.mint,
     ),
     (
       name: 'Arts',
-      icon: Icons.palette_rounded,
+      icon: AppIcons.art,
       category: EventCategory.arts,
       tint: AppColors.peachDeep,
     ),
@@ -64,7 +65,7 @@ class AttendeeCategoriesSection extends StatelessWidget {
                           color: c.tint,
                           borderRadius: BorderRadius.circular(22.r),
                         ),
-                        child: Icon(c.icon,
+                        child: AppIcon(c.icon,
                             color: AppColors.primaryDark, size: 28.sp),
                       ),
                       SizedBox(height: 8.h),

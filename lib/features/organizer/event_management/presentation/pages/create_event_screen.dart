@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -249,7 +250,7 @@ class _CreateEventViewState extends State<CreateEventView> {
       ),
       child: AppButton(
         label: 'Create event',
-        icon: Icons.arrow_forward_rounded,
+        icon: AppIcons.arrowRight,
         variant: AppButtonVariant.accent,
         onPressed: () => _createEvent(context),
       ),

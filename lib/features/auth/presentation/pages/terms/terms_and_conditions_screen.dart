@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
@@ -235,8 +236,8 @@ class TermsAndConditionsScreen extends StatelessWidget {
                           ),
                           child: Row(
                             children: [
-                              Icon(
-                                Icons.info_outline,
+                              AppIcon(
+                                AppIcons.info,
                                 color: colorScheme.primary,
                                 size: 24.sp,
                               ),

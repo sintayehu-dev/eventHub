@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -83,7 +84,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   label: 'Full name',
                   hintText: 'Your full name',
                   controller: _fullNameController,
-                  prefixIcon: Icons.person_outline_rounded,
+                  prefixIcon: AppIcons.user,
                   errorText: _errorFor(state, 'fullName'),
                   onChanged: (v) => context
                       .read<RegistrationBloc>()
@@ -95,7 +96,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   hintText: 'Enter your email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: Icons.mail_outline_rounded,
+                  prefixIcon: AppIcons.envelopeSimple,
                   errorText: _errorFor(state, 'email'),
                   onChanged: (v) => context
                       .read<RegistrationBloc>()
@@ -107,13 +108,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   hintText: 'Create a password',
                   controller: _passwordController,
                   obscureText: !state.showPassword,
-                  prefixIcon: Icons.lock_outline_rounded,
+                  prefixIcon: AppIcons.lock,
                   errorText: _errorFor(state, 'password'),
                   suffixIcon: IconButton(
-                    icon: Icon(
+                    icon: AppIcon(
                       state.showPassword
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+                          ? AppIcons.eyeSlash
+                          : AppIcons.eye,
                       size: 20.sp,
                     ),
                     onPressed: () => context
@@ -131,7 +132,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   children: [
                     Expanded(
                       child: _RoleCard(
-                        icon: Icons.confirmation_number_outlined,
+                        icon: AppIcons.ticket,
                         title: 'Attend events',
                         selected: _selectedRole == 'attendee',
                         onTap: () => _selectRole('attendee'),
@@ -140,7 +141,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     SizedBox(width: 12.w),
                     Expanded(
                       child: _RoleCard(
-                        icon: Icons.event_note_outlined,
+                        icon: AppIcons.event,
                         title: 'Organize events',
                         selected: _selectedRole == 'organizer',
                         onTap: () => _selectRole('organizer'),
@@ -268,7 +269,7 @@ class _RoleCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Object icon;
   final String title;
   final bool selected;
   final VoidCallback onTap;
@@ -302,7 +303,7 @@ class _RoleCard extends StatelessWidget {
                     : scheme.secondaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
+              child: AppIcon(
                 icon,
                 size: 20.sp,
                 color: selected ? scheme.onPrimary : scheme.secondary,

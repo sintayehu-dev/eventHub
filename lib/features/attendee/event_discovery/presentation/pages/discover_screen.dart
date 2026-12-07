@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -141,8 +142,8 @@ class _DiscoverEventsList extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.search_off_rounded,
+            AppIcon(
+              AppIcons.search,
               color: colorScheme.primary.withValues(alpha: 0.5),
               size: 64.sp,
             ),

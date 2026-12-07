@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -24,8 +25,8 @@ class AttendeesSearchWidget extends StatelessWidget {
         hintStyle: theme.textTheme.bodyMedium?.copyWith(
           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
         ),
-        prefixIcon: Icon(
-          Icons.search,
+        prefixIcon: AppIcon(
+          AppIcons.search,
           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
         ),
         filled: true,

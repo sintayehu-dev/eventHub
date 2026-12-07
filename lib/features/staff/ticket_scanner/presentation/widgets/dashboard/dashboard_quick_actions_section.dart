@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 
 class DashboardQuickActionsSection extends StatelessWidget {
@@ -33,7 +34,7 @@ class DashboardQuickActionsSection extends StatelessWidget {
                 context,
                 'Start Scanning',
                 'Scan QR codes to check in attendees',
-                Icons.qr_code_scanner,
+                AppIcons.qr,
                 colorScheme.primary,
                 onStartScanning,
               ),
@@ -44,7 +45,7 @@ class DashboardQuickActionsSection extends StatelessWidget {
                 context,
                 'View Reports',
                 'See detailed check-in reports',
-                Icons.analytics,
+                AppIcons.chartLineUp,
                 colorScheme.tertiary,
                 onViewReports,
               ),
@@ -59,7 +60,7 @@ class DashboardQuickActionsSection extends StatelessWidget {
     BuildContext context,
     String title,
     String description,
-    IconData icon,
+    Object icon,
     Color color,
     VoidCallback onTap,
   ) {
@@ -75,7 +76,7 @@ class DashboardQuickActionsSection extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Icon(icon, color: color, size: 40),
+              AppIcon(icon, color: color, size: 40),
               const SizedBox(height: 12),
               Text(
                 title,

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/form_section.dart';
@@ -42,7 +43,7 @@ class EventLocationDateTimeSection extends StatelessWidget {
     return FormSection(
       title: 'When & where',
       subtitle: 'Date, time and venue',
-      icon: Icons.place_rounded,
+      icon: AppIcons.pin,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -52,7 +53,7 @@ class EventLocationDateTimeSection extends StatelessWidget {
             style: theme.textTheme.bodyLarge,
             decoration: InputDecoration(
               hintText: 'Venue or address',
-              prefixIcon: Icon(Icons.location_on_outlined, size: 20.sp),
+              prefixIcon: AppIcon(AppIcons.pin, size: 20.sp),
             ),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
@@ -67,7 +68,7 @@ class EventLocationDateTimeSection extends StatelessWidget {
             children: [
               Expanded(
                 child: _PickerTile(
-                  icon: Icons.calendar_today_rounded,
+                  icon: AppIcons.calendar,
                   placeholder: 'Select date',
                   value: selectedDate == null
                       ? null
@@ -78,7 +79,7 @@ class EventLocationDateTimeSection extends StatelessWidget {
               SizedBox(width: 12.w),
               Expanded(
                 child: _PickerTile(
-                  icon: Icons.schedule_rounded,
+                  icon: AppIcons.clock,
                   placeholder: 'Select time',
                   value: selectedTime?.format(context),
                   onTap: onSelectTime,
@@ -109,7 +110,7 @@ class _PickerTile extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Object icon;
   final String placeholder;
   final String? value;
   final VoidCallback onTap;
@@ -132,7 +133,7 @@ class _PickerTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(icon,
+            AppIcon(icon,
                 size: 18.sp,
                 color: filled ? scheme.primary : scheme.onSurfaceVariant),
             SizedBox(width: 10.w),

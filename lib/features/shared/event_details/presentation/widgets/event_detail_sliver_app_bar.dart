@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -26,17 +27,17 @@ class EventDetailSliverAppBar extends StatelessWidget {
       leading: Padding(
         padding: EdgeInsets.only(left: 20.w),
         child: _RoundAction(
-          icon: Icons.arrow_back_ios_new_rounded,
+          icon: AppIcons.caretLeft,
           onTap: () => context.pop(),
         ),
       ),
       actions: [
-        _RoundAction(icon: Icons.share_outlined, onTap: () {}),
+        _RoundAction(icon: AppIcons.share, onTap: () {}),
         SizedBox(width: 10.w),
         _RoundAction(
           icon: event.isFavorite == true
-              ? Icons.favorite_rounded
-              : Icons.favorite_border_rounded,
+              ? AppIcons.heart
+              : AppIcons.heart,
           iconColor: event.isFavorite == true ? scheme.error : null,
           onTap: () {},
         ),
@@ -78,8 +79,8 @@ class EventDetailSliverAppBar extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: AppColors.heroGradient),
       child: Center(
-        child: Icon(
-          Icons.celebration_rounded,
+        child: AppIcon(
+          AppIcons.celebration,
           size: 72.sp,
           color: AppColors.white.withValues(alpha: 0.35),
         ),
@@ -95,7 +96,7 @@ class _RoundAction extends StatelessWidget {
     this.iconColor,
   });
 
-  final IconData icon;
+  final Object icon;
   final VoidCallback onTap;
   final Color? iconColor;
 
@@ -113,7 +114,7 @@ class _RoundAction extends StatelessWidget {
             color: scheme.surface,
             shape: BoxShape.circle,
           ),
-          child: Icon(
+          child: AppIcon(
             icon,
             size: 18.sp,
             color: iconColor ?? scheme.onSurface,

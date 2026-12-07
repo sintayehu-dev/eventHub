@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/features/staff/ticket_scanner/application/ticket_scanner/bloc/ticket_scanner_bloc.dart';
 
@@ -19,7 +20,7 @@ class ScannerStatusIndicatorWidget extends StatelessWidget {
     String statusText;
 
     if (state.hasError) {
-      icon = Icon(Icons.error, color: colorScheme.error, size: 16);
+      icon = AppIcon(AppIcons.error, color: colorScheme.error, size: 16);
       statusText = 'Error occurred';
     } else if (state.isLoading) {
       icon = SizedBox(
@@ -52,19 +53,19 @@ class ScannerStatusIndicatorWidget extends StatelessWidget {
       );
       statusText = 'Checking in...';
     } else if (state.isTicketValidated) {
-      icon = const Icon(Icons.check_circle, color: Colors.green, size: 16);
+      icon = const AppIcon(AppIcons.checkCircle, color: Colors.green, size: 16);
       statusText = 'Ticket validated';
     } else if (state.isCheckInSuccessful) {
-      icon = const Icon(Icons.check_circle, color: Colors.green, size: 16);
+      icon = const AppIcon(AppIcons.checkCircle, color: Colors.green, size: 16);
       statusText = 'Check-in successful';
     } else if (state.isCheckInFailed) {
-      icon = Icon(Icons.error, color: colorScheme.error, size: 16);
+      icon = AppIcon(AppIcons.error, color: colorScheme.error, size: 16);
       statusText = 'Check-in failed';
     } else if (state.isScanning) {
-      icon = const Icon(Icons.qr_code_scanner, color: Colors.green, size: 16);
+      icon = const AppIcon(AppIcons.qr, color: Colors.green, size: 16);
       statusText = 'Scanning for QR codes';
     } else {
-      icon = Icon(Icons.qr_code_scanner, color: colorScheme.primary, size: 16);
+      icon = AppIcon(AppIcons.qr, color: colorScheme.primary, size: 16);
       statusText = 'Ready to scan';
     }
 

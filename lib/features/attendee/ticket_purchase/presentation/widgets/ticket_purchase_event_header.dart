@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/attendee/event_discovery/domain/entities/event_discovery_entity.dart';
@@ -58,7 +59,7 @@ class TicketPurchaseEventHeader extends StatelessWidget {
                 SizedBox(height: 6.h),
                 Row(
                   children: [
-                    Icon(Icons.calendar_today_rounded,
+                    AppIcon(AppIcons.calendar,
                         size: 13.sp, color: scheme.secondary),
                     SizedBox(width: 6.w),
                     Text(
@@ -70,7 +71,7 @@ class TicketPurchaseEventHeader extends StatelessWidget {
                 SizedBox(height: 2.h),
                 Row(
                   children: [
-                    Icon(Icons.location_on_rounded,
+                    AppIcon(AppIcons.pin,
                         size: 14.sp, color: scheme.secondary),
                     SizedBox(width: 5.w),
                     Expanded(
@@ -96,8 +97,8 @@ class TicketPurchaseEventHeader extends StatelessWidget {
       width: 76.w,
       height: 76.w,
       color: scheme.primaryContainer,
-      child: Icon(
-        Icons.celebration_rounded,
+      child: AppIcon(
+        AppIcons.celebration,
         color: scheme.primary.withValues(alpha: 0.5),
         size: 28.sp,
       ),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/attendee/ticket_purchase/domain/entities/ticket_entity.dart';
@@ -60,7 +61,7 @@ class PaymentMethodSelector extends StatelessWidget {
                           isSelected ? FontWeight.bold : FontWeight.normal,
                     ),
                   ),
-                  secondary: Icon(
+                  secondary: AppIcon(
                     _getPaymentIcon(method),
                     color: isSelected
                         ? colorScheme.onSurface
@@ -85,12 +86,12 @@ class PaymentMethodSelector extends StatelessWidget {
     );
   }
 
-  IconData _getPaymentIcon(PaymentMethod method) {
+  Object _getPaymentIcon(PaymentMethod method) {
     switch (method) {
       case PaymentMethod.chapa:
-        return Icons.account_balance_wallet_outlined;
+        return AppIcons.wallet;
       case PaymentMethod.telebirr:
-        return Icons.phone_android;
+        return AppIcons.phone;
     }
   }
 }

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 
 class EditEventHeader extends StatelessWidget {
@@ -22,7 +23,7 @@ class EditEventHeader extends StatelessWidget {
       elevation: 0,
       leading: IconButton(
         onPressed: onBack,
-        icon: Icon(Icons.arrow_back, color: colorScheme.onSurface),
+        icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
       ),
       title: Text(
         'Edit Event',

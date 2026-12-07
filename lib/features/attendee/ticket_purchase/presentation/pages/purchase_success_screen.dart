@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:eventhub/core/router/route_name.dart';
@@ -66,7 +67,7 @@ class PurchaseSuccessScreen extends StatelessWidget {
         children: [
           AppButton(
             label: 'View my tickets',
-            icon: Icons.arrow_forward_rounded,
+            icon: AppIcons.arrowRight,
             variant: AppButtonVariant.accent,
             onPressed: () => context.goNamed(RouteName.ticketWallet),
           ),

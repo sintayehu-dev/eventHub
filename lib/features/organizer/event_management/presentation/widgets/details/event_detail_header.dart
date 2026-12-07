@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -33,16 +34,16 @@ class EventDetailHeader extends StatelessWidget {
       leading: Padding(
         padding: EdgeInsets.only(left: 20.w),
         child: _RoundAction(
-          icon: Icons.arrow_back_ios_new_rounded,
+          icon: AppIcons.caretLeft,
           onTap: () => context.pop(),
         ),
       ),
       actions: [
         if (event.status.isEditable) ...[
-          _RoundAction(icon: Icons.edit_outlined, onTap: onEdit),
+          _RoundAction(icon: AppIcons.edit, onTap: onEdit),
           SizedBox(width: 10.w),
         ],
-        _RoundAction(icon: Icons.more_horiz_rounded, onTap: onMore),
+        _RoundAction(icon: AppIcons.dotsThree, onTap: onMore),
         SizedBox(width: 20.w),
       ],
       flexibleSpace: FlexibleSpaceBar(
@@ -116,8 +117,8 @@ class EventDetailHeader extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: AppColors.heroGradient),
       child: Center(
-        child: Icon(
-          Icons.celebration_rounded,
+        child: AppIcon(
+          AppIcons.celebration,
           size: 72.sp,
           color: AppColors.white.withValues(alpha: 0.3),
         ),
@@ -142,7 +143,7 @@ class EventDetailHeader extends StatelessWidget {
 class _RoundAction extends StatelessWidget {
   const _RoundAction({required this.icon, required this.onTap});
 
-  final IconData icon;
+  final Object icon;
   final VoidCallback onTap;
 
   @override
@@ -158,7 +159,7 @@ class _RoundAction extends StatelessWidget {
             color: scheme.surface,
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, size: 18.sp, color: scheme.onSurface),
+          child: AppIcon(icon, size: 18.sp, color: scheme.onSurface),
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
@@ -20,7 +21,7 @@ class EventBannerSection extends StatelessWidget {
     return FormSection(
       title: 'Cover image',
       subtitle: 'A good photo gets more people to open your event',
-      icon: Icons.image_rounded,
+      icon: AppIcons.image,
       child: _buildImagePicker(context),
     );
   }
@@ -47,12 +48,12 @@ class EventBannerSection extends StatelessWidget {
                       child: Row(
                         children: [
                           _RoundButton(
-                            icon: Icons.edit_rounded,
+                            icon: AppIcons.edit,
                             onTap: () => _selectImage(context),
                           ),
                           SizedBox(width: 8.w),
                           _RoundButton(
-                            icon: Icons.close_rounded,
+                            icon: AppIcons.close,
                             onTap: () => onImageSelected(null),
                           ),
                         ],
@@ -79,7 +80,7 @@ class EventBannerSection extends StatelessWidget {
                           color: scheme.secondary,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Icons.add_photo_alternate_rounded,
+                        child: AppIcon(AppIcons.image,
                             color: scheme.onSecondary, size: 26.sp),
                       ),
                       SizedBox(height: 12.h),
@@ -117,7 +118,7 @@ class EventBannerSection extends StatelessWidget {
 class _RoundButton extends StatelessWidget {
   const _RoundButton({required this.icon, required this.onTap});
 
-  final IconData icon;
+  final Object icon;
   final VoidCallback onTap;
 
   @override
@@ -132,7 +133,7 @@ class _RoundButton extends StatelessWidget {
           color: scheme.surface,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, size: 18.sp, color: scheme.onSurface),
+        child: AppIcon(icon, size: 18.sp, color: scheme.onSurface),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/features/staff/ticket_scanner/domain/entities/check_in_entity.dart';
 
@@ -56,8 +57,8 @@ class DashboardRecentCheckinsSection extends StatelessWidget {
         child: Center(
           child: Column(
             children: [
-              Icon(
-                Icons.qr_code_scanner,
+              AppIcon(
+                AppIcons.qr,
                 size: 48,
                 color: colorScheme.onSurface.withValues(alpha: 0.5),
               ),
@@ -101,8 +102,8 @@ class DashboardRecentCheckinsSection extends StatelessWidget {
                 color: colorScheme.tertiary.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                Icons.check_circle,
+              child: AppIcon(
+                AppIcons.checkCircle,
                 color: colorScheme.tertiary,
                 size: 24,
               ),

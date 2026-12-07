@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -114,7 +115,7 @@ class AttendeeEventCard extends StatelessWidget {
                   SizedBox(height: 8.h),
                   Row(
                     children: [
-                      Icon(Icons.location_on_rounded,
+                      AppIcon(AppIcons.pin,
                           size: 16.sp, color: scheme.secondary),
                       SizedBox(width: 4.w),
                       Expanded(
@@ -152,7 +153,7 @@ class AttendeeEventCard extends StatelessWidget {
           colors: [scheme.primaryContainer, scheme.secondaryContainer],
         ),
       ),
-      child: Icon(Icons.celebration_rounded,
+      child: AppIcon(AppIcons.celebration,
           size: 44.sp, color: scheme.primary.withValues(alpha: 0.4)),
     );
   }

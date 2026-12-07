@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/attendee/ticket_purchase/domain/entities/ticket_entity.dart';
@@ -35,8 +36,8 @@ class TicketDetailsScreen extends StatelessWidget {
                       color: colorScheme.surface,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      Icons.close_rounded,
+                    child: AppIcon(
+                      AppIcons.close,
                       color: colorScheme.onSurface,
                       size: 20.sp,
                     ),

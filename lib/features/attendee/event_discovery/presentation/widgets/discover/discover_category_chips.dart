@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -64,7 +65,7 @@ class DiscoverCategoryChips extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
+                    AppIcon(
                       _getCategoryIcon(name),
                       color: isSelected ? scheme.onPrimary : scheme.primary,
                       size: 16.sp,
@@ -86,18 +87,18 @@ class DiscoverCategoryChips extends StatelessWidget {
     );
   }
 
-  IconData _getCategoryIcon(String category) {
+  Object _getCategoryIcon(String category) {
     switch (category) {
       case 'Music':
-        return Icons.music_note_rounded;
+        return AppIcons.music;
       case 'Tech':
-        return Icons.computer_rounded;
+        return AppIcons.tech;
       case 'Arts':
-        return Icons.palette_rounded;
+        return AppIcons.art;
       case 'Sports':
-        return Icons.sports_soccer_rounded;
+        return AppIcons.sports;
       default:
-        return Icons.grid_view_rounded;
+        return AppIcons.grid;
     }
   }
 }

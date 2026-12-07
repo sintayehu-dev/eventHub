@@ -1,8 +1,9 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EventDetailInfoCard extends StatelessWidget {
-  final IconData icon;
+  final Object icon;
   final String title;
   final String subtitle;
 
@@ -40,7 +41,7 @@ class EventDetailInfoCard extends StatelessWidget {
               color: scheme.secondaryContainer,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: scheme.primary, size: 20.sp),
+            child: AppIcon(icon, color: scheme.primary, size: 20.sp),
           ),
           SizedBox(width: 14.w),
           Expanded(

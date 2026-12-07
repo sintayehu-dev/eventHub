@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -73,7 +74,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   hintText: 'Enter your email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: Icons.mail_outline_rounded,
+                  prefixIcon: AppIcons.envelopeSimple,
                   errorText: _errorFor(state, 'email'),
                   onChanged: (v) =>
                       context.read<LoginBloc>().add(LoginEvent.emailChanged(v)),
@@ -84,13 +85,13 @@ class _SignInScreenState extends State<SignInScreen> {
                   hintText: 'Enter your password',
                   controller: _passwordController,
                   obscureText: !state.showPassword,
-                  prefixIcon: Icons.lock_outline_rounded,
+                  prefixIcon: AppIcons.lock,
                   errorText: _errorFor(state, 'password'),
                   suffixIcon: IconButton(
-                    icon: Icon(
+                    icon: AppIcon(
                       state.showPassword
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+                          ? AppIcons.eyeSlash
+                          : AppIcons.eye,
                       size: 20.sp,
                     ),
                     onPressed: () => context

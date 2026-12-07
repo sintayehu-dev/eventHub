@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -255,8 +256,8 @@ class _Logo extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Icon(
-                  Icons.confirmation_number_rounded,
+                AppIcon(
+                  AppIcons.ticket,
                   size: 50.sp,
                   color: AppColors.white,
                 ),

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/staff/attendee_management/domain/entities/attendee_entity.dart';
@@ -22,7 +23,7 @@ class AttendeesStatsWidget extends StatelessWidget {
             title: 'Checked In',
             value: stats.checkedIn.toString(),
             color: Colors.green,
-            icon: Icons.check_circle,
+            icon: AppIcons.checkCircle,
             theme: theme,
           ),
         ),
@@ -32,7 +33,7 @@ class AttendeesStatsWidget extends StatelessWidget {
             title: 'Registered',
             value: (stats.totalRegistered - stats.checkedIn).toString(),
             color: Colors.orange,
-            icon: Icons.pending,
+            icon: AppIcons.pending,
             theme: theme,
           ),
         ),
@@ -42,7 +43,7 @@ class AttendeesStatsWidget extends StatelessWidget {
             title: 'Total',
             value: stats.totalRegistered.toString(),
             color: colorScheme.primary,
-            icon: Icons.people,
+            icon: AppIcons.users,
             theme: theme,
           ),
         ),
@@ -54,7 +55,7 @@ class AttendeesStatsWidget extends StatelessWidget {
     required String title,
     required String value,
     required Color color,
-    required IconData icon,
+    required Object icon,
     required ThemeData theme,
   }) {
     return Container(
@@ -69,7 +70,7 @@ class AttendeesStatsWidget extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(
+          AppIcon(
             icon,
             color: color,
             size: 24.sp,

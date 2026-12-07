@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -91,7 +92,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
         elevation: 0,
         leading: IconButton(
           onPressed: () => context.pop(),
-          icon: Icon(Icons.arrow_back, color: colorScheme.onSurface),
+          icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
         ),
         title: Text(
           'Event Attendees',
@@ -103,11 +104,11 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
         actions: [
           IconButton(
             onPressed: _exportAttendeeList,
-            icon: Icon(Icons.download_outlined, color: colorScheme.onSurface),
+            icon: AppIcon(AppIcons.downloadSimple, color: colorScheme.onSurface),
           ),
           IconButton(
             onPressed: _showMoreOptions,
-            icon: Icon(Icons.more_vert, color: colorScheme.onSurface),
+            icon: AppIcon(AppIcons.dotsThreeVertical, color: colorScheme.onSurface),
           ),
         ],
       ),
@@ -264,8 +265,8 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.search,
+                AppIcon(
+                  AppIcons.search,
                   color: colorScheme.onSurfaceVariant,
                   size: 20.sp,
                 ),
@@ -503,8 +504,8 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
               
               // Actions
               PopupMenuButton<String>(
-                icon: Icon(
-                  Icons.more_vert,
+                icon: AppIcon(
+                  AppIcons.dotsThreeVertical,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   size: 20.sp,
                 ),
@@ -520,7 +521,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
                     value: 'view',
                     child: Row(
                       children: [
-                        Icon(Icons.visibility_outlined, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
+                        AppIcon(AppIcons.eye, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
                         SizedBox(width: 8.w),
                         Text('View Details', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12.sp)),
                       ],
@@ -530,7 +531,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
                     value: 'contact',
                     child: Row(
                       children: [
-                        Icon(Icons.email_outlined, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
+                        AppIcon(AppIcons.envelopeSimple, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
                         SizedBox(width: 8.w),
                         Text('Contact', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12.sp)),
                       ],
@@ -540,7 +541,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
                     value: 'refund',
                     child: Row(
                       children: [
-                        Icon(Icons.money_off_outlined, color: Theme.of(context).colorScheme.error, size: 16.sp),
+                        AppIcon(AppIcons.prohibit, color: Theme.of(context).colorScheme.error, size: 16.sp),
                         SizedBox(width: 8.w),
                         Text('Issue Refund', style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12.sp)),
                       ],
@@ -569,11 +570,11 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildExportOption(context, 'CSV Format', Icons.table_chart_outlined),
+            _buildExportOption(context, 'CSV Format', AppIcons.table),
             SizedBox(height: 12.h),
-            _buildExportOption(context, 'PDF Report', Icons.picture_as_pdf_outlined),
+            _buildExportOption(context, 'PDF Report', AppIcons.filePdf),
             SizedBox(height: 12.h),
-            _buildExportOption(context, 'Excel Format', Icons.grid_on_outlined),
+            _buildExportOption(context, 'Excel Format', AppIcons.table),
           ],
         ),
         actions: [
@@ -589,7 +590,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
     );
   }
 
-  Widget _buildExportOption(BuildContext context, String title, IconData icon) {
+  Widget _buildExportOption(BuildContext context, String title, Object icon) {
     return GestureDetector(
       onTap: () {
         context.pop();
@@ -613,7 +614,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
         ),
         child: Row(
           children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
+            AppIcon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
             SizedBox(width: 12.w),
             Text(
               title,
@@ -648,17 +649,17 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
             SizedBox(height: 20.h),
             _buildBottomSheetOption(context, 
               'Send Bulk Email',
-              Icons.email_outlined,
+              AppIcons.envelopeSimple,
               () => _sendBulkEmail(),
             ),
             _buildBottomSheetOption(context, 
               'Check-in All',
-              Icons.check_circle_outlined,
+              AppIcons.checkCircle,
               () => _checkInAll(),
             ),
             _buildBottomSheetOption(context, 
               'Event Statistics',
-              Icons.analytics_outlined,
+              AppIcons.chartLineUp,
               () => _showEventStats(),
             ),
             SizedBox(height: 20.h),
@@ -668,7 +669,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
     );
   }
 
-  Widget _buildBottomSheetOption(BuildContext context, String title, IconData icon, VoidCallback onTap) {
+  Widget _buildBottomSheetOption(BuildContext context, String title, Object icon, VoidCallback onTap) {
     return GestureDetector(
       onTap: () {
         context.pop();
@@ -684,7 +685,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
         ),
         child: Row(
           children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
+            AppIcon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
             SizedBox(width: 16.w),
             Text(
               title,

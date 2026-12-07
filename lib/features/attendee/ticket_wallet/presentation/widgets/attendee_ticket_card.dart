@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -69,12 +70,12 @@ class AttendeeTicketCard extends StatelessWidget {
                         ),
                         SizedBox(height: 6.h),
                         _InfoRow(
-                          icon: Icons.schedule_rounded,
+                          icon: AppIcons.clock,
                           text: _formatDateTime(ticket.eventDateTime),
                         ),
                         SizedBox(height: 2.h),
                         _InfoRow(
-                          icon: Icons.location_on_rounded,
+                          icon: AppIcons.pin,
                           text: ticket.eventLocation,
                         ),
                       ],
@@ -147,7 +148,7 @@ class AttendeeTicketCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.qr_code_2_rounded,
+                            AppIcon(AppIcons.qr,
                                 size: 18.sp, color: scheme.onSecondary),
                             SizedBox(width: 8.w),
                             Text(
@@ -187,7 +188,7 @@ class AttendeeTicketCard extends StatelessWidget {
   Widget _fallback(ColorScheme scheme) {
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: AppColors.heroGradient),
-      child: Icon(Icons.celebration_rounded,
+      child: AppIcon(AppIcons.celebration,
           size: 30.sp, color: AppColors.white.withValues(alpha: 0.8)),
     );
   }
@@ -238,7 +239,7 @@ class _Notch extends StatelessWidget {
 class _InfoRow extends StatelessWidget {
   const _InfoRow({required this.icon, required this.text});
 
-  final IconData icon;
+  final Object icon;
   final String text;
 
   @override
@@ -246,7 +247,7 @@ class _InfoRow extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Icon(icon, size: 14.sp, color: theme.colorScheme.onSurfaceVariant),
+        AppIcon(icon, size: 14.sp, color: theme.colorScheme.onSurfaceVariant),
         SizedBox(width: 4.w),
         Expanded(
           child: Text(

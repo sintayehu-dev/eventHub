@@ -103,6 +103,8 @@ class AppTheme {
       brightness: scheme.brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: scaffold,
+      // Global icon size; AppIcon scales Phosphor glyphs from this.
+      iconTheme: const IconThemeData(size: 20),
       canvasColor: scaffold,
       textTheme: textTheme,
       visualDensity: VisualDensity.compact,

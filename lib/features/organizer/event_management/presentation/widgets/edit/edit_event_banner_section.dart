@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
@@ -86,8 +87,8 @@ class EditEventBannerSection extends StatelessWidget {
                             color: Colors.black54,
                             borderRadius: BorderRadius.circular(20.r),
                           ),
-                          child: Icon(
-                            Icons.close,
+                          child: AppIcon(
+                            AppIcons.close,
                             color: Theme.of(context).colorScheme.onSurface,
                             size: 16.sp,
                           ),
@@ -105,8 +106,8 @@ class EditEventBannerSection extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
-          editable ? Icons.add_photo_alternate_outlined : Icons.image_outlined,
+        AppIcon(
+          editable ? AppIcons.image : AppIcons.image,
           color: Theme.of(context).colorScheme.onSurfaceVariant,
           size: 48.sp,
         ),

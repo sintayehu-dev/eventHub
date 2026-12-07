@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,8 +35,8 @@ class AttendeeTicketsListView extends StatelessWidget {
                   color: scheme.secondaryContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.confirmation_number_rounded,
+                child: AppIcon(
+                  AppIcons.ticket,
                   size: 40.sp,
                   color: scheme.secondary,
                 ),

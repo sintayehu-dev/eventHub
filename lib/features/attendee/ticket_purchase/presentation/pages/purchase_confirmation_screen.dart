@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -206,7 +207,7 @@ class _PurchaseConfirmationScreenState
         builder: (context, state) {
           return AppButton(
             label: 'Pay ${widget.totalAmount.toStringAsFixed(2)} Birr',
-            icon: Icons.lock_outline_rounded,
+            icon: AppIcons.lock,
             variant: AppButtonVariant.accent,
             isLoading: state.isPurchasing,
             onPressed: _purchaseTickets,

@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
@@ -71,8 +72,8 @@ class AboutScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          child: Icon(
-                            Icons.event,
+                          child: AppIcon(
+                            AppIcons.event,
                             size: 60.sp,
                             color: colorScheme.onPrimary,
                           ),
@@ -149,7 +150,7 @@ class AboutScreen extends StatelessWidget {
 
                         // Features
                         _buildFeatureCard(
-                          icon: Icons.event_available,
+                          icon: AppIcons.calendarCheck,
                           title: 'Discover Events',
                           description:
                               'Find and attend amazing events happening around you',
@@ -160,7 +161,7 @@ class AboutScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
 
                         _buildFeatureCard(
-                          icon: Icons.confirmation_number,
+                          icon: AppIcons.ticket,
                           title: 'Digital Tickets',
                           description:
                               'Secure QR code tickets for seamless event entry',
@@ -171,7 +172,7 @@ class AboutScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
 
                         _buildFeatureCard(
-                          icon: Icons.event_note,
+                          icon: AppIcons.event,
                           title: 'Organize Events',
                           description:
                               'Create and manage events with powerful tools',
@@ -182,7 +183,7 @@ class AboutScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
 
                         _buildFeatureCard(
-                          icon: Icons.analytics,
+                          icon: AppIcons.chartLineUp,
                           title: 'Real-time Analytics',
                           description:
                               'Track event performance and attendee insights',
@@ -215,21 +216,21 @@ class AboutScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 16.h),
                               _buildContactItem(
-                                icon: Icons.email_outlined,
+                                icon: AppIcons.envelopeSimple,
                                 text: 'support@ethioevents.com',
                                 darkTheme: darkTheme,
                                 colorScheme: colorScheme,
                               ),
                               SizedBox(height: 12.h),
                               _buildContactItem(
-                                icon: Icons.location_on_outlined,
+                                icon: AppIcons.pin,
                                 text: 'Addis Ababa, Ethiopia',
                                 darkTheme: darkTheme,
                                 colorScheme: colorScheme,
                               ),
                               SizedBox(height: 12.h),
                               _buildContactItem(
-                                icon: Icons.language_outlined,
+                                icon: AppIcons.globe,
                                 text: 'www.ethioevents.com',
                                 darkTheme: darkTheme,
                                 colorScheme: colorScheme,
@@ -263,7 +264,7 @@ class AboutScreen extends StatelessWidget {
   }
 
   Widget _buildFeatureCard({
-    required IconData icon,
+    required Object icon,
     required String title,
     required String description,
     required ThemeData darkTheme,
@@ -286,7 +287,7 @@ class AboutScreen extends StatelessWidget {
               color: colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Icon(
+            child: AppIcon(
               icon,
               color: colorScheme.primary,
               size: 24.sp,
@@ -320,14 +321,14 @@ class AboutScreen extends StatelessWidget {
   }
 
   Widget _buildContactItem({
-    required IconData icon,
+    required Object icon,
     required String text,
     required ThemeData darkTheme,
     required ColorScheme colorScheme,
   }) {
     return Row(
       children: [
-        Icon(
+        AppIcon(
           icon,
           color: colorScheme.primary,
           size: 20.sp,

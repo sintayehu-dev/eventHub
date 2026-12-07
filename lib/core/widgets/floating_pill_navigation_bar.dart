@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,8 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 
 class PillNavItem {
-  final IconData icon;
-  final IconData activeIcon;
+  final Object icon;
+  final Object activeIcon;
   final String label;
 
   const PillNavItem({
@@ -108,9 +109,10 @@ class _NavButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
+                AppIcon(
                   selected ? item.activeIcon : item.icon,
                   size: 22.sp,
+                  weight: selected ? AppIconWeight.fill : AppIconWeight.regular,
                   color: selected
                       ? AppColors.primaryDark
                       : AppColors.white.withValues(alpha: 0.6),

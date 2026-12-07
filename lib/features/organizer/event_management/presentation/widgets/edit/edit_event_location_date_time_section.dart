@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -143,8 +144,8 @@ class EditEventLocationDateTimeSection extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(
-              Icons.calendar_today,
+            AppIcon(
+              AppIcons.calendar,
               color: enabled
                   ? Theme.of(context).colorScheme.onSurfaceVariant
                   : Theme.of(context).colorScheme.outlineVariant,
@@ -191,8 +192,8 @@ class EditEventLocationDateTimeSection extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(
-              Icons.access_time,
+            AppIcon(
+              AppIcons.clock,
               color: enabled
                   ? Theme.of(context).colorScheme.onSurfaceVariant
                   : Theme.of(context).colorScheme.outlineVariant,

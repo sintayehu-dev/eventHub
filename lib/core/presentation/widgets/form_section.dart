@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,7 +14,7 @@ class FormSection extends StatelessWidget {
   });
 
   final String title;
-  final IconData icon;
+  final Object icon;
   final String? subtitle;
   final Widget? trailing;
   final Widget child;
@@ -49,7 +50,7 @@ class FormSection extends StatelessWidget {
                   color: scheme.secondaryContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: scheme.primary, size: 19.sp),
+                child: AppIcon(icon, color: scheme.primary, size: 19.sp),
               ),
               SizedBox(width: 12.w),
               Expanded(

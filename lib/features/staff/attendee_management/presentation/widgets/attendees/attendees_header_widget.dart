@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
@@ -34,8 +35,8 @@ class AttendeesHeaderWidget extends StatelessWidget {
               color: theme.colorScheme.primary,
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Icon(
-              Icons.refresh,
+            child: AppIcon(
+              AppIcons.refresh,
               color: theme.colorScheme.onPrimary,
               size: 20.sp,
             ),

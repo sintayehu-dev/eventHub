@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -47,7 +48,7 @@ class AppValidationErrorWidget extends StatelessWidget {
     Color borderColor;
     Color iconColor;
     Color textColor;
-    IconData icon;
+    Object icon;
 
     switch (type) {
       case ValidationErrorType.error:
@@ -55,21 +56,21 @@ class AppValidationErrorWidget extends StatelessWidget {
         borderColor = colorScheme.error.withValues(alpha: 0.3);
         iconColor = colorScheme.error;
         textColor = colorScheme.error;
-        icon = Icons.error_outline;
+        icon = AppIcons.error;
         break;
       case ValidationErrorType.warning:
         backgroundColor = colorScheme.tertiary.withValues(alpha: 0.1);
         borderColor = colorScheme.tertiary.withValues(alpha: 0.3);
         iconColor = colorScheme.tertiary;
         textColor = colorScheme.tertiary;
-        icon = Icons.warning_outlined;
+        icon = AppIcons.warning;
         break;
       case ValidationErrorType.info:
         backgroundColor = colorScheme.secondary.withValues(alpha: 0.1);
         borderColor = colorScheme.secondary.withValues(alpha: 0.3);
         iconColor = colorScheme.secondary;
         textColor = colorScheme.secondary;
-        icon = Icons.info_outline;
+        icon = AppIcons.info;
         break;
     }
 
@@ -87,7 +88,7 @@ class AppValidationErrorWidget extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
+          AppIcon(
             icon,
             color: iconColor,
             size: 16.sp,

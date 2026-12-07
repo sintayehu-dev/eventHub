@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,23 +33,23 @@ class AttendeeProfileMenu extends StatelessWidget {
           title: 'Account',
           items: [
             _MenuEntry(
-                'My tickets', Icons.confirmation_number_outlined, onTicketsTap),
-            _MenuEntry('Payment methods', Icons.payment_outlined, onPaymentTap),
-            _MenuEntry('Notifications', Icons.notifications_none_outlined,
+                'My tickets', AppIcons.ticket, onTicketsTap),
+            _MenuEntry('Payment methods', AppIcons.payment, onPaymentTap),
+            _MenuEntry('Notifications', AppIcons.bell,
                 onNotificationsTap),
             _MenuEntry(
-                'Privacy & security', Icons.security_outlined, onPrivacyTap),
-            _MenuEntry('Help & support', Icons.help_outline, onSupportTap),
+                'Privacy & security', AppIcons.shield, onPrivacyTap),
+            _MenuEntry('Help & support', AppIcons.help, onSupportTap),
           ],
         ),
         SizedBox(height: 20.h),
         _MenuGroup(
           title: 'Legal & information',
           items: [
-            _MenuEntry('About Ethio Events', Icons.info_outline, onAboutTap),
+            _MenuEntry('About Ethio Events', AppIcons.info, onAboutTap),
             _MenuEntry(
-                'Terms & conditions', Icons.description_outlined, onTermsTap),
-            _MenuEntry('Privacy policy', Icons.privacy_tip_outlined,
+                'Terms & conditions', AppIcons.document, onTermsTap),
+            _MenuEntry('Privacy policy', AppIcons.shield,
                 onPrivacyPolicyTap),
           ],
         ),
@@ -59,7 +60,7 @@ class AttendeeProfileMenu extends StatelessWidget {
 
 class _MenuEntry {
   final String title;
-  final IconData icon;
+  final Object icon;
   final VoidCallback? onTap;
 
   const _MenuEntry(this.title, this.icon, this.onTap);
@@ -136,14 +137,14 @@ class _MenuRow extends StatelessWidget {
                 color: scheme.secondaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: Icon(entry.icon, color: scheme.primary, size: 19.sp),
+              child: AppIcon(entry.icon, color: scheme.primary, size: 19.sp),
             ),
             SizedBox(width: 14.w),
             Expanded(
               child: Text(entry.title, style: theme.textTheme.titleSmall),
             ),
-            Icon(
-              Icons.chevron_right_rounded,
+            AppIcon(
+              AppIcons.chevronRight,
               color: scheme.onSurfaceVariant,
               size: 22.sp,
             ),
