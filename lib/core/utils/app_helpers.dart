@@ -127,7 +127,8 @@ class AppHelpers {
   }
 
   static void showRegistrationSuccessSnackBar(BuildContext context) {
-    showSuccessSnackBar(context, 'Registration successful!');
+    showSuccessSnackBar(
+        context, 'Registration successful! Please sign in to continue.');
   }
 
   static void showLogoutSuccessSnackBar(BuildContext context) {

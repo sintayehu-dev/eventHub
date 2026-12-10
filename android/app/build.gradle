@@ -39,6 +39,27 @@ android {
         versionName = flutter.versionName
     }
 
+    // Three apps from one codebase, all using the same Firebase project.
+    // Run with e.g.: flutter run --flavor organizer -t lib/main_organizer.dart
+    flavorDimensions "role"
+    productFlavors {
+        attendee {
+            dimension "role"
+            // Keeps the original application id (existing Firebase client).
+            resValue "string", "app_name", "Ethio Events"
+        }
+        organizer {
+            dimension "role"
+            applicationIdSuffix ".organizer"
+            resValue "string", "app_name", "Ethio Events Organizer"
+        }
+        staff {
+            dimension "role"
+            applicationIdSuffix ".staff"
+            resValue "string", "app_name", "Ethio Events Staff"
+        }
+    }
+
     signingConfigs {
         release {
             keyAlias keystoreProperties['keyAlias']

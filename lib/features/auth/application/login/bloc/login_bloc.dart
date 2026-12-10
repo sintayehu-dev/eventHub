@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:eventhub/core/handlers/app_connectivity.dart';
@@ -25,18 +26,24 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final AuthRepository _authRepository;
   final UserService _userService;
 
-  String _getRouteNameForRole(String? role) {
-    if (role == null) return RouteName.attendeeHome;
+  String _getRouteNameForRole(String? role) =>
+      AppFlavor.routeForRole(role);
 
-    switch (role.toLowerCase()) {
-      case 'attendee':
-        return RouteName.attendeeHome;
-      case 'organizer':
-        return RouteName.organizerHome;
-      case 'staff':
-        return RouteName.staffScanner;
-      default:
-        return RouteName.attendeeHome;
+  /// Signs the user out again and reports that their account belongs to a
+  /// different role app.
+  Future<void> _rejectWrongRole(
+    String? userRole,
+    Emitter<LoginState> emit, {
+    String? message,
+  }) async {
+    await _authRepository.signOut();
+    await _userService.logout();
+    if (!emit.isDone) {
+      emit(state.copyWith(
+        isLoading: false,
+        isLoginError: true,
+        errorMessage: message ?? AppFlavor.wrongRoleMessage(userRole),
+      ));
     }
   }
 
@@ -113,6 +120,11 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
             final userProfile =
                 await _userService.getUserProfile(firebaseUser.uid);
 
+            if (!AppFlavor.isRoleAllowed(userProfile?.role)) {
+              await _rejectWrongRole(userProfile?.role, emit);
+              return;
+            }
+
             final routeName = _getRouteNameForRole(userProfile?.role);
 
             if (!emit.isDone) {
@@ -174,6 +186,13 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
             final userProfile =
                 await _userService.getUserProfile(firebaseUser.uid);
 
+            if (userProfile == null && AppFlavor.role == AppRole.staff) {
+              await _rejectWrongRole(null, emit,
+                  message:
+                      'Staff accounts are created by an organizer. Please sign in with the account you were given.');
+              return;
+            }
+
             if (userProfile == null) {
               // User doesn't exist in Firestore - navigate to role selection
               if (!emit.isDone) {
@@ -185,6 +204,11 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
                 ));
               }
             } else {
+              if (!AppFlavor.isRoleAllowed(userProfile.role)) {
+                await _rejectWrongRole(userProfile.role, emit);
+                return;
+              }
+
               // User exists - navigate based on role
               final routeName = _getRouteNameForRole(userProfile.role);
 

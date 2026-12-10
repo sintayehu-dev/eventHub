@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -57,24 +58,21 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
         // Get user profile to determine role
         final userProfile = await userService.getUserProfile(userId);
 
+        if (userProfile != null &&
+            !AppFlavor.isRoleAllowed(userProfile.role)) {
+          // Stored session belongs to a different role app.
+          log('Stored user role ${userProfile.role} not allowed in this app');
+          await LocalStorage.instance.clearUserSession();
+          if (!emit.isDone) {
+            emit(state.copyWith(
+                isLoading: false, isError: false, routeName: RouteName.login));
+          }
+          return;
+        }
+
         if (userProfile != null) {
           // Route based on user role
-          String routeName;
-          switch (userProfile.role.toLowerCase()) {
-            case 'attendee':
-              routeName = RouteName.attendeeHome;
-              break;
-            case 'organizer':
-              routeName = RouteName.organizerHome;
-              break;
-            case 'staff':
-              routeName = RouteName.staffScanner;
-              break;
-            default:
-              // Default to attendee if role is unknown
-              routeName = RouteName.attendeeHome;
-              break;
-          }
+          final routeName = AppFlavor.routeForRole(userProfile.role);
 
           log('Routing user with role ${userProfile.role} to $routeName');
           if (!emit.isDone) {

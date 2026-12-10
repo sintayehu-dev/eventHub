@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -62,7 +63,7 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
       UserRoleChanged event, Emitter<RegistrationState> emit) {
     emit(
       state.copyWith(
-        userRole: UserRole(event.role),
+        userRole: UserRole(AppFlavor.role?.name ?? event.role),
         showErrorMessages: false, // Hide validation errors while typing
         isRegistrationError: false,
         isRegistrationSuccessful: false,
@@ -101,7 +102,8 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
     final fullNameValue = state.fullName ?? FullName('');
     final emailValue = state.email ?? EmailAddress('');
     final passwordValue = state.password ?? Password('');
-    final userRoleValue = state.userRole ?? UserRole('');
+    final userRoleValue =
+        state.userRole ?? UserRole(AppFlavor.role?.name ?? '');
     final termsAcceptanceValue =
         state.termsAcceptance ?? TermsAcceptance(false);
     
@@ -128,7 +130,9 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
     final fullName = state.fullName!.value.getOrElse(() => '');
     final email = state.email!.value.getOrElse(() => '');
     final password = state.password!.value.getOrElse(() => '');
-    final role = state.userRole!.value.getOrElse(() => '');
+    // A dedicated role app always registers its own role.
+    final role = AppFlavor.role?.name ??
+        state.userRole!.value.getOrElse(() => '');
 
     final result =
         await _authRepository.registerWithEmailAndPassword(email, password);
@@ -167,25 +171,12 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
       // Save to Firestore
       await _userService.createUserProfile(userProfile);
 
-      // Save Firebase user data locally
-      await _userService.saveUserData(firebaseUser);
+      // Firebase signs the new user in automatically. Sign them out again so
+      // they land on the login page and sign in themselves.
+      await _authRepository.signOut();
+      await _userService.logout();
 
-      // Determine route based on role
-      String routeName;
-      switch (role.toLowerCase()) {
-        case 'attendee':
-          routeName = RouteName.attendeeHome;
-          break;
-        case 'organizer':
-          routeName = RouteName.organizerHome;
-          break;
-        case 'staff':
-          routeName = RouteName.staffScanner;
-          break;
-        default:
-          routeName = RouteName.attendeeHome;
-          break;
-      }
+      const routeName = RouteName.login;
 
       if (!emit.isDone) {
         emit(state.copyWith(

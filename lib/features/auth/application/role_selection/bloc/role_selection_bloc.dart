@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:eventhub/core/handlers/app_connectivity.dart';
@@ -17,16 +18,8 @@ class RoleSelectionBloc
     on<RoleSelected>(_onRoleSelected);
   }
 
-  String _getRouteNameForRole(String role) {
-    switch (role.toLowerCase()) {
-      case 'attendee':
-        return RouteName.attendeeHome;
-      case 'organizer':
-        return RouteName.organizerHome;
-      default:
-        return RouteName.attendeeHome;
-    }
-  }
+  String _getRouteNameForRole(String role) =>
+      AppFlavor.routeForRole(role);
 
   Future<void> _onRoleSelected(
     RoleSelected event,
@@ -64,14 +57,14 @@ class RoleSelectionBloc
         displayName: firebaseUser.displayName,
         photoURL: firebaseUser.photoUrl,
         isEmailVerified: firebaseUser.emailVerified,
-        role: event.role,
+        role: AppFlavor.role?.name ?? event.role,
       );
 
       // Save to Firestore
       await _userService.createUserProfile(userProfile);
 
       // Get route name based on role
-      final routeName = _getRouteNameForRole(event.role);
+      final routeName = _getRouteNameForRole(AppFlavor.role?.name ?? event.role);
 
       emit(state.copyWith(
         isLoading: false,

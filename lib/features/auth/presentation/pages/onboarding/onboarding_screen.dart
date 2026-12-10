@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,7 +20,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<OnboardingItem> _items = const [
+  List<OnboardingItem> get _items => switch (AppFlavor.role) {
+        AppRole.organizer => _organizerItems,
+        AppRole.staff => _staffItems,
+        _ => _attendeeItems,
+      };
+
+  static const _attendeeItems = const [
     OnboardingItem(
       title: 'Discover events\nnear you',
       description:
@@ -43,6 +50,60 @@ class _OnboardingPageState extends State<OnboardingPage> {
       icon: AppIcons.celebration,
       chipIcon: AppIcons.calendarCheck,
       chipLabel: 'Saturday, 8 PM',
+    ),
+  ];
+
+  static const _organizerItems = [
+    OnboardingItem(
+      title: 'Create events\nin minutes',
+      description:
+          'Set up your event, tickets and pricing, then publish it to thousands of attendees.',
+      icon: AppIcons.calendarPlus,
+      chipIcon: AppIcons.pin,
+      chipLabel: 'Addis Ababa',
+    ),
+    OnboardingItem(
+      title: 'Build your\ncrew',
+      description:
+          'Invite staff, assign them to events and let them check guests in at the gate.',
+      icon: AppIcons.usersThree,
+      chipIcon: AppIcons.checkCircle,
+      chipLabel: '3 staff assigned',
+    ),
+    OnboardingItem(
+      title: 'Watch sales\nin real time',
+      description:
+          'Track tickets sold, revenue and attendance from one simple dashboard.',
+      icon: AppIcons.chartLineUp,
+      chipIcon: AppIcons.ticket,
+      chipLabel: '120 tickets sold',
+    ),
+  ];
+
+  static const _staffItems = [
+    OnboardingItem(
+      title: 'Scan tickets\nin a flash',
+      description:
+          'Point your camera at a ticket QR code and let guests in within seconds.',
+      icon: AppIcons.scan,
+      chipIcon: AppIcons.qr,
+      chipLabel: 'Ticket verified',
+    ),
+    OnboardingItem(
+      title: 'Know who is\ninside',
+      description:
+          'See live check-in numbers and the full guest list for your assigned event.',
+      icon: AppIcons.usersThree,
+      chipIcon: AppIcons.checkCircle,
+      chipLabel: '86 checked in',
+    ),
+    OnboardingItem(
+      title: 'Smooth entry,\nevery time',
+      description:
+          'Duplicate and invalid tickets are flagged instantly, so the line keeps moving.',
+      icon: AppIcons.lightning,
+      chipIcon: AppIcons.clock,
+      chipLabel: 'Doors open 6 PM',
     ),
   ];
 

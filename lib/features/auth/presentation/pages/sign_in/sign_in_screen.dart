@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -62,7 +63,7 @@ class _SignInScreenState extends State<SignInScreen> {
       },
       builder: (context, state) {
         return AuthScaffold(
-          eyebrow: 'Welcome back!',
+          eyebrow: AppFlavor.signInEyebrow,
           title: 'Sign in',
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(24.w, 12.h, 24.w, 24.h),
@@ -165,29 +166,31 @@ class _SignInScreenState extends State<SignInScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 28.h),
-                Center(
-                  child: GestureDetector(
-                    onTap: () => context.pushNamed(RouteName.signUp),
-                    behavior: HitTestBehavior.opaque,
-                    child: Text.rich(
-                      TextSpan(
-                        text: "Don't have an account? ",
-                        style: theme.textTheme.bodyMedium
-                            ?.copyWith(color: scheme.onSurfaceVariant),
-                        children: [
-                          TextSpan(
-                            text: 'Sign up',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: AppColors.accentDark,
-                              fontWeight: FontWeight.w800,
+                if (AppFlavor.allowsSignUp) ...[
+                  SizedBox(height: 28.h),
+                  Center(
+                    child: GestureDetector(
+                      onTap: () => context.pushNamed(RouteName.signUp),
+                      behavior: HitTestBehavior.opaque,
+                      child: Text.rich(
+                        TextSpan(
+                          text: "Don't have an account? ",
+                          style: theme.textTheme.bodyMedium
+                              ?.copyWith(color: scheme.onSurfaceVariant),
+                          children: [
+                            TextSpan(
+                              text: 'Sign up',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: AppColors.accentDark,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

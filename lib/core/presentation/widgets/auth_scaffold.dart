@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:eventhub/core/config/app_flavor.dart';
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 
 /// Dark hero header with a curved bottom edge, a small eyebrow line and a big
@@ -26,6 +28,7 @@ class AuthScaffold extends StatelessWidget {
     final theme = Theme.of(context);
     final height = headerHeight ?? 210.h;
     final top = MediaQuery.of(context).padding.top;
+    final heroIcon = AppFlavor.heroIcon;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
@@ -74,6 +77,16 @@ class AuthScaffold extends StatelessWidget {
                             ),
                           ],
                         ),
+                        child: heroIcon == null
+                            ? null
+                            : Center(
+                                child: AppIcon(
+                                  heroIcon,
+                                  color: AppColors.white,
+                                  size: 30.w,
+                                  weight: AppIconWeight.fill,
+                                ),
+                              ),
                       ),
                     ),
                     // Small peach satellite

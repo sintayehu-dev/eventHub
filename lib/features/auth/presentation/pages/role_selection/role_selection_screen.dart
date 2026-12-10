@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
@@ -19,6 +20,23 @@ class RoleSelectionScreen extends StatefulWidget {
 
 class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
   String? _selectedRole;
+
+  @override
+  void initState() {
+    super.initState();
+    // A dedicated role app already knows the role: create the profile with it.
+    final fixedRole = AppFlavor.role?.name;
+    if (fixedRole != null) {
+      _selectedRole = fixedRole;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          context
+              .read<RoleSelectionBloc>()
+              .add(RoleSelectionEvent.roleSelected(fixedRole));
+        }
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

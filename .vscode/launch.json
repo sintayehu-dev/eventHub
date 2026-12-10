@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attendee app",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_attendee.dart",
+      "args": ["--flavor", "attendee"]
+    },
+    {
+      "name": "Organizer app",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_organizer.dart",
+      "args": ["--flavor", "organizer"]
+    },
+    {
+      "name": "Staff app",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_staff.dart",
+      "args": ["--flavor", "staff"]
+    }
+  ]
+}

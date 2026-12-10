@@ -78,6 +78,9 @@ abstract final class AppIcons {
   static const notePencil = 'note-pencil';
   static const usersThree = 'users-three';
   static const plusCircle = 'plus-circle';
+  static const scan = 'scan';
+  static const calendarPlus = 'calendar-plus';
+  static const lightning = 'lightning';
   static const megaphone = 'megaphone';
   static const dotsThree = 'dots-three';
   static const caretUp = 'caret-up';

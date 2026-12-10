@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/presentation/widgets/motion.dart';
@@ -28,6 +29,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   String? _selectedRole;
+
+  @override
+  void initState() {
+    super.initState();
+    // In a dedicated role app the role is fixed, so there is nothing to pick.
+    final fixedRole = AppFlavor.role?.name;
+    if (fixedRole != null) {
+      _selectedRole = fixedRole;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _selectRole(fixedRole);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -71,7 +85,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             state.termsAcceptance?.value.fold((_) => false, (r) => r) ?? false;
 
         return AuthScaffold(
-          eyebrow: 'Create your account',
+          eyebrow: AppFlavor.signUpEyebrow,
           title: 'Sign up',
           headerHeight: 190.h,
           leading: const AppBackButton(),
@@ -122,34 +136,36 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       .read<RegistrationBloc>()
                       .add(RegistrationEvent.passwordChanged(v)),
                 ),
-                SizedBox(height: 18.h),
-                Text('I want to', style: theme.textTheme.labelMedium),
-                SizedBox(height: 8.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _RoleCard(
-                        icon: AppIcons.ticket,
-                        title: 'Attend events',
-                        selected: _selectedRole == 'attendee',
-                        onTap: () => _selectRole('attendee'),
+                if (!AppFlavor.isDedicated) ...[
+                  SizedBox(height: 18.h),
+                  Text('I want to', style: theme.textTheme.labelMedium),
+                  SizedBox(height: 8.h),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _RoleCard(
+                          icon: AppIcons.ticket,
+                          title: 'Attend events',
+                          selected: _selectedRole == 'attendee',
+                          onTap: () => _selectRole('attendee'),
+                        ),
                       ),
-                    ),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: _RoleCard(
-                        icon: AppIcons.event,
-                        title: 'Organize events',
-                        selected: _selectedRole == 'organizer',
-                        onTap: () => _selectRole('organizer'),
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: _RoleCard(
+                          icon: AppIcons.event,
+                          title: 'Organize events',
+                          selected: _selectedRole == 'organizer',
+                          onTap: () => _selectRole('organizer'),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                if (_errorFor(state, 'userRole') != null)
-                  AppValidationErrorWidget(
-                    errorMessage: _errorFor(state, 'userRole'),
+                    ],
                   ),
+                  if (_errorFor(state, 'userRole') != null)
+                    AppValidationErrorWidget(
+                      errorMessage: _errorFor(state, 'userRole'),
+                    ),
+                ],
                 SizedBox(height: 24.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

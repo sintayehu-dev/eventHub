@@ -1,3 +1,4 @@
+import 'package:eventhub/core/config/app_flavor.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'dart:math' as math;
 
@@ -167,7 +168,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                                 Opacity(
                                   opacity: tagline,
                                   child: Text(
-                                    'WHERE EXPERIENCES CONNECT',
+                                    AppFlavor.tagline,
                                     style: theme.textTheme.labelSmall?.copyWith(
                                       color: AppColors.white
                                           .withValues(alpha: 0.65),
