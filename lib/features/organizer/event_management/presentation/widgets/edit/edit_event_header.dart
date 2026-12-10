@@ -1,4 +1,5 @@
-import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 
 class EditEventHeader extends StatelessWidget {
@@ -21,9 +22,10 @@ class EditEventHeader extends StatelessWidget {
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      leading: IconButton(
-        onPressed: onBack,
-        icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
+      leadingWidth: 64.w,
+      leading: Padding(
+        padding: EdgeInsets.only(left: 20.w),
+        child: Center(child: AppBackButton(onPressed: onBack)),
       ),
       title: Text(
         'Edit Event',

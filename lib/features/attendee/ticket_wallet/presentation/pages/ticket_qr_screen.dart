@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/attendee/ticket_purchase/domain/entities/ticket_entity.dart';
@@ -20,6 +21,14 @@ class TicketQRScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leadingWidth: 64.w,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 20.w),
+          child: Center(
+            child: AppBackButton(
+                onPressed: () => Navigator.of(context).maybePop()),
+          ),
+        ),
         title: Text(
           'Ticket QR Code',
           style: theme.textTheme.titleLarge?.copyWith(

@@ -1,4 +1,6 @@
+import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -87,32 +89,50 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
-      backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
+        leadingWidth: 64.w,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 20.w),
+          child: const Center(child: AppBackButton()),
         ),
-        title: Text(
-          'Event Attendees',
-          style: theme.textTheme.headlineSmall?.copyWith(
-            color: colorScheme.onSurface,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        centerTitle: false,
+        title: Text('Event attendees', style: theme.textTheme.titleLarge),
         actions: [
-          IconButton(
-            onPressed: _exportAttendeeList,
-            icon:
-                AppIcon(AppIcons.downloadSimple, color: colorScheme.onSurface),
+          GestureDetector(
+            onTap: _exportAttendeeList,
+            child: Container(
+              width: 44.w,
+              height: 44.w,
+              margin: EdgeInsets.only(right: 10.w),
+              decoration: BoxDecoration(
+                color: colorScheme.surface,
+                shape: BoxShape.circle,
+                boxShadow: AppColors.softShadow,
+              ),
+              child: Center(
+                child: AppIcon(AppIcons.downloadSimple, color: colorScheme.onSurface, size: 20.sp),
+              ),
+            ),
           ),
-          IconButton(
-            onPressed: _showMoreOptions,
-            icon: AppIcon(AppIcons.dotsThreeVertical,
-                color: colorScheme.onSurface),
+          GestureDetector(
+            onTap: _showMoreOptions,
+            child: Container(
+              width: 44.w,
+              height: 44.w,
+              margin: EdgeInsets.only(right: 10.w),
+              decoration: BoxDecoration(
+                color: colorScheme.surface,
+                shape: BoxShape.circle,
+                boxShadow: AppColors.softShadow,
+              ),
+              child: Center(
+                child: AppIcon(AppIcons.dotsThreeVertical, color: colorScheme.onSurface, size: 20.sp),
+              ),
+            ),
           ),
+          SizedBox(width: 10.w),
         ],
       ),
       body: Column(
@@ -127,127 +147,61 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
 
   Widget _buildHeader(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final confirmedCount =
         _attendees.where((a) => a['status'] == 'Confirmed').length;
     final pendingCount =
         _attendees.where((a) => a['status'] == 'Pending').length;
 
     return Container(
-      margin: EdgeInsets.all(20.w),
-      padding: EdgeInsets.all(20.w),
+      margin: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 16.h),
+      padding: EdgeInsets.all(18.w),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            colorScheme.primary.withValues(alpha: 0.2),
-            colorScheme.tertiary.withValues(alpha: 0.1),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: colorScheme.primary.withValues(alpha: 0.3),
-        ),
+        gradient: AppColors.heroGradient,
+        borderRadius: BorderRadius.circular(28.r),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryDark.withValues(alpha: 0.2),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
-      child: Column(
+      child: Row(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Neon Pulse Electronic Night',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurface,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: AppColors.success,
-                  borderRadius: BorderRadius.circular(6.r),
-                ),
-                child: Text(
-                  'Active',
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          Row(
-            children: [
-              Expanded(
-                child: _buildStatCard(
-                  context,
-                  title: 'Total Tickets',
-                  value: '${_attendees.length}',
-                  color: colorScheme.primary,
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: _buildStatCard(
-                  context,
-                  title: 'Confirmed',
-                  value: '$confirmedCount',
-                  color: colorScheme.tertiary,
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: _buildStatCard(
-                  context,
-                  title: 'Pending',
-                  value: '$pendingCount',
-                  color: colorScheme.secondary,
-                ),
-              ),
-            ],
-          ),
+          _statTile(theme, 'Tickets', '${_attendees.length}', highlight: true),
+          _divider(),
+          _statTile(theme, 'Confirmed', '$confirmedCount'),
+          _divider(),
+          _statTile(theme, 'Pending', '$pendingCount'),
         ],
       ),
     );
   }
 
-  Widget _buildStatCard(
-    BuildContext context, {
-    required String title,
-    required String value,
-    required Color color,
-  }) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+  Widget _divider() => Container(
+        width: 1,
+        height: 40.h,
+        color: AppColors.white.withValues(alpha: 0.18),
+      );
 
-    return Container(
-      padding: EdgeInsets.all(12.w),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: color.withValues(alpha: 0.3),
-        ),
-      ),
+  Widget _statTile(ThemeData theme, String label, String value,
+      {bool highlight = false}) {
+    return Expanded(
       child: Column(
         children: [
           Text(
             value,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.bold,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: highlight ? AppColors.accent : AppColors.white,
+              fontWeight: FontWeight.w800,
             ),
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 2.h),
           Text(
-            title,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+            label,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: AppColors.white.withValues(alpha: 0.8),
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -263,38 +217,39 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
       child: Column(
         children: [
           // Search Bar
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          DecoratedBox(
             decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(
-                color: colorScheme.primary.withValues(alpha: 0.3),
-              ),
-            ),
-            child: Row(
-              children: [
-                AppIcon(
-                  AppIcons.search,
-                  color: colorScheme.onSurfaceVariant,
-                  size: 20.sp,
-                ),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: TextField(
-                    controller: _searchController,
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: colorScheme.onSurface),
-                    decoration: InputDecoration(
-                      hintText: 'Search attendees...',
-                      hintStyle: theme.textTheme.bodyMedium
-                          ?.copyWith(color: colorScheme.onSurfaceVariant),
-                      border: InputBorder.none,
-                    ),
-                    onChanged: (value) => setState(() {}),
-                  ),
+              borderRadius: BorderRadius.circular(32.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 5,
+                  offset: const Offset(0, 2),
                 ),
               ],
+            ),
+            child: TextField(
+              controller: _searchController,
+              style: theme.textTheme.bodyMedium,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: 'Search name or email',
+                fillColor: colorScheme.surface,
+                prefixIcon: Padding(
+                  padding: EdgeInsets.only(left: 6.w),
+                  child: AppIcon(AppIcons.search,
+                      size: 20.sp, color: colorScheme.onSurfaceVariant),
+                ),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(32.r),
+                    borderSide: BorderSide.none),
+                enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(32.r),
+                    borderSide: BorderSide.none),
+                focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(32.r),
+                    borderSide: BorderSide.none),
+              ),
             ),
           ),
           SizedBox(height: 16.h),
@@ -334,30 +289,22 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
   }
 
   Widget _buildFilterChip(BuildContext context, String label) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final isSelected = _selectedFilter == label;
     return GestureDetector(
       onTap: () => setState(() => _selectedFilter = label),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
         decoration: BoxDecoration(
-          color: isSelected
-              ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.2)
-              : Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(
-            color: isSelected
-                ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
-          ),
+          color: isSelected ? scheme.primary : scheme.surface,
+          borderRadius: BorderRadius.circular(22.r),
         ),
         child: Text(
           label,
-          style: TextStyle(
-            color: isSelected
-                ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.onSurfaceVariant,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w500,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: isSelected ? scheme.onPrimary : scheme.onSurfaceVariant,
           ),
         ),
       ),
@@ -367,7 +314,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
   Widget _buildAttendeesList(BuildContext context) {
     final theme = Theme.of(context);
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: SpinKitLoadingWidget());
     }
     if (_loadError != null) {
       return Center(
@@ -437,7 +384,7 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
-            20.w, 0, 20.w, 90.h), // Added bottom padding for nav bar
+            20.w, 0, 20.w, 24.h + MediaQuery.of(context).padding.bottom),
         itemCount: filteredAttendees.length,
         itemBuilder: (context, index) {
           final attendee = filteredAttendees[index];
@@ -449,204 +396,132 @@ class _EventAttendeesScreenState extends State<EventAttendeesScreen> {
 
   Widget _buildAttendeeCard(
       BuildContext context, Map<String, dynamic> attendee) {
-    final statusColor = attendee['status'] == 'Confirmed'
-        ? AppColors.success
-        : AppColors.accentDark;
-
-    final ticketTypeColor = attendee['ticketType'] == 'VIP'
-        ? Theme.of(context).colorScheme.primary
-        : attendee['ticketType'] == 'Early Bird'
-            ? AppColors.primaryLight
-            : AppColors.inkSoft;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final confirmed = attendee['status'] == 'Confirmed';
+    final statusColor = confirmed ? AppColors.success : AppColors.accentDark;
 
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.fromLTRB(14.w, 14.w, 6.w, 14.w),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
-        ),
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(24.r),
+        boxShadow: AppColors.softShadow,
       ),
-      child: Column(
+      child: Row(
         children: [
-          Row(
-            children: [
-              // Avatar
-              Container(
-                width: 48.w,
-                height: 48.h,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Theme.of(context).colorScheme.primary,
-                      AppColors.primaryLight,
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Center(
-                  child: Text(
-                    attendee['avatar'],
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+          Container(
+            width: 48.w,
+            height: 48.w,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: scheme.secondaryContainer,
+              shape: BoxShape.circle,
+            ),
+            child: Text(
+              attendee['avatar'],
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: scheme.primary,
+                fontWeight: FontWeight.w800,
               ),
-              SizedBox(width: 12.w),
-
-              // Attendee Info
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  attendee['name'],
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall,
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  attendee['email'],
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall,
+                ),
+                SizedBox(height: 8.h),
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            attendee['name'],
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.onSurface,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                    Flexible(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 10.w, vertical: 4.h),
+                        decoration: BoxDecoration(
+                          color: scheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 8.w, vertical: 2.h),
-                          decoration: BoxDecoration(
-                            color: statusColor.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(6.r),
-                            border: Border.all(color: statusColor, width: 0.5),
-                          ),
-                          child: Text(
-                            attendee['status'],
-                            style: TextStyle(
-                              color: statusColor,
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                        child: Text(
+                          attendee['ticketType'],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelMedium
+                              ?.copyWith(color: scheme.primary),
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      attendee['email'],
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontSize: 12.sp,
                       ),
                     ),
-                    SizedBox(height: 4.h),
-                    Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 6.w, vertical: 2.h),
-                          decoration: BoxDecoration(
-                            color: ticketTypeColor.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(4.r),
-                          ),
-                          child: Text(
-                            attendee['ticketType'],
-                            style: TextStyle(
-                              color: ticketTypeColor,
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 8.w),
-                        Text(
-                          'Purchased: ${attendee['purchaseDate']}',
-                          style: TextStyle(
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
-                            fontSize: 10.sp,
-                          ),
-                        ),
-                      ],
+                    SizedBox(width: 8.w),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 10.w, vertical: 4.h),
+                      decoration: BoxDecoration(
+                        color: statusColor.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Text(
+                        attendee['status'],
+                        style: theme.textTheme.labelMedium
+                            ?.copyWith(color: statusColor),
+                      ),
                     ),
                   ],
                 ),
-              ),
-
-              // Actions
-              PopupMenuButton<String>(
-                icon: AppIcon(
-                  AppIcons.dotsThreeVertical,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  size: 20.sp,
-                ),
-                color: Theme.of(context).colorScheme.surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                  side: BorderSide(
-                    color: Theme.of(context)
-                        .colorScheme
-                        .primary
-                        .withValues(alpha: 0.3),
-                  ),
-                ),
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: 'view',
-                    child: Row(
-                      children: [
-                        AppIcon(AppIcons.eye,
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
-                            size: 16.sp),
-                        SizedBox(width: 8.w),
-                        Text('View Details',
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.onSurface,
-                                fontSize: 12.sp)),
-                      ],
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'contact',
-                    child: Row(
-                      children: [
-                        AppIcon(AppIcons.envelopeSimple,
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
-                            size: 16.sp),
-                        SizedBox(width: 8.w),
-                        Text('Contact',
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.onSurface,
-                                fontSize: 12.sp)),
-                      ],
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'refund',
-                    child: Row(
-                      children: [
-                        AppIcon(AppIcons.prohibit,
-                            color: Theme.of(context).colorScheme.error,
-                            size: 16.sp),
-                        SizedBox(width: 8.w),
-                        Text('Issue Refund',
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.error,
-                                fontSize: 12.sp)),
-                      ],
-                    ),
-                  ),
-                ],
-                onSelected: (value) => _handleAttendeeAction(value, attendee),
-              ),
-            ],
+              ],
+            ),
           ),
+          PopupMenuButton<String>(
+            icon: AppIcon(
+              AppIcons.dotsThreeVertical,
+              color: scheme.onSurfaceVariant,
+              size: 20.sp,
+            ),
+            color: scheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20.r),
+            ),
+            itemBuilder: (context) => [
+              _menuItem(context, 'view', AppIcons.eye, 'View details'),
+              _menuItem(
+                  context, 'contact', AppIcons.envelopeSimple, 'Contact'),
+              _menuItem(context, 'refund', AppIcons.prohibit, 'Issue refund',
+                  tint: scheme.error),
+            ],
+            onSelected: (value) => _handleAttendeeAction(value, attendee),
+          ),
+        ],
+      ),
+    );
+  }
+
+  PopupMenuItem<String> _menuItem(
+      BuildContext context, String value, Object icon, String label,
+      {Color? tint}) {
+    final theme = Theme.of(context);
+    return PopupMenuItem(
+      value: value,
+      child: Row(
+        children: [
+          AppIcon(icon,
+              color: tint ?? theme.colorScheme.onSurfaceVariant, size: 18.sp),
+          SizedBox(width: 10.w),
+          Text(label,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: tint ?? theme.colorScheme.onSurface)),
         ],
       ),
     );

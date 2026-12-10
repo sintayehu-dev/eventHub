@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/user_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
@@ -19,27 +20,11 @@ class AttendeeHomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final name = _firstName();
 
     return Row(
       children: [
-        Container(
-          width: 48.w,
-          height: 48.w,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: scheme.secondaryContainer,
-            shape: BoxShape.circle,
-          ),
-          child: Text(
-            name.characters.first.toUpperCase(),
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: scheme.primary,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
+        UserAvatar(name: name),
         SizedBox(width: 12.w),
         Expanded(
           child: Column(

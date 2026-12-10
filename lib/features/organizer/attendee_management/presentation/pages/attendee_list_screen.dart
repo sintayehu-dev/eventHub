@@ -1,4 +1,6 @@
+import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -79,44 +81,31 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
         _attendees.where((a) => a['isCheckedIn'] == true).length;
 
     return Scaffold(
-      backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
+        leadingWidth: 64.w,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 20.w),
+          child: const Center(child: AppBackButton()),
         ),
-        title: Text(
-          'Attendee List',
-          style: theme.textTheme.headlineSmall?.copyWith(
-            color: colorScheme.onSurface,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        centerTitle: false,
+        title: Text('Attendees', style: theme.textTheme.titleLarge),
         actions: [
-          Container(
-            margin: EdgeInsets.only(right: 16.w),
-            child: ElevatedButton.icon(
-              onPressed: _exportList,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: colorScheme.primary,
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
+          GestureDetector(
+            onTap: _exportList,
+            child: Container(
+              width: 44.w,
+              height: 44.w,
+              margin: EdgeInsets.only(right: 20.w),
+              decoration: BoxDecoration(
+                color: colorScheme.surface,
+                shape: BoxShape.circle,
+                boxShadow: AppColors.softShadow,
               ),
-              icon: AppIcon(
-                AppIcons.downloadSimple,
-                color: colorScheme.onPrimary,
-                size: 16.sp,
-              ),
-              label: Text(
-                'Export List',
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: colorScheme.onPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
+              child: Center(
+                child: AppIcon(AppIcons.downloadSimple,
+                    color: colorScheme.onSurface, size: 20.sp),
               ),
             ),
           ),
@@ -134,41 +123,41 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
 
   Widget _buildSearchBar(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final scheme = theme.colorScheme;
+    final radius = BorderRadius.circular(32.r);
+    OutlineInputBorder none() =>
+        OutlineInputBorder(borderRadius: radius, borderSide: BorderSide.none);
 
-    return Container(
-      margin: EdgeInsets.all(20.w),
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: colorScheme.primary.withValues(alpha: 0.3),
-        ),
-      ),
-      child: Row(
-        children: [
-          AppIcon(
-            AppIcons.search,
-            color: colorScheme.onSurfaceVariant,
-            size: 20.sp,
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: TextField(
-              controller: _searchController,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: colorScheme.onSurface),
-              decoration: InputDecoration(
-                hintText: 'Search by name or email...',
-                hintStyle: theme.textTheme.bodyMedium
-                    ?.copyWith(color: colorScheme.onSurfaceVariant),
-                border: InputBorder.none,
-              ),
-              onChanged: (value) => setState(() {}),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 16.h),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 5,
+              offset: const Offset(0, 2),
             ),
+          ],
+        ),
+        child: TextField(
+          controller: _searchController,
+          style: theme.textTheme.bodyMedium,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: 'Search by name',
+            fillColor: scheme.surface,
+            prefixIcon: Padding(
+              padding: EdgeInsets.only(left: 6.w),
+              child: AppIcon(AppIcons.search,
+                  size: 20.sp, color: scheme.onSurfaceVariant),
+            ),
+            border: none(),
+            enabledBorder: none(),
+            focusedBorder: none(),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -176,70 +165,68 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
   Widget _buildStatsHeader(
       BuildContext context, int totalTickets, int checkedInCount) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final progress = totalTickets == 0 ? 0.0 : checkedInCount / totalTickets;
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 20.w),
-      padding: EdgeInsets.all(20.w),
+      margin: EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),
+      padding: EdgeInsets.all(18.w),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: colorScheme.primary.withValues(alpha: 0.3),
-        ),
+        gradient: AppColors.heroGradient,
+        borderRadius: BorderRadius.circular(28.r),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryDark.withValues(alpha: 0.2),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'TOTAL TICKETS',
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '$checkedInCount',
+                style: theme.textTheme.displaySmall
+                    ?.copyWith(color: AppColors.white, height: 1),
+              ),
+              SizedBox(width: 6.w),
+              Padding(
+                padding: EdgeInsets.only(bottom: 4.h),
+                child: Text(
+                  'of $totalTickets checked in',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppColors.white.withValues(alpha: 0.8),
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                decoration: BoxDecoration(
+                  color: AppColors.accent,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Text(
+                  '${(progress * 100).round()}%',
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.5,
+                    color: AppColors.ink,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-                SizedBox(height: 8.h),
-                Text(
-                  '1,248',
-                  style: theme.textTheme.headlineLarge?.copyWith(
-                    color: colorScheme.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-          Container(
-            width: 1.w,
-            height: 60.h,
-            color: colorScheme.outline,
-          ),
-          SizedBox(width: 20.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'CHECKED IN',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                SizedBox(height: 8.h),
-                Text(
-                  '842',
-                  style: theme.textTheme.headlineLarge?.copyWith(
-                    color: colorScheme.tertiary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
+          SizedBox(height: 14.h),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8.r),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 8.h,
+              backgroundColor: AppColors.white.withValues(alpha: 0.16),
+              valueColor: const AlwaysStoppedAnimation(AppColors.accent),
             ),
           ),
         ],
@@ -250,7 +237,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
   Widget _buildAttendeesList(BuildContext context) {
     final theme = Theme.of(context);
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: SpinKitLoadingWidget());
     }
     if (_loadError != null) {
       return _MessageState(
@@ -292,7 +279,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
-            20.w, 20.w, 20.w, 90.h), // Added bottom padding for nav bar
+            20.w, 4.h, 20.w, 24.h + MediaQuery.of(context).padding.bottom),
         itemCount: filteredAttendees.length,
         itemBuilder: (context, index) {
           final attendee = filteredAttendees[index];
@@ -305,198 +292,113 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
   Widget _buildAttendeeCard(
       BuildContext context, Map<String, dynamic> attendee) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final ticketTypeColor = _getTicketTypeColor(attendee['ticketType']);
+    final scheme = theme.colorScheme;
+    final isCheckedIn = attendee['isCheckedIn'] == true;
 
     return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
-      padding: EdgeInsets.all(16.w),
+      margin: EdgeInsets.only(bottom: 12.h),
+      padding: EdgeInsets.fromLTRB(14.w, 14.w, 6.w, 14.w),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: colorScheme.primary.withValues(alpha: 0.1),
-        ),
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(24.r),
+        boxShadow: AppColors.softShadow,
       ),
       child: Row(
         children: [
-          // Avatar with check-in status
-          Stack(
-            children: [
-              Container(
-                width: 48.w,
-                height: 48.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.r),
-                  gradient: LinearGradient(
-                    colors: [
-                      Theme.of(context).colorScheme.primary,
-                      AppColors.primaryLight,
-                    ],
-                  ),
-                ),
-                child: Center(
-                  child: Text(
+          Container(
+            width: 48.w,
+            height: 48.w,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: isCheckedIn
+                  ? AppColors.success.withValues(alpha: 0.14)
+                  : scheme.secondaryContainer,
+              shape: BoxShape.circle,
+            ),
+            child: isCheckedIn
+                ? AppIcon(AppIcons.check,
+                    size: 22.sp,
+                    color: AppColors.success,
+                    weight: AppIconWeight.bold)
+                : Text(
                     attendee['initials'],
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: scheme.primary,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                ),
-              ),
-              if (attendee['isCheckedIn'])
-                Positioned(
-                  bottom: 0,
-                  right: 0,
-                  child: Container(
-                    width: 16.w,
-                    height: 16.h,
-                    decoration: BoxDecoration(
-                      color: colorScheme.tertiary,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: colorScheme.surfaceContainerHighest,
-                        width: 2,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
           ),
-          SizedBox(width: 16.w),
-
-          // Attendee Info
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   attendee['name'],
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: colorScheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall,
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 2.h),
                 Text(
-                  'Purchased: ${attendee['purchaseDate']}',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+                  'Purchased ${attendee['purchaseDate']}',
+                  style: theme.textTheme.bodySmall,
                 ),
                 SizedBox(height: 8.h),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                  decoration: BoxDecoration(
-                    color: ticketTypeColor.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(6.r),
-                    border: Border.all(
-                      color: ticketTypeColor.withValues(alpha: 0.5),
-                      width: 0.5,
+                Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 10.w, vertical: 4.h),
+                      decoration: BoxDecoration(
+                        color: scheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Text(
+                        attendee['ticketType'],
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: scheme.primary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
-                  ),
-                  child: Text(
-                    attendee['ticketType'],
-                    style: TextStyle(
-                      color: ticketTypeColor,
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
+                    SizedBox(width: 8.w),
+                    Text(
+                      isCheckedIn ? 'Checked in' : 'Not yet',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: isCheckedIn
+                            ? AppColors.success
+                            : scheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),
           ),
-
-          // Actions Menu
           PopupMenuButton<String>(
             icon: AppIcon(
               AppIcons.dotsThreeVertical,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              color: scheme.onSurfaceVariant,
               size: 20.sp,
             ),
-            color: Theme.of(context).colorScheme.surface,
+            color: scheme.surface,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12.r),
-              side: BorderSide(
-                color: Theme.of(context)
-                    .colorScheme
-                    .primary
-                    .withValues(alpha: 0.3),
-              ),
+              borderRadius: BorderRadius.circular(20.r),
             ),
             itemBuilder: (context) => [
-              PopupMenuItem(
-                value: 'view',
-                child: Row(
-                  children: [
-                    AppIcon(AppIcons.eye,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        size: 16.sp),
-                    SizedBox(width: 8.w),
-                    Text('View Profile',
-                        style: TextStyle(
-                            color: Theme.of(context).colorScheme.onSurface,
-                            fontSize: 12.sp)),
-                  ],
-                ),
+              _menuItem(context, 'view', AppIcons.eye, 'View profile'),
+              _menuItem(
+                context,
+                'checkin',
+                AppIcons.checkCircle,
+                isCheckedIn ? 'Check out' : 'Check in',
+                tint: isCheckedIn ? AppColors.success : null,
               ),
-              PopupMenuItem(
-                value: 'checkin',
-                child: Row(
-                  children: [
-                    AppIcon(
-                      attendee['isCheckedIn']
-                          ? AppIcons.checkCircle
-                          : AppIcons.checkCircle,
-                      color: attendee['isCheckedIn']
-                          ? AppColors.success
-                          : Theme.of(context).colorScheme.onSurfaceVariant,
-                      size: 16.sp,
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      attendee['isCheckedIn'] ? 'Check Out' : 'Check In',
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          fontSize: 12.sp),
-                    ),
-                  ],
-                ),
-              ),
-              PopupMenuItem(
-                value: 'contact',
-                child: Row(
-                  children: [
-                    AppIcon(AppIcons.envelopeSimple,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        size: 16.sp),
-                    SizedBox(width: 8.w),
-                    Text('Send Message',
-                        style: TextStyle(
-                            color: Theme.of(context).colorScheme.onSurface,
-                            fontSize: 12.sp)),
-                  ],
-                ),
-              ),
-              PopupMenuItem(
-                value: 'refund',
-                child: Row(
-                  children: [
-                    AppIcon(AppIcons.prohibit,
-                        color: Theme.of(context).colorScheme.error,
-                        size: 16.sp),
-                    SizedBox(width: 8.w),
-                    Text('Issue Refund',
-                        style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                            fontSize: 12.sp)),
-                  ],
-                ),
-              ),
+              _menuItem(context, 'contact', AppIcons.envelopeSimple,
+                  'Send message'),
+              _menuItem(context, 'refund', AppIcons.prohibit, 'Issue refund',
+                  tint: scheme.error),
             ],
             onSelected: (value) => _handleAttendeeAction(value, attendee),
           ),
@@ -505,17 +407,21 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
     );
   }
 
-  Color _getTicketTypeColor(String ticketType) {
-    switch (ticketType) {
-      case 'VIP ACCESS':
-        return Theme.of(context).colorScheme.primary;
-      case 'GENERAL ADMISSION':
-        return AppColors.primaryLight;
-      case 'EARLY BIRD':
-        return AppColors.success;
-      default:
-        return AppColors.inkSoft;
-    }
+  PopupMenuItem<String> _menuItem(
+      BuildContext context, String value, Object icon, String label,
+      {Color? tint}) {
+    final theme = Theme.of(context);
+    final color = tint ?? theme.colorScheme.onSurface;
+    return PopupMenuItem(
+      value: value,
+      child: Row(
+        children: [
+          AppIcon(icon, color: tint ?? theme.colorScheme.onSurfaceVariant, size: 18.sp),
+          SizedBox(width: 10.w),
+          Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: color)),
+        ],
+      ),
+    );
   }
 
   void _exportList() {

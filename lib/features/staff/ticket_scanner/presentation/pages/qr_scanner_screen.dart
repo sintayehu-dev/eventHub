@@ -1,4 +1,4 @@
-import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
 import 'package:eventhub/core/presentation/widgets/app_button.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -45,9 +45,16 @@ class _StaffJoinQRScannerView extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const AppIcon(AppIcons.close, color: Colors.white),
-          onPressed: () => Navigator.pop(context),
+        leadingWidth: 64,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 20),
+          child: Center(
+            child: AppBackButton(
+              backgroundColor: AppColors.white.withValues(alpha: 0.16),
+              iconColor: AppColors.white,
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
         ),
         title: const Text(
           'Scan to Join Event',

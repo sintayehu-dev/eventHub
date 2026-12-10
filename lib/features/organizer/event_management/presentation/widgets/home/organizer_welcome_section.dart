@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/user_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,12 +15,20 @@ class OrganizerWelcomeSection extends StatelessWidget {
     final theme = Theme.of(context);
     final firstName = organizerName.trim().split(' ').first;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       children: [
-        Text('Hello, $firstName', style: theme.textTheme.bodyMedium),
-        SizedBox(height: 4.h),
-        Text('Your dashboard', style: theme.textTheme.titleMedium),
+        UserAvatar(name: organizerName),
+        SizedBox(width: 12.w),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Hello, $firstName', style: theme.textTheme.bodySmall),
+              SizedBox(height: 2.h),
+              Text('Your dashboard', style: theme.textTheme.titleMedium),
+            ],
+          ),
+        ),
       ],
     );
   }

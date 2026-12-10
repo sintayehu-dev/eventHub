@@ -1,7 +1,6 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class AppBackButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -24,12 +23,7 @@ class AppBackButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed ??
           () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              // Fallback navigation - go to staff scanner
-              context.go('/staff/scanner');
-            }
+            Navigator.of(context).maybePop();
           },
       behavior: HitTestBehavior.opaque,
       child: Container(

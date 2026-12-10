@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -98,6 +99,14 @@ class _EditProfileViewState extends State<EditProfileView> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
+          leadingWidth: 64.w,
+          leading: Padding(
+            padding: EdgeInsets.only(left: 20.w),
+            child: Center(
+              child: AppBackButton(
+                  onPressed: () => Navigator.of(context).maybePop()),
+            ),
+          ),
           title: Text(
             'Edit Profile',
             style: theme.textTheme.titleLarge?.copyWith(

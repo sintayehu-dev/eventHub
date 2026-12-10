@@ -1,3 +1,4 @@
+import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -174,9 +175,10 @@ class _OrganizerEventDetailViewState extends State<OrganizerEventDetailView> {
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: AppIcon(AppIcons.arrowLeft, color: colorScheme.onSurface),
+        leadingWidth: 64.w,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 20.w),
+          child: Center(child: AppBackButton()),
         ),
         title: Text(
           'Event Details',
