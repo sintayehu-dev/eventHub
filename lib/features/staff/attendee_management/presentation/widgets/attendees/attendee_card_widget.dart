@@ -1,4 +1,5 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/staff/attendee_management/domain/entities/attendee_entity.dart';
@@ -16,83 +17,81 @@ class AttendeeCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final isCheckedIn = attendee.status == AttendeeStatus.checkedIn;
-    final statusColor = _getStatusColor(attendee.status);
-    
+    final (statusColor, statusLabel) = _status(attendee.status);
+
     return Container(
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: statusColor.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(24.r),
+        boxShadow: AppColors.softShadow,
       ),
       child: Row(
         children: [
-          // Avatar
           Container(
             width: 48.w,
-            height: 48.h,
+            height: 48.w,
+            alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: statusColor,
+              color: isCheckedIn
+                  ? AppColors.success.withValues(alpha: 0.14)
+                  : scheme.secondaryContainer,
               shape: BoxShape.circle,
             ),
-            child: Center(
-              child: Text(
-                _getInitials(attendee.name),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
+            child: isCheckedIn
+                ? AppIcon(AppIcons.check,
+                    size: 22.sp,
+                    color: AppColors.success,
+                    weight: AppIconWeight.bold)
+                : Text(
+                    _initials(attendee.name),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: scheme.primary,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
           ),
-          SizedBox(width: 16.w),
-          
-          // Attendee Info
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   attendee.name,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall,
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 2.h),
                 Text(
-                  attendee.email,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                  ),
+                  attendee.email.isEmpty ? 'No email' : attendee.email,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall,
                 ),
                 SizedBox(height: 8.h),
                 Row(
                   children: [
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 10.w, vertical: 4.h),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.primary.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(6.r),
+                        color: scheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Text(
                         attendee.ticketType,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: theme.textTheme.labelMedium
+                            ?.copyWith(color: scheme.primary),
                       ),
                     ),
-                    if (attendee.phone != null) ...[
+                    if (isCheckedIn && attendee.checkInTime != null) ...[
                       SizedBox(width: 8.w),
                       Text(
-                        '• ${attendee.phone}',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-                        ),
+                        _formatTime(attendee.checkInTime!),
+                        style: theme.textTheme.bodySmall,
                       ),
                     ],
                   ],
@@ -100,98 +99,60 @@ class AttendeeCardWidget extends StatelessWidget {
               ],
             ),
           ),
-          
-          // Status and Actions
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+          SizedBox(width: 8.w),
+          if (!isCheckedIn && attendee.status == AttendeeStatus.registered)
+            GestureDetector(
+              onTap: () => onManualCheckIn(attendee),
+              child: Container(
+                padding:
+                    EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
                 decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(6.r),
+                  color: AppColors.accent,
+                  borderRadius: BorderRadius.circular(20.r),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppIcon(
-                      _getStatusIcon(attendee.status),
-                      color: statusColor,
-                      size: 12.sp,
-                    ),
-                    SizedBox(width: 4.w),
-                    Text(
-                      attendee.status.displayName,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: statusColor,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  'Check in',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: AppColors.ink,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
-              if (isCheckedIn && attendee.checkInTime != null) ...[
-                SizedBox(height: 8.h),
-                Text(
-                  _formatTime(attendee.checkInTime!),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                  ),
-                ),
-              ],
-              if (!isCheckedIn) ...[
-                SizedBox(height: 8.h),
-                ElevatedButton(
-                  onPressed: () => onManualCheckIn(attendee),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white,
-                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                    minimumSize: Size.zero,
-                  ),
-                  child: Text(
-                    'Check In',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
+            )
+          else
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+              decoration: BoxDecoration(
+                color: statusColor.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(14.r),
+              ),
+              child: Text(
+                statusLabel,
+                style: theme.textTheme.labelMedium
+                    ?.copyWith(color: statusColor),
+              ),
+            ),
         ],
       ),
     );
   }
 
-  String _getInitials(String name) {
-    return name.split(' ').map((e) => e.isNotEmpty ? e[0] : '').join().toUpperCase();
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
+    final letters = parts.take(2).map((p) => p[0].toUpperCase()).join();
+    return letters.isEmpty ? '?' : letters;
   }
 
-  Color _getStatusColor(AttendeeStatus status) {
+  (Color, String) _status(AttendeeStatus status) {
     switch (status) {
       case AttendeeStatus.checkedIn:
-        return Colors.green;
+        return (AppColors.success, 'Checked in');
       case AttendeeStatus.registered:
-        return Colors.orange;
+        return (AppColors.accentDark, 'Waiting');
       case AttendeeStatus.noShow:
-        return Colors.red;
+        return (AppColors.error, 'No show');
       case AttendeeStatus.cancelled:
-        return Colors.grey;
-    }
-  }
-
-  Object _getStatusIcon(AttendeeStatus status) {
-    switch (status) {
-      case AttendeeStatus.checkedIn:
-        return AppIcons.checkCircle;
-      case AttendeeStatus.registered:
-        return AppIcons.pending;
-      case AttendeeStatus.noShow:
-        return AppIcons.cancel;
-      case AttendeeStatus.cancelled:
-        return AppIcons.prohibit;
+        return (AppColors.inkSoft, 'Cancelled');
     }
   }
 

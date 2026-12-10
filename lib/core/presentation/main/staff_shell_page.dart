@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
 import 'package:eventhub/features/auth/domain/user/user_service.dart';
 import 'package:eventhub/features/staff/event_assignment/application/staff_event_assignment/bloc/staff_event_assignment_bloc.dart';
-import 'package:eventhub/core/widgets/compact_bottom_navigation_bar.dart';
+import 'package:eventhub/core/widgets/floating_pill_navigation_bar.dart';
 
 class StaffShellPage extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -27,25 +27,20 @@ class StaffShellPage extends StatelessWidget {
       child: Scaffold(
         extendBody: true,
         body: navigationShell,
-        bottomNavigationBar: CompactBottomNavigationBar(
+        bottomNavigationBar: FloatingPillNavigationBar(
           navigationShell: navigationShell,
           items: const [
-            CompactBottomNavigationItem(
-              icon: AppIcons.qr,
-              activeIcon: AppIcons.qr,
+            PillNavItem(
+              icon: AppIcons.scan,
+              activeIcon: AppIcons.scan,
               label: 'Scan',
             ),
-            CompactBottomNavigationItem(
+            PillNavItem(
               icon: AppIcons.users,
               activeIcon: AppIcons.users,
-              label: 'Attendees',
+              label: 'Guests',
             ),
-            CompactBottomNavigationItem(
-              icon: AppIcons.chartBar,
-              activeIcon: AppIcons.chartBar,
-              label: 'Reports',
-            ),
-            CompactBottomNavigationItem(
+            PillNavItem(
               icon: AppIcons.user,
               activeIcon: AppIcons.user,
               label: 'Profile',

@@ -1,4 +1,6 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/theme/app_colors.dart';
+import 'package:eventhub/core/widgets/floating_pill_navigation_bar.dart';
 import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -108,7 +110,6 @@ class _StaffReportsViewState extends State<StaffReportsView> {
     final colorScheme = theme.colorScheme;
     
     return Scaffold(
-      backgroundColor: colorScheme.surface,
       body: BlocConsumer<StaffReportsBloc, StaffReportsState>(
         listener: (context, state) {
           if (state.hasError && state.errorMessage.isNotEmpty) {
@@ -122,11 +123,11 @@ class _StaffReportsViewState extends State<StaffReportsView> {
               _loadReportsData();
             },
             color: colorScheme.primary,
-            backgroundColor: colorScheme.surfaceContainerHighest,
+            backgroundColor: colorScheme.surface,
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: EdgeInsets.fromLTRB(20.w,
-                  20.w + MediaQuery.of(context).padding.top, 20.w, 20.w + 90.h),
+                  20.w + MediaQuery.of(context).padding.top, 20.w, FloatingPillNavigationBar.clearance(context)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -181,34 +182,49 @@ class _StaffReportsViewState extends State<StaffReportsView> {
     final colorScheme = theme.colorScheme;
     
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          'Reports',
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Reports', style: theme.textTheme.headlineSmall),
+              SizedBox(height: 2.h),
+              Text('Live check-in performance',
+                  style: theme.textTheme.bodySmall),
+            ],
           ),
         ),
         BlocBuilder<StaffReportsBloc, StaffReportsState>(
           builder: (context, state) {
-            return IconButton(
-              onPressed: state.isLoading
+            return GestureDetector(
+              onTap: state.isLoading
                   ? null
                   : () {
                       context.read<StaffReportsBloc>().add(
                             const StaffReportsEvent.refreshReport(),
                           );
                     },
-              icon: state.isLoading
-                  ? SpinKitLoadingWidget(
-                      color: colorScheme.primary,
-                      size: 8.w,
-                    )
-                  : AppIcon(
-                      AppIcons.refresh,
-                      color: colorScheme.primary,
-                      size: 24.sp,
-                    ),
+              child: Container(
+                width: 44.w,
+                height: 44.w,
+                decoration: BoxDecoration(
+                  color: colorScheme.surface,
+                  shape: BoxShape.circle,
+                  boxShadow: AppColors.softShadow,
+                ),
+                child: Center(
+                  child: state.isLoading
+                      ? SpinKitLoadingWidget(
+                          color: colorScheme.primary,
+                          size: 8.w,
+                        )
+                      : AppIcon(
+                          AppIcons.refresh,
+                          color: colorScheme.onSurface,
+                          size: 20.sp,
+                        ),
+                ),
+              ),
             );
           },
         ),
@@ -223,8 +239,9 @@ class _StaffReportsViewState extends State<StaffReportsView> {
     return Container(
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12.r),
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.circular(28.r),
+        boxShadow: AppColors.softShadow,
       ),
       child: Row(
         children: ReportTimePeriod.values.take(3).map((period) {
@@ -246,18 +263,17 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     );
               },
               child: Container(
-                padding: EdgeInsets.symmetric(vertical: 10.h),
+                padding: EdgeInsets.symmetric(vertical: 11.h),
                 decoration: BoxDecoration(
                   color: isSelected ? colorScheme.primary : Colors.transparent,
-                  borderRadius: BorderRadius.circular(8.r),
+                  borderRadius: BorderRadius.circular(24.r),
                 ),
                 child: Text(
                   period.displayName,
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: isSelected
                         ? colorScheme.onPrimary
-                        : colorScheme.onSurface.withValues(alpha: 0.7),
-                    fontWeight: FontWeight.w600,
+                        : colorScheme.onSurfaceVariant,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -337,25 +353,25 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     title: 'Total Check-ins',
                     value: '${metrics.totalCheckIns}',
                     change: '+${metrics.todayCheckIns} today',
-                    color: const Color(0xFF4ADE80),
+                    color: AppColors.success,
                     icon: AppIcons.checkCircle,
                     isLoading: state.isLoadingMetrics,
                   ),
                 ),
-                SizedBox(width: 16.w),
+                SizedBox(width: 12.w),
                 Expanded(
                   child: _buildMetricCard(
                     title: 'Avg. Wait Time',
                     value: '${metrics.averageWaitTime.toStringAsFixed(1)} min',
                     change: 'Real-time data',
-                    color: const Color(0xFF06B6D4),
+                    color: AppColors.primaryLight,
                     icon: AppIcons.timer,
                     isLoading: state.isLoadingMetrics,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: 12.h),
             Row(
               children: [
                 Expanded(
@@ -363,7 +379,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     title: 'Peak Hour',
                     value: metrics.peakHour,
                     change: '${metrics.peakHourCheckIns} entries',
-                    color: const Color(0xFFF59E0B),
+                    color: AppColors.accent,
                     icon: AppIcons.trendUp,
                     isLoading: state.isLoadingMetrics,
                   ),
@@ -375,7 +391,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
                     value: '${metrics.checkInRate.toStringAsFixed(1)}%',
                     change:
                         '${metrics.checkedInAttendees}/${metrics.totalAttendees}',
-                    color: const Color(0xFF8B5CF6),
+                    color: AppColors.primary,
                     icon: AppIcons.chartLineUp,
                     isLoading: state.isLoadingMetrics,
                   ),
@@ -403,54 +419,52 @@ class _StaffReportsViewState extends State<StaffReportsView> {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: color.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(24.r),
+        boxShadow: AppColors.softShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Stack(
+            alignment: Alignment.center,
             children: [
-              Text(
-                title,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-              Stack(
+              Container(
+                width: 40.w,
+                height: 40.w,
                 alignment: Alignment.center,
-                children: [
-                  AppIcon(
-                    icon,
-                    color: color,
-                    size: 16.sp,
-                  ),
-                  if (isLoading)
-                    SpinKitLoadingWidget(
-                      color: color.withValues(alpha: 0.7),
-                      size: 8.w,
-                    ),
-                ],
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  shape: BoxShape.circle,
+                ),
+                child: AppIcon(icon, color: color, size: 20.sp),
               ),
+              if (isLoading)
+                SpinKitLoadingWidget(
+                  color: color.withValues(alpha: 0.7),
+                  size: 8.w,
+                ),
             ],
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 14.h),
           Text(
             value,
-            style: theme.textTheme.titleLarge?.copyWith(
-              color: colorScheme.onSurface,
-              fontWeight: FontWeight.bold,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleLarge,
+          ),
+          SizedBox(height: 2.h),
+          Text(
+            title,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
             ),
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 6.h),
           Text(
             change,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+              color: color == AppColors.accent ? AppColors.accentDark : color,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -460,17 +474,13 @@ class _StaffReportsViewState extends State<StaffReportsView> {
 
   Widget _buildStaffPerformance(List<StaffPerformanceData> staffPerformance) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Staff Performance',
-          style: theme.textTheme.titleLarge?.copyWith(
-            color: colorScheme.onSurface,
-            fontWeight: FontWeight.w600,
-          ),
+          'Staff performance',
+          style: theme.textTheme.titleMedium,
         ),
         SizedBox(height: 16.h),
         ...staffPerformance.take(5).map((staff) => Padding(
@@ -495,22 +505,13 @@ class _StaffReportsViewState extends State<StaffReportsView> {
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
         color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: colorScheme.outline.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(24.r),
+        boxShadow: AppColors.softShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Event Summary',
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurface,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          Text('Event summary', style: theme.textTheme.titleMedium),
           SizedBox(height: 16.h),
           _buildSummaryRow('Total Attendees', '${metrics.totalAttendees}'),
           _buildSummaryRow('Checked In', '${metrics.checkedInAttendees}'),
@@ -538,10 +539,7 @@ class _StaffReportsViewState extends State<StaffReportsView> {
           ),
           Text(
             value,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface,
-              fontWeight: FontWeight.w600,
-            ),
+            style: theme.textTheme.titleSmall,
           ),
         ],
       ),
@@ -562,20 +560,17 @@ class _StaffReportsViewState extends State<StaffReportsView> {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: color.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(24.r),
+        boxShadow: AppColors.softShadow,
       ),
       child: Row(
         children: [
           Container(
-            width: 40.w,
-            height: 40.h,
+            width: 44.w,
+            height: 44.w,
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(10.r),
+              color: color.withValues(alpha: 0.14),
+              shape: BoxShape.circle,
             ),
             child: AppIcon(
               AppIcons.user,
@@ -590,12 +585,9 @@ class _StaffReportsViewState extends State<StaffReportsView> {
               children: [
                 Text(
                   name,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: colorScheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: theme.textTheme.titleSmall,
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 2.h),
                 Text(
                   '$checkIns check-ins • $avgTime avg',
                   style: theme.textTheme.bodySmall?.copyWith(
@@ -608,8 +600,8 @@ class _StaffReportsViewState extends State<StaffReportsView> {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(6.r),
+              color: color.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(12.r),
             ),
             child: Text(
               status,
@@ -629,9 +621,9 @@ class _StaffReportsViewState extends State<StaffReportsView> {
     
     switch (status.toLowerCase()) {
       case 'active':
-        return colorScheme.tertiary;
+        return AppColors.success;
       case 'idle':
-        return colorScheme.secondary;
+        return AppColors.accentDark;
       case 'offline':
         return colorScheme.error;
       default:

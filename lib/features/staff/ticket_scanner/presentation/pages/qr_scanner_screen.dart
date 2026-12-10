@@ -1,4 +1,6 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/presentation/widgets/app_button.dart';
+import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
@@ -39,7 +41,7 @@ class _StaffJoinQRScannerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -73,8 +75,8 @@ class _StaffJoinScannerBodyState extends State<_StaffJoinScannerBody> {
             width: 250,
             height: 250,
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.white, width: 2),
-              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.accent, width: 3),
+              borderRadius: BorderRadius.circular(32),
             ),
             child: const Center(
               child: Text(
@@ -97,19 +99,15 @@ class _StaffJoinScannerBodyState extends State<_StaffJoinScannerBody> {
             ),
           ),
           const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {
-              // For demo purposes, simulate a successful scan
-              Navigator.pop(context,
-                  '{"type":"staff_join","eventId":"demo_event","staffMemberId":"demo_staff","email":"demo@example.com","timestamp":${DateTime.now().millisecondsSinceEpoch}}');
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF8B5CF6),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            ),
-            child: const Text(
-              'Simulate Scan (Demo)',
-              style: TextStyle(color: Colors.white),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: AppButton(
+              variant: AppButtonVariant.accent,
+              label: 'Simulate scan (demo)',
+              onPressed: () {
+                Navigator.pop(context,
+                    '{"type":"staff_join","eventId":"demo_event","staffMemberId":"demo_staff","email":"demo@example.com","timestamp":${DateTime.now().millisecondsSinceEpoch}}');
+              },
             ),
           ),
         ],
@@ -117,4 +115,3 @@ class _StaffJoinScannerBodyState extends State<_StaffJoinScannerBody> {
     );
   }
 }
-

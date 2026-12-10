@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:eventhub/features/organizer/attendee_management/infrastructure/organizer_attendee_loader.dart';
 
 class AttendeeListScreen extends StatefulWidget {
   final String eventId;
-  
+
   const AttendeeListScreen({
     super.key,
     required this.eventId,
@@ -18,64 +19,50 @@ class AttendeeListScreen extends StatefulWidget {
 
 class _AttendeeListScreenState extends State<AttendeeListScreen> {
   final TextEditingController _searchController = TextEditingController();
-  
-  // Mock attendee data based on the image
-  final List<Map<String, dynamic>> _attendees = [
-    {
-      'id': '1',
-      'name': 'Alex Rivera',
-      'purchaseDate': 'Oct 10, 2024',
-      'ticketType': 'VIP ACCESS',
-      'avatar': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
-      'isCheckedIn': true,
-      'status': 'checked_in',
-    },
-    {
-      'id': '2',
-      'name': 'Samantha Bloom',
-      'purchaseDate': 'Oct 15, 2024',
-      'ticketType': 'GENERAL ADMISSION',
-      'avatar': 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
-      'isCheckedIn': false,
-      'status': 'not_checked_in',
-    },
-    {
-      'id': '3',
-      'name': 'Marcus Thorne',
-      'purchaseDate': 'Oct 18, 2024',
-      'ticketType': 'VIP ACCESS',
-      'avatar': 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-      'isCheckedIn': true,
-      'status': 'checked_in',
-    },
-    {
-      'id': '4',
-      'name': 'Elena Rodriguez',
-      'purchaseDate': 'Oct 19, 2024',
-      'ticketType': 'EARLY BIRD',
-      'avatar': 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
-      'isCheckedIn': false,
-      'status': 'not_checked_in',
-    },
-    {
-      'id': '5',
-      'name': 'Jordan Lee',
-      'purchaseDate': 'Oct 19, 2024',
-      'ticketType': 'GENERAL ADMISSION',
-      'avatar': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
-      'isCheckedIn': false,
-      'status': 'not_checked_in',
-    },
-    {
-      'id': '6',
-      'name': 'Sarah Jenkins',
-      'purchaseDate': 'Oct 20, 2024',
-      'ticketType': 'VIP ACCESS',
-      'avatar': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face',
-      'isCheckedIn': true,
-      'status': 'checked_in',
-    },
-  ];
+
+  final _loader = OrganizerAttendeeLoader();
+
+  /// Real ticket holders for this event, loaded from Firestore.
+  List<Map<String, dynamic>> _attendees = [];
+  bool _isLoading = true;
+  String? _loadError;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _isLoading = true;
+      _loadError = null;
+    });
+    try {
+      final people = await _loader.load(widget.eventId);
+      if (!mounted) return;
+      setState(() {
+        _attendees = people
+            .where((p) => !p.isCancelled)
+            .map((p) => {
+                  'id': p.id,
+                  'name': p.name,
+                  'initials': p.initials,
+                  'purchaseDate': p.purchaseDateLabel,
+                  'ticketType': p.ticketType.toUpperCase(),
+                  'isCheckedIn': p.isCheckedIn,
+                })
+            .toList();
+        _isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loadError = 'Could not load attendees. Pull down to try again.';
+        _isLoading = false;
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -88,8 +75,9 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final totalTickets = _attendees.length;
-    final checkedInCount = _attendees.where((a) => a['isCheckedIn'] == true).length;
-    
+    final checkedInCount =
+        _attendees.where((a) => a['isCheckedIn'] == true).length;
+
     return Scaffold(
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
@@ -147,7 +135,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
   Widget _buildSearchBar(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    
+
     return Container(
       margin: EdgeInsets.all(20.w),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -185,10 +173,11 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
     );
   }
 
-  Widget _buildStatsHeader(BuildContext context, int totalTickets, int checkedInCount) {
+  Widget _buildStatsHeader(
+      BuildContext context, int totalTickets, int checkedInCount) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    
+
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 20.w),
       padding: EdgeInsets.all(20.w),
@@ -259,6 +248,37 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
   }
 
   Widget _buildAttendeesList(BuildContext context) {
+    final theme = Theme.of(context);
+    if (_isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_loadError != null) {
+      return _MessageState(
+        message: _loadError!,
+        actionLabel: 'Retry',
+        onAction: _load,
+      );
+    }
+    if (_attendees.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          children: [
+            SizedBox(height: 80.h),
+            Center(
+              child: Text(
+                'No attendees yet.\nTickets sold for this event will appear here.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     List<Map<String, dynamic>> filteredAttendees = _attendees.where((attendee) {
       if (_searchController.text.isNotEmpty) {
         final searchTerm = _searchController.text.toLowerCase();
@@ -267,22 +287,27 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
       return true;
     }).toList();
 
-    return ListView.builder(
-      padding: EdgeInsets.fromLTRB(
-          20.w, 20.w, 20.w, 90.h), // Added bottom padding for nav bar
-      itemCount: filteredAttendees.length,
-      itemBuilder: (context, index) {
-        final attendee = filteredAttendees[index];
-        return _buildAttendeeCard(context, attendee);
-      },
+    return RefreshIndicator(
+      onRefresh: _load,
+      child: ListView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+            20.w, 20.w, 20.w, 90.h), // Added bottom padding for nav bar
+        itemCount: filteredAttendees.length,
+        itemBuilder: (context, index) {
+          final attendee = filteredAttendees[index];
+          return _buildAttendeeCard(context, attendee);
+        },
+      ),
     );
   }
 
-  Widget _buildAttendeeCard(BuildContext context, Map<String, dynamic> attendee) {
+  Widget _buildAttendeeCard(
+      BuildContext context, Map<String, dynamic> attendee) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final ticketTypeColor = _getTicketTypeColor(attendee['ticketType']);
-    
+
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(16.w),
@@ -312,7 +337,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 ),
                 child: Center(
                   child: Text(
-                    attendee['name'].split(' ').map((n) => n[0]).join(''),
+                    attendee['initials'],
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 16.sp,
@@ -341,7 +366,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
             ],
           ),
           SizedBox(width: 16.w),
-          
+
           // Attendee Info
           Expanded(
             child: Column(
@@ -385,7 +410,7 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
               ],
             ),
           ),
-          
+
           // Actions Menu
           PopupMenuButton<String>(
             icon: AppIcon(
@@ -397,7 +422,10 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.r),
               side: BorderSide(
-                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+                color: Theme.of(context)
+                    .colorScheme
+                    .primary
+                    .withValues(alpha: 0.3),
               ),
             ),
             itemBuilder: (context) => [
@@ -405,9 +433,14 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 value: 'view',
                 child: Row(
                   children: [
-                    AppIcon(AppIcons.eye, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
+                    AppIcon(AppIcons.eye,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        size: 16.sp),
                     SizedBox(width: 8.w),
-                    Text('View Profile', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12.sp)),
+                    Text('View Profile',
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontSize: 12.sp)),
                   ],
                 ),
               ),
@@ -416,14 +449,20 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 child: Row(
                   children: [
                     AppIcon(
-                      attendee['isCheckedIn'] ? AppIcons.checkCircle : AppIcons.checkCircle,
-                      color: attendee['isCheckedIn'] ? AppColors.success : Theme.of(context).colorScheme.onSurfaceVariant,
+                      attendee['isCheckedIn']
+                          ? AppIcons.checkCircle
+                          : AppIcons.checkCircle,
+                      color: attendee['isCheckedIn']
+                          ? AppColors.success
+                          : Theme.of(context).colorScheme.onSurfaceVariant,
                       size: 16.sp,
                     ),
                     SizedBox(width: 8.w),
                     Text(
                       attendee['isCheckedIn'] ? 'Check Out' : 'Check In',
-                      style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12.sp),
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                          fontSize: 12.sp),
                     ),
                   ],
                 ),
@@ -432,9 +471,14 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 value: 'contact',
                 child: Row(
                   children: [
-                    AppIcon(AppIcons.envelopeSimple, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 16.sp),
+                    AppIcon(AppIcons.envelopeSimple,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        size: 16.sp),
                     SizedBox(width: 8.w),
-                    Text('Send Message', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12.sp)),
+                    Text('Send Message',
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontSize: 12.sp)),
                   ],
                 ),
               ),
@@ -442,9 +486,14 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                 value: 'refund',
                 child: Row(
                   children: [
-                    AppIcon(AppIcons.prohibit, color: Theme.of(context).colorScheme.error, size: 16.sp),
+                    AppIcon(AppIcons.prohibit,
+                        color: Theme.of(context).colorScheme.error,
+                        size: 16.sp),
                     SizedBox(width: 8.w),
-                    Text('Issue Refund', style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12.sp)),
+                    Text('Issue Refund',
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                            fontSize: 12.sp)),
                   ],
                 ),
               ),
@@ -474,10 +523,12 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).colorScheme.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
         title: Text(
           'Export Attendee List',
-          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 16.sp),
+          style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurface, fontSize: 16.sp),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -494,7 +545,9 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
             onPressed: () => context.pop(),
             child: Text(
               'Cancel',
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14.sp),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 14.sp),
             ),
           ),
         ],
@@ -511,7 +564,8 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
             content: Text('Exporting attendee list as $title...'),
             backgroundColor: Theme.of(context).colorScheme.primary,
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8.r)),
           ),
         );
       },
@@ -526,11 +580,14 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
         ),
         child: Row(
           children: [
-            AppIcon(icon, color: Theme.of(context).colorScheme.primary, size: 20.sp),
+            AppIcon(icon,
+                color: Theme.of(context).colorScheme.primary, size: 20.sp),
             SizedBox(width: 12.w),
             Text(
               title,
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 14.sp),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                  fontSize: 14.sp),
             ),
           ],
         ),
@@ -560,19 +617,23 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).colorScheme.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
         title: Text(
           'Attendee Profile',
-          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 16.sp),
+          style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurface, fontSize: 16.sp),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildProfileRow(context, 'Name', attendee['name']),
-            _buildProfileRow(context, 'Purchase Date', attendee['purchaseDate']),
+            _buildProfileRow(
+                context, 'Purchase Date', attendee['purchaseDate']),
             _buildProfileRow(context, 'Ticket Type', attendee['ticketType']),
-            _buildProfileRow(context, 'Status', attendee['isCheckedIn'] ? 'Checked In' : 'Not Checked In'),
+            _buildProfileRow(context, 'Status',
+                attendee['isCheckedIn'] ? 'Checked In' : 'Not Checked In'),
           ],
         ),
         actions: [
@@ -580,7 +641,9 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
             onPressed: () => context.pop(),
             child: Text(
               'Close',
-              style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 14.sp),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontSize: 14.sp),
             ),
           ),
         ],
@@ -619,17 +682,29 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
     );
   }
 
-  void _toggleCheckIn(Map<String, dynamic> attendee) {
-    setState(() {
-      attendee['isCheckedIn'] = !attendee['isCheckedIn'];
-    });
-    
+  Future<void> _toggleCheckIn(Map<String, dynamic> attendee) async {
+    final newValue = !(attendee['isCheckedIn'] as bool);
+    setState(() => attendee['isCheckedIn'] = newValue);
+    try {
+      await _loader.setCheckedIn(attendee['id'] as String, newValue);
+    } catch (_) {
+      // Saving failed: put the row back the way it was and say so.
+      if (!mounted) return;
+      setState(() => attendee['isCheckedIn'] = !newValue);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not update check-in. Try again.')),
+      );
+      return;
+    }
+    if (!mounted) return;
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
           '${attendee['name']} ${attendee['isCheckedIn'] ? 'checked in' : 'checked out'} successfully',
         ),
-        backgroundColor: attendee['isCheckedIn'] ? AppColors.success : AppColors.accentDark,
+        backgroundColor:
+            attendee['isCheckedIn'] ? AppColors.success : AppColors.accentDark,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
@@ -652,21 +727,27 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).colorScheme.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
         title: Text(
           'Issue Refund',
-          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 16.sp),
+          style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurface, fontSize: 16.sp),
         ),
         content: Text(
           'Are you sure you want to issue a refund to ${attendee['name']}? This action cannot be undone.',
-          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14.sp),
+          style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontSize: 14.sp),
         ),
         actions: [
           TextButton(
             onPressed: () => context.pop(),
             child: Text(
               'Cancel',
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14.sp),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 14.sp),
             ),
           ),
           TextButton(
@@ -677,16 +758,55 @@ class _AttendeeListScreenState extends State<AttendeeListScreen> {
                   content: Text('Refund issued to ${attendee['name']}'),
                   backgroundColor: AppColors.success,
                   behavior: SnackBarBehavior.floating,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.r)),
                 ),
               );
             },
             child: Text(
               'Issue Refund',
-              style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 14.sp),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.error, fontSize: 14.sp),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Centered message with a retry button, used for load errors.
+class _MessageState extends StatelessWidget {
+  const _MessageState({
+    required this.message,
+    required this.actionLabel,
+    required this.onAction,
+  });
+
+  final String message;
+  final String actionLabel;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            SizedBox(height: 12.h),
+            TextButton(onPressed: onAction, child: Text(actionLabel)),
+          ],
+        ),
       ),
     );
   }

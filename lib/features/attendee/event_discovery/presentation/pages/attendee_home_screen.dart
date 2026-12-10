@@ -69,30 +69,7 @@ class AttendeeHomeView extends StatelessWidget {
                   onTap: () => context.goNamed(RouteName.attendeeDiscover),
                 ),
               ),
-              SizedBox(height: 20.h),
-              BlocBuilder<EventDiscoveryBloc, EventDiscoveryState>(
-                builder: (context, state) {
-                  if (state.isLoading || state.isLoadingDetails) {
-                    return ShimmerBox(
-                      width: double.infinity,
-                      height: 232.h,
-                      borderRadius: BorderRadius.circular(32.r),
-                    );
-                  }
-                  if (state.hasError || state.events.isEmpty) {
-                    return const SizedBox.shrink();
-                  }
-                  final event = state.events.first;
-                  return FadeSlideIn(
-                    index: 2,
-                    child: FeaturedEventCard(
-                      event: event,
-                      onTap: () => _openEvent(context, event.id),
-                    ),
-                  );
-                },
-              ),
-              SizedBox(height: 28.h),
+              SizedBox(height: 24.h),
               FadeSlideIn(
                 index: 3,
                 child: AttendeeCategoriesSection(
@@ -107,8 +84,31 @@ class AttendeeHomeView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 28.h),
+              BlocBuilder<EventDiscoveryBloc, EventDiscoveryState>(
+                builder: (context, state) {
+                  if (state.isLoading || state.isLoadingDetails) {
+                    return ShimmerBox(
+                      width: double.infinity,
+                      height: 232.h,
+                      borderRadius: BorderRadius.circular(32.r),
+                    );
+                  }
+                  if (state.hasError || state.events.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+                  final event = state.events.first;
+                  return FadeSlideIn(
+                    index: 4,
+                    child: FeaturedEventCard(
+                      event: event,
+                      onTap: () => _openEvent(context, event.id),
+                    ),
+                  );
+                },
+              ),
+              SizedBox(height: 28.h),
               FadeSlideIn(
-                index: 4,
+                index: 5,
                 child: UpcomingEventsSection(
                   onEventTap: (eventId) => _openEvent(context, eventId),
                 ),

@@ -1,4 +1,5 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:eventhub/features/staff/ticket_scanner/application/ticket_scanner/bloc/ticket_scanner_bloc.dart';
 
@@ -53,16 +54,16 @@ class ScannerStatusIndicatorWidget extends StatelessWidget {
       );
       statusText = 'Checking in...';
     } else if (state.isTicketValidated) {
-      icon = const AppIcon(AppIcons.checkCircle, color: Colors.green, size: 16);
+      icon = const AppIcon(AppIcons.checkCircle, color: AppColors.success, size: 16);
       statusText = 'Ticket validated';
     } else if (state.isCheckInSuccessful) {
-      icon = const AppIcon(AppIcons.checkCircle, color: Colors.green, size: 16);
+      icon = const AppIcon(AppIcons.checkCircle, color: AppColors.success, size: 16);
       statusText = 'Check-in successful';
     } else if (state.isCheckInFailed) {
       icon = AppIcon(AppIcons.error, color: colorScheme.error, size: 16);
       statusText = 'Check-in failed';
     } else if (state.isScanning) {
-      icon = const AppIcon(AppIcons.qr, color: Colors.green, size: 16);
+      icon = const AppIcon(AppIcons.qr, color: AppColors.success, size: 16);
       statusText = 'Scanning for QR codes';
     } else {
       icon = AppIcon(AppIcons.qr, color: colorScheme.primary, size: 16);
@@ -72,7 +73,7 @@ class ScannerStatusIndicatorWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: colorScheme.surface.withValues(alpha: 0.9),
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: colorScheme.outline.withValues(alpha: 0.3)),
       ),

@@ -1,7 +1,7 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:eventhub/core/presentation/widgets/app_back_button.dart';
 
 class AttendeesHeaderWidget extends StatelessWidget {
   final VoidCallback onRefresh;
@@ -14,31 +14,36 @@ class AttendeesHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+    final scheme = theme.colorScheme;
+
     return Row(
       children: [
-        const AppBackButton(),
-        SizedBox(width: 16.w),
         Expanded(
-          child: Text(
-            'Attendees',
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Guest list', style: theme.textTheme.headlineSmall),
+              SizedBox(height: 2.h),
+              Text(
+                'Everyone registered for this event',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
           ),
         ),
-        IconButton(
-          onPressed: onRefresh,
-          icon: Container(
-            padding: EdgeInsets.all(8.w),
+        GestureDetector(
+          onTap: onRefresh,
+          child: Container(
+            width: 44.w,
+            height: 44.w,
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary,
-              borderRadius: BorderRadius.circular(12.r),
+              color: scheme.surface,
+              shape: BoxShape.circle,
+              boxShadow: AppColors.softShadow,
             ),
-            child: AppIcon(
-              AppIcons.refresh,
-              color: theme.colorScheme.onPrimary,
-              size: 20.sp,
+            child: Center(
+              child: AppIcon(AppIcons.refresh,
+                  size: 20.sp, color: scheme.onSurface),
             ),
           ),
         ),

@@ -1,6 +1,9 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+/// Bottom sheet-style panel: short guidance and two actions. Sized to its
+/// content and padded for the system inset, so it can never overflow.
 class ScannerControlsWidget extends StatelessWidget {
   final VoidCallback onReset;
   final VoidCallback onGoToDashboard;
@@ -14,43 +17,58 @@ class ScannerControlsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final scheme = theme.colorScheme;
+    final bottom = MediaQuery.of(context).padding.bottom;
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(24.w, 12.h, 24.w, 20.h + bottom),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
+      ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            'Align ticket QR code within the frame',
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurface,
-              fontWeight: FontWeight.w600,
+          Container(
+            width: 40.w,
+            height: 4.h,
+            decoration: BoxDecoration(
+              color: scheme.outlineVariant,
+              borderRadius: BorderRadius.circular(2),
             ),
-            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 16.h),
           Text(
-            'The scanner will automatically detect and validate tickets',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface.withValues(alpha: 0.7),
-            ),
+            'Align the ticket QR code in the frame',
             textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium,
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 4.h),
+          Text(
+            'Tickets are detected and validated automatically.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall,
+          ),
+          SizedBox(height: 18.h),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildControlButton(
-                context: context,
-                icon: AppIcons.refresh,
-                label: 'Reset',
-                onTap: onReset,
+              Expanded(
+                child: _Action(
+                  icon: AppIcons.refresh,
+                  label: 'Rescan',
+                  filled: false,
+                  onTap: onReset,
+                ),
               ),
-              _buildControlButton(
-                context: context,
-                icon: AppIcons.grid,
-                label: 'Dashboard',
-                onTap: onGoToDashboard,
+              SizedBox(width: 12.w),
+              Expanded(
+                child: _Action(
+                  icon: AppIcons.check,
+                  label: 'Done',
+                  filled: true,
+                  onTap: onGoToDashboard,
+                ),
               ),
             ],
           ),
@@ -58,44 +76,43 @@ class ScannerControlsWidget extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildControlButton({
-    required BuildContext context,
-    required Object icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
+class _Action extends StatelessWidget {
+  const _Action({
+    required this.icon,
+    required this.label,
+    required this.filled,
+    required this.onTap,
+  });
+
+  final Object icon;
+  final String label;
+  final bool filled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final scheme = theme.colorScheme;
+    final bg = filled ? scheme.primary : scheme.primaryContainer;
+    final fg = filled ? scheme.onPrimary : scheme.primary;
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 80,
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        height: 52.h,
         decoration: BoxDecoration(
-          color: colorScheme.primaryContainer,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: colorScheme.primary.withValues(alpha: 0.3),
-            width: 1,
-          ),
+          color: bg,
+          borderRadius: BorderRadius.circular(26.r),
         ),
-        child: Column(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AppIcon(
-              icon,
-              color: colorScheme.primary,
-              size: 24,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              label,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurface,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            AppIcon(icon, size: 18.sp, color: fg),
+            SizedBox(width: 8.w),
+            Text(label,
+                style: theme.textTheme.titleSmall?.copyWith(color: fg)),
           ],
         ),
       ),

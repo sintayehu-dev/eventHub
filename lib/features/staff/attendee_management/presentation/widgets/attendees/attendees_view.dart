@@ -125,13 +125,13 @@ class _AttendeesViewState extends State<AttendeesView> {
       backgroundColor: theme.scaffoldBackgroundColor,
       body: Padding(
         padding: EdgeInsets.fromLTRB(
-            20.w, 20.w + MediaQuery.of(context).padding.top, 20.w, 0),
+            20.w, 16.h + MediaQuery.of(context).padding.top, 20.w, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Header
             AttendeesHeaderWidget(onRefresh: _onRefresh),
-            SizedBox(height: 24.h),
+            SizedBox(height: 20.h),
 
             // Search Bar
             AttendeesSearchWidget(
@@ -154,14 +154,14 @@ class _AttendeesViewState extends State<AttendeesView> {
                 return const SizedBox.shrink();
               },
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: 16.h),
 
             // Filter Tabs
             AttendeesFilterTabsWidget(
               selectedStatus: _selectedStatus,
               onStatusFilter: _onStatusFilter,
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: 16.h),
 
             // Attendees List
             Expanded(

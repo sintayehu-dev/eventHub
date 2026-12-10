@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/scanner/scanner_overlay_widget.dart';
 
+/// Full-bleed camera preview with the scan overlay on top. The status pill is
+/// placed just under the scan window by the parent.
 class ScannerViewWidget extends StatelessWidget {
   final MobileScannerController controller;
   final void Function(BarcodeCapture) onQRCodeDetected;
@@ -18,21 +20,12 @@ class ScannerViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final window = ScannerOverlayWidget.windowFor(constraints.biggest);
 
-    return Container(
-      margin: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: colorScheme.primary.withValues(alpha: 0.3),
-          width: 2,
-        ),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: Stack(
+        return Stack(
+          fit: StackFit.expand,
           children: [
             MobileScanner(
               controller: controller,
@@ -40,14 +33,14 @@ class ScannerViewWidget extends StatelessWidget {
             ),
             ScannerOverlayWidget(isScanning: isScanning),
             Positioned(
-              top: 16,
-              left: 16,
-              right: 16,
-              child: statusIndicator,
+              top: window.bottom + 20,
+              left: 0,
+              right: 0,
+              child: Center(child: statusIndicator),
             ),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
 }

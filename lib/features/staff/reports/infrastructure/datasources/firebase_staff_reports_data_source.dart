@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
 import 'package:eventhub/core/handlers/network_exceptions.dart';
@@ -41,7 +42,8 @@ class FirebaseStaffReportsDataSource {
         hourlyData: results[1] as List<HourlyCheckInData>,
         staffPerformance: results[2] as List<StaffPerformanceData>,
       );
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('StaffReports data source error: $e\n$st');
       throw const NetworkExceptions.unexpectedError();
     }
   }
@@ -57,7 +59,8 @@ class FirebaseStaffReportsDataSource {
       final todayEnd = todayStart.add(const Duration(days: 1));
 
       return await _getReportMetrics(eventId, todayStart, todayEnd);
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('StaffReports data source error: $e\n$st');
       throw const NetworkExceptions.unexpectedError();
     }
   }
@@ -70,7 +73,8 @@ class FirebaseStaffReportsDataSource {
   }) async {
     try {
       return await _getHourlyCheckInData(eventId, startDate, endDate);
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('StaffReports data source error: $e\n$st');
       throw const NetworkExceptions.unexpectedError();
     }
   }
@@ -83,7 +87,8 @@ class FirebaseStaffReportsDataSource {
   }) async {
     try {
       return await _getStaffPerformanceData(eventId, startDate, endDate);
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('StaffReports data source error: $e\n$st');
       throw const NetworkExceptions.unexpectedError();
     }
   }
@@ -102,8 +107,10 @@ class FirebaseStaffReportsDataSource {
 
     // Filter by date range in memory to avoid composite index requirement
     final checkInsInRange = checkInsQuery.docs.where((doc) {
-      final checkInTime = (doc.data()['checkInTime'] as Timestamp).toDate();
-      return checkInTime.isAfter(startDate) && checkInTime.isBefore(endDate);
+      final checkInTime = _toDate(doc.data()['checkInTime']);
+      return checkInTime != null &&
+          checkInTime.isAfter(startDate) &&
+          checkInTime.isBefore(endDate);
     }).toList();
 
     final totalCheckIns = checkInsInRange.length;
@@ -114,15 +121,17 @@ class FirebaseStaffReportsDataSource {
     final todayEnd = todayStart.add(const Duration(days: 1));
     
     final todayCheckIns = checkInsInRange.where((doc) {
-      final checkInTime = (doc.data()['checkInTime'] as Timestamp).toDate();
-      return checkInTime.isAfter(todayStart) && checkInTime.isBefore(todayEnd);
+      final checkInTime = _toDate(doc.data()['checkInTime']);
+      return checkInTime != null &&
+          checkInTime.isAfter(todayStart) &&
+          checkInTime.isBefore(todayEnd);
     }).length;
 
     // Calculate hourly distribution to find peak hour
     final hourlyDistribution = <int, int>{};
     for (final doc in checkInsInRange) {
-      final checkInTime = (doc.data()['checkInTime'] as Timestamp).toDate();
-      final hour = checkInTime.hour;
+      final checkInTime = _toDate(doc.data()['checkInTime']);
+      final hour = checkInTime!.hour;
       hourlyDistribution[hour] = (hourlyDistribution[hour] ?? 0) + 1;
     }
 
@@ -190,15 +199,17 @@ class FirebaseStaffReportsDataSource {
 
     // Filter by date range in memory
     final checkInsInRange = checkInsQuery.docs.where((doc) {
-      final checkInTime = (doc.data()['checkInTime'] as Timestamp).toDate();
-      return checkInTime.isAfter(startDate) && checkInTime.isBefore(endDate);
+      final checkInTime = _toDate(doc.data()['checkInTime']);
+      return checkInTime != null &&
+          checkInTime.isAfter(startDate) &&
+          checkInTime.isBefore(endDate);
     });
 
     final hourlyData = <int, List<DateTime>>{};
     
     for (final doc in checkInsInRange) {
-      final checkInTime = (doc.data()['checkInTime'] as Timestamp).toDate();
-      final hour = checkInTime.hour;
+      final checkInTime = _toDate(doc.data()['checkInTime']);
+      final hour = checkInTime!.hour;
       hourlyData[hour] = (hourlyData[hour] ?? [])..add(checkInTime);
     }
 
@@ -231,15 +242,18 @@ class FirebaseStaffReportsDataSource {
 
     // Filter by date range in memory to avoid composite index requirement
     final checkInsInRange = checkInsQuery.docs.where((doc) {
-      final checkInTime = (doc.data()['checkInTime'] as Timestamp).toDate();
-      return checkInTime.isAfter(startDate) && checkInTime.isBefore(endDate);
+      final checkInTime = _toDate(doc.data()['checkInTime']);
+      return checkInTime != null &&
+          checkInTime.isAfter(startDate) &&
+          checkInTime.isBefore(endDate);
     }).toList();
 
     // Group by staff ID
     final staffCheckIns = <String, List<Map<String, dynamic>>>{};
     for (final doc in checkInsInRange) {
       final data = doc.data();
-      final staffId = data['staffId'] as String;
+      final staffId = data['staffId']?.toString();
+      if (staffId == null || staffId.isEmpty) continue;
       staffCheckIns[staffId] = (staffCheckIns[staffId] ?? [])..add(data);
     }
 
@@ -264,7 +278,7 @@ class FirebaseStaffReportsDataSource {
       final checkInCount = checkIns.length;
       const averageWaitTime = 2.3; // Mock wait time
       final lastActivity = checkIns.isNotEmpty 
-          ? (checkIns.last['checkInTime'] as Timestamp).toDate()
+          ? (_toDate(checkIns.last['checkInTime']) ?? DateTime.now())
           : DateTime.now().subtract(const Duration(hours: 1));
       
       // Determine status based on recent activity
@@ -333,5 +347,13 @@ class FirebaseStaffReportsDataSource {
     if (hour < 12) return '$hour:00 AM';
     if (hour == 12) return '12:00 PM';
     return '${hour - 12}:00 PM';
+  }
+
+  DateTime? _toDate(dynamic value) {
+    if (value is Timestamp) return value.toDate();
+    if (value is DateTime) return value;
+    if (value is String) return DateTime.tryParse(value);
+    if (value is int) return DateTime.fromMillisecondsSinceEpoch(value);
+    return null;
   }
 }

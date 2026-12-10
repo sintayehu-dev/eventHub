@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
+import 'package:eventhub/core/widgets/floating_pill_navigation_bar.dart';
 import 'package:eventhub/core/utils/app_error_retry_widget.dart';
 import 'package:eventhub/core/utils/app_helpers.dart';
 import 'package:eventhub/features/auth/domain/user/user_service.dart';
@@ -9,9 +10,6 @@ import 'package:eventhub/features/staff/event_assignment/application/staff_event
 import 'package:eventhub/features/staff/event_assignment/domain/entities/staff_event_assignment_entity.dart';
 import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/home/staff_home_header.dart';
 import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/home/scanner_frame_widget.dart';
-import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/home/scanner_instructions_widget.dart';
-import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/home/start_scanning_button.dart';
-import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/home/quick_actions_widget.dart';
 import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/home/no_events_state_widget.dart';
 import 'package:eventhub/features/staff/ticket_scanner/presentation/widgets/home/staff_home_shimmer.dart';
 
@@ -102,34 +100,22 @@ class StaffHomeView extends StatelessWidget {
       return NoEventsStateWidget(staffId: staffId);
     }
 
-    return Padding(
-      padding: EdgeInsets.all(20.w),
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(
+        20.w,
+        16.h,
+        20.w,
+        FloatingPillNavigationBar.clearance(context),
+      ),
       child: Column(
         children: [
-          // Header with event selector
           StaffHomeHeader(
+            staffId: staffId,
             events: events,
             selectedEvent: selectedEvent,
           ),
-          SizedBox(height: 40.h),
-
-          // Scanner Frame
-          const Expanded(
-            child: ScannerFrameWidget(),
-          ),
-
-          // Instructions
-          const ScannerInstructionsWidget(),
-          SizedBox(height: 24.h),
-
-          // Start Scanning Button
-          StartScanningButton(selectedEvent: selectedEvent),
-          SizedBox(height: 32.h),
-
-          // Quick Actions
-          QuickActionsWidget(
-            staffId: staffId,
-          ),
+          SizedBox(height: 20.h),
+          ScannerFrameWidget(events: events, selectedEvent: selectedEvent),
         ],
       ),
     );

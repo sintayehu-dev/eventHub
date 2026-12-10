@@ -1,6 +1,8 @@
+import 'package:eventhub/core/presentation/widgets/app_button.dart';
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/theme/app_colors.dart';
+import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
 import 'package:eventhub/core/utils/app_helpers.dart';
@@ -14,107 +16,52 @@ class JoinEventQRScannerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final scheme = theme.colorScheme;
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 20.w),
+      width: double.infinity,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
-        color: const Color(0xFF2A1B3D),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
-          width: 1,
-        ),
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(28.r),
+        boxShadow: AppColors.softShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(8.w),
+                width: 48.w,
+                height: 48.w,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(8.r),
+                  color: scheme.secondaryContainer,
+                  shape: BoxShape.circle,
                 ),
-                child: AppIcon(
-                  AppIcons.qr,
-                  color: const Color(0xFF8B5CF6),
-                  size: 24.sp,
+                child: Center(
+                  child: AppIcon(AppIcons.qr, color: scheme.primary, size: 24.sp),
                 ),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 14.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Join Event',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Text(
-                      'Scan QR code to join as staff',
-                      style: TextStyle(
-                        color: Colors.grey[400],
-                        fontSize: 12.sp,
-                      ),
-                    ),
+                    Text('Join an event', style: theme.textTheme.titleMedium),
+                    SizedBox(height: 2.h),
+                    Text("Scan the organizer's invite code",
+                        style: theme.textTheme.bodySmall),
                   ],
                 ),
               ),
             ],
           ),
-          SizedBox(height: 16.h),
-
-          // Description
-          Text(
-            'Scan the QR code provided by the event organizer to join the event as a staff member.',
-            style: TextStyle(
-              color: Colors.grey[300],
-              fontSize: 14.sp,
-              height: 1.4,
-            ),
-          ),
-          SizedBox(height: 20.h),
-
-          // Scan Button
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => _scanQRCode(context),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF8B5CF6),
-                foregroundColor: Colors.white,
-                padding: EdgeInsets.symmetric(vertical: 14.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                elevation: 0,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AppIcon(
-                    AppIcons.qr,
-                    size: 20.sp,
-                  ),
-                  SizedBox(width: 8.w),
-                  Text(
-                    'Scan QR Code',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          SizedBox(height: 18.h),
+          AppButton(
+            label: 'Scan invite code',
+            icon: AppIcons.scan,
+            variant: AppButtonVariant.accent,
+            onPressed: () => _scanQRCode(context),
           ),
         ],
       ),
@@ -150,9 +97,7 @@ class JoinEventQRScannerWidget extends StatelessWidget {
         context: context,
         barrierDismissible: false,
         builder: (context) => const Center(
-          child: CircularProgressIndicator(
-            color: Color(0xFF8B5CF6),
-          ),
+          child: SpinKitLoadingWidget(color: AppColors.accent),
         ),
       );
 
@@ -192,90 +137,69 @@ class JoinEventQRScannerWidget extends StatelessWidget {
   }
 
   void _showJoinSuccessDialog(BuildContext context, dynamic joinResult) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF2A1B3D),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        title: Row(
-          children: [
-            AppIcon(
-              AppIcons.checkCircle,
-              color: Colors.green,
-              size: 24.sp,
-            ),
-            SizedBox(width: 8.w),
-            Text(
-              'Joined Successfully!',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w600,
+      builder: (context) => Dialog(
+        backgroundColor: scheme.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 64.w,
+                height: 64.w,
+                decoration: BoxDecoration(
+                  color: AppColors.success.withValues(alpha: 0.14),
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: AppIcon(AppIcons.checkCircle,
+                      color: AppColors.success,
+                      size: 34.sp,
+                      weight: AppIconWeight.fill),
+                ),
               ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'You have successfully joined the event as a staff member.',
-              style: TextStyle(
-                color: Colors.grey[300],
-                fontSize: 14.sp,
+              SizedBox(height: 16.h),
+              Text("You're in!", style: theme.textTheme.titleLarge),
+              SizedBox(height: 6.h),
+              Text(
+                'You have joined this event as a staff member.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: scheme.onSurfaceVariant),
               ),
-            ),
-            SizedBox(height: 16.h),
-            Container(
-              padding: EdgeInsets.all(12.w),
-              decoration: BoxDecoration(
-                color: const Color(0xFF1A0B2E),
-                borderRadius: BorderRadius.circular(8.r),
+              SizedBox(height: 18.h),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(14.w),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(18.r),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${joinResult.eventTitle}',
+                        style: theme.textTheme.titleSmall),
+                    SizedBox(height: 2.h),
+                    Text('Role: ${joinResult.role}',
+                        style: theme.textTheme.bodySmall),
+                  ],
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Event: ${joinResult.eventTitle}',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    'Role: ${joinResult.role}',
-                    style: TextStyle(
-                      color: const Color(0xFF8B5CF6),
-                      fontSize: 12.sp,
-                    ),
-                  ),
-                ],
+              SizedBox(height: 20.h),
+              AppButton(
+                label: 'Continue',
+                onPressed: () => Navigator.pop(context),
               ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              // Refresh the staff home screen to show the new event
-              // You might want to trigger a refresh event here
-            },
-            child: Text(
-              'OK',
-              style: TextStyle(
-                color: const Color(0xFF8B5CF6),
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

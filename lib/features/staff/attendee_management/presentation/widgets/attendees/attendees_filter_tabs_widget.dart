@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/staff/attendee_management/domain/entities/attendee_entity.dart';
 
+/// Pill chips: All · Checked in · Waiting.
 class AttendeesFilterTabsWidget extends StatelessWidget {
   final AttendeeStatus? selectedStatus;
   final void Function(AttendeeStatus?) onStatusFilter;
@@ -14,72 +15,60 @@ class AttendeesFilterTabsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    
-    return Container(
-      padding: EdgeInsets.all(4.w),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(12.r),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildFilterTab(
-              context: context,
-              title: 'All',
-              isSelected: selectedStatus == null,
-              onTap: () => onStatusFilter(null),
-            ),
-          ),
-          Expanded(
-            child: _buildFilterTab(
-              context: context,
-              title: 'Checked In',
-              isSelected: selectedStatus == AttendeeStatus.checkedIn,
-              onTap: () => onStatusFilter(AttendeeStatus.checkedIn),
-            ),
-          ),
-          Expanded(
-            child: _buildFilterTab(
-              context: context,
-              title: 'Registered',
-              isSelected: selectedStatus == AttendeeStatus.registered,
-              onTap: () => onStatusFilter(AttendeeStatus.registered),
-            ),
-          ),
-        ],
-      ),
+    return Row(
+      children: [
+        _Chip(
+          label: 'All',
+          selected: selectedStatus == null,
+          onTap: () => onStatusFilter(null),
+        ),
+        SizedBox(width: 8.w),
+        _Chip(
+          label: 'Checked in',
+          selected: selectedStatus == AttendeeStatus.checkedIn,
+          onTap: () => onStatusFilter(AttendeeStatus.checkedIn),
+        ),
+        SizedBox(width: 8.w),
+        _Chip(
+          label: 'Waiting',
+          selected: selectedStatus == AttendeeStatus.registered,
+          onTap: () => onStatusFilter(AttendeeStatus.registered),
+        ),
+      ],
     );
   }
+}
 
-  Widget _buildFilterTab({
-    required BuildContext context,
-    required String title,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
+class _Chip extends StatelessWidget {
+  const _Chip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+    final scheme = theme.colorScheme;
+
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
         decoration: BoxDecoration(
-          color: isSelected 
-              ? theme.colorScheme.primary
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(8.r),
+          color: selected ? scheme.primary : scheme.surface,
+          borderRadius: BorderRadius.circular(22.r),
         ),
         child: Text(
-          title,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: isSelected 
-                ? theme.colorScheme.onPrimary
-                : theme.colorScheme.onSurface.withValues(alpha: 0.7),
-            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+          label,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
           ),
-          textAlign: TextAlign.center,
         ),
       ),
     );

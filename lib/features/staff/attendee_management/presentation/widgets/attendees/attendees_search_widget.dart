@@ -15,25 +15,37 @@ class AttendeesSearchWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
-    return TextField(
-      controller: controller,
-      onChanged: onSearch,
-      style: theme.textTheme.bodyMedium,
-      decoration: InputDecoration(
-        hintText: 'Search by name, email, or ticket ID...',
-        hintStyle: theme.textTheme.bodyMedium?.copyWith(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-        ),
-        prefixIcon: AppIcon(
-          AppIcons.search,
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-        ),
-        filled: true,
-        fillColor: theme.colorScheme.surface,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.r),
-          borderSide: BorderSide.none,
+    final scheme = theme.colorScheme;
+    final radius = BorderRadius.circular(32.r);
+    OutlineInputBorder none() =>
+        OutlineInputBorder(borderRadius: radius, borderSide: BorderSide.none);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 5,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: TextField(
+        controller: controller,
+        onChanged: onSearch,
+        style: theme.textTheme.bodyMedium,
+        decoration: InputDecoration(
+          hintText: 'Search name, email or ticket ID',
+          fillColor: scheme.surface,
+          prefixIcon: Padding(
+            padding: EdgeInsets.only(left: 6.w),
+            child: AppIcon(AppIcons.search,
+                size: 20.sp, color: scheme.onSurfaceVariant),
+          ),
+          border: none(),
+          enabledBorder: none(),
+          focusedBorder: none(),
         ),
       ),
     );

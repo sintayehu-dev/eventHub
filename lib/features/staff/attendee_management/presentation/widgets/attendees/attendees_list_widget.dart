@@ -1,4 +1,5 @@
 import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/widgets/floating_pill_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:eventhub/features/staff/attendee_management/domain/entities/attendee_entity.dart';
@@ -51,7 +52,7 @@ class AttendeesListWidget extends StatelessWidget {
     }
 
     return ListView.separated(
-      padding: EdgeInsets.only(bottom: 90.h),
+      padding: EdgeInsets.only(bottom: FloatingPillNavigationBar.clearance(context)),
       itemCount: attendees.length,
       separatorBuilder: (context, index) => SizedBox(height: 12.h),
       itemBuilder: (context, index) {

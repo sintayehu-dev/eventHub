@@ -1,4 +1,8 @@
+import 'package:eventhub/core/presentation/widgets/app_icon.dart';
+import 'package:eventhub/core/theme/app_colors.dart';
+import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -49,33 +53,8 @@ class _QRScannerViewState extends State<QRScannerView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
     return Scaffold(
-      backgroundColor: colorScheme.surface,
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'QR Scanner',
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: colorScheme.onSurface,
-              ),
-            ),
-            Text(
-              widget.eventTitle,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurface.withValues(alpha: 0.7),
-              ),
-            ),
-          ],
-        ),
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
-        elevation: 0,
-      ),
+      backgroundColor: AppColors.primaryDark,
       body: BlocListener<TicketScannerBloc, TicketScannerState>(
         listener: (context, state) {
           if (state.isScanning) {
@@ -111,25 +90,66 @@ class _QRScannerViewState extends State<QRScannerView> {
             );
           }
         },
-        child: Column(
+        child: Stack(
+          fit: StackFit.expand,
           children: [
-            Expanded(
-              flex: 3,
-              child: _controller != null
-                  ? BlocBuilder<TicketScannerBloc, TicketScannerState>(
-                      builder: (context, state) {
-                        return ScannerViewWidget(
-                          controller: _controller!,
-                          onQRCodeDetected: _onQRCodeDetected,
-                          isScanning: _isScanning,
-                          statusIndicator: ScannerStatusIndicatorWidget(state: state),
-                        );
-                      },
-                    )
-                  : const Center(child: CircularProgressIndicator()),
+            if (_controller != null)
+              BlocBuilder<TicketScannerBloc, TicketScannerState>(
+                builder: (context, state) {
+                  return ScannerViewWidget(
+                    controller: _controller!,
+                    onQRCodeDetected: _onQRCodeDetected,
+                    isScanning: _isScanning,
+                    statusIndicator: ScannerStatusIndicatorWidget(state: state),
+                  );
+                },
+              )
+            else
+              const Center(child: SpinKitLoadingWidget(color: AppColors.white)),
+            SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
+                child: Row(
+                  children: [
+                    _CircleButton(icon: AppIcons.close, onTap: _goToDashboard),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Scan tickets',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(color: AppColors.white),
+                          ),
+                          Text(
+                            widget.eventTitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color:
+                                      AppColors.white.withValues(alpha: 0.75),
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    _CircleButton(
+                      icon: AppIcons.lightning,
+                      onTap: () => _controller?.toggleTorch(),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            Expanded(
-              flex: 1,
+            Align(
+              alignment: Alignment.bottomCenter,
               child: ScannerControlsWidget(
                 onReset: _resetScanner,
                 onGoToDashboard: _goToDashboard,
@@ -181,5 +201,30 @@ class _QRScannerViewState extends State<QRScannerView> {
   void _goToDashboard() {
     // Navigate back or to a placeholder dashboard
     context.pop();
+  }
+}
+
+class _CircleButton extends StatelessWidget {
+  const _CircleButton({required this.icon, required this.onTap});
+
+  final Object icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 44.w,
+        height: 44.w,
+        decoration: BoxDecoration(
+          color: AppColors.white.withValues(alpha: 0.16),
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: AppIcon(icon, size: 20.sp, color: AppColors.white),
+        ),
+      ),
+    );
   }
 }

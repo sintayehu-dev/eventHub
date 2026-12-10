@@ -4,7 +4,6 @@ import 'package:eventhub/core/presentation/main/staff_shell_page.dart';
 import 'package:eventhub/features/staff/ticket_scanner/presentation/pages/staff_home_screen.dart';
 import 'package:eventhub/features/staff/ticket_scanner/presentation/pages/qr_scanner_screen.dart';
 import 'package:eventhub/features/staff/attendee_management/presentation/pages/staff_attendees_screen.dart';
-import 'package:eventhub/features/staff/reports/presentation/pages/staff_reports_screen.dart';
 import 'package:eventhub/features/staff/profile/presentation/pages/staff_profile_screen.dart';
 
 List<RouteBase> staffRoutes() => [
@@ -34,17 +33,7 @@ List<RouteBase> staffRoutes() => [
             ),
           ],
         ),
-        // Staff Reports Branch (index 2)
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              name: RouteName.staffReports,
-              path: '/staff/reports',
-              builder: (context, state) => const StaffReportsScreen(),
-            ),
-          ],
-        ),
-        // Staff Profile Branch (index 3)
+        // Staff Profile Branch (index 2)
         StatefulShellBranch(
           routes: [
             GoRoute(
