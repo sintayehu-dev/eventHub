@@ -100,6 +100,8 @@ class EventBannerSection extends StatelessWidget {
   }
 
   Future<void> _selectImage(BuildContext context) async {
+    // Stop the last typed field from taking focus back when the sheet closes.
+    FocusManager.instance.primaryFocus?.unfocus();
     final imagePickerService = getIt<ImagePickerService>();
     final imagePath = await imagePickerService.showImageSourceSelectionDialog(
       context,
@@ -108,6 +110,10 @@ class EventBannerSection extends StatelessWidget {
       maxHeight: 800,
       imageQuality: 90,
     );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusManager.instance.primaryFocus?.unfocus();
+    });
 
     if (imagePath != null) {
       onImageSelected(imagePath);

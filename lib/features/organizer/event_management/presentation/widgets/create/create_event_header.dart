@@ -12,7 +12,7 @@ class CreateEventHeader extends StatelessWidget {
       leading: Padding(
         padding: EdgeInsets.only(left: 20.w),
         child: Center(
-          child: AppBackButton(onPressed: () => Navigator.of(context).pop()),
+          child: AppBackButton(onPressed: () => Navigator.of(context).maybePop()),
         ),
       ),
       title: const Text('Create event'),

@@ -2,13 +2,17 @@ import 'package:eventhub/core/presentation/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:eventhub/core/di/dependancy_manager.dart';
 import 'package:eventhub/core/presentation/widgets/app_button.dart';
+import 'package:eventhub/core/presentation/widgets/confirm_sheet.dart';
 import 'package:eventhub/core/utils/app_helpers.dart';
-import 'package:eventhub/core/widgets/spinkit_loading_widget.dart';
 import 'package:eventhub/features/auth/domain/user/user_service.dart';
 import 'package:eventhub/features/organizer/event_management/application/event_management/bloc/event_management_bloc.dart';
+import 'package:eventhub/features/organizer/event_management/domain/entities/event_category_description.dart';
 import 'package:eventhub/features/organizer/event_management/domain/entities/event_entity.dart';
+import 'package:eventhub/features/organizer/event_management/infrastructure/services/osm_geocoding_service.dart';
+import 'package:eventhub/features/organizer/event_management/presentation/pages/location_picker_screen.dart';
 import 'package:eventhub/features/organizer/event_management/presentation/widgets/create/staff_creation_widget.dart';
 import 'package:eventhub/features/organizer/event_management/presentation/widgets/create/event_basic_info_section.dart';
 import 'package:eventhub/features/organizer/event_management/presentation/widgets/create/event_banner_section.dart';
@@ -48,6 +52,11 @@ class _CreateEventViewState extends State<CreateEventView> {
   TimeOfDay? _selectedTime;
   EventCategory? _selectedCategory;
   String? _selectedImagePath;
+  LatLng? _pickedPoint;
+
+  /// The description we filled in from the category, so we only ever replace
+  /// our own text and never something the organizer wrote.
+  String? _autoDescription;
 
   // Ticket Types Management
   final List<TicketTypeData> _ticketTypes = [];
@@ -60,7 +69,43 @@ class _CreateEventViewState extends State<CreateEventView> {
   String? _categoryError;
   String? _dateTimeError;
   final Map<int, String> _ticketTypeErrors = {};
-  final Map<int, String> _staffMemberErrors = {};
+
+  // One key per section so we can scroll to whichever one has an error.
+  final _basicKey = GlobalKey();
+  final _locationKey = GlobalKey();
+  final _ticketsKey = GlobalKey();
+  final _staffKey = GlobalKey();
+  final _capacityKey = GlobalKey();
+
+  /// True once the organizer has typed or picked anything worth keeping.
+  bool get _isDirty =>
+      _titleController.text.trim().isNotEmpty ||
+      _descriptionController.text.trim().isNotEmpty ||
+      _locationController.text.trim().isNotEmpty ||
+      _capacityController.text.trim().isNotEmpty ||
+      _selectedCategory != null ||
+      _selectedDate != null ||
+      _selectedTime != null ||
+      _selectedImagePath != null ||
+      _pickedPoint != null ||
+      _staffMembers.isNotEmpty;
+
+  Future<void> _onBackPressed() async {
+    if (!_isDirty) {
+      Navigator.of(context).pop();
+      return;
+    }
+    final discard = await showConfirmSheet(
+      context,
+      title: 'Discard this event?',
+      message: "You haven't created it yet. Your changes will be lost.",
+      confirmLabel: 'Discard',
+      cancelLabel: 'Keep editing',
+      icon: AppIcons.warning,
+      destructive: true,
+    );
+    if (discard && mounted) Navigator.of(context).pop();
+  }
 
   @override
   void initState() {
@@ -93,8 +138,6 @@ class _CreateEventViewState extends State<CreateEventView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     return BlocListener<EventManagementBloc, EventManagementState>(
       listenWhen: (previous, current) {
@@ -123,33 +166,35 @@ class _CreateEventViewState extends State<CreateEventView> {
           Navigator.of(context).pop();
         }
       },
-      child: Scaffold(
-        appBar: const PreferredSize(
-          preferredSize: Size.fromHeight(kToolbarHeight),
-          child: CreateEventHeader(),
-        ),
-        body: BlocBuilder<EventManagementBloc, EventManagementState>(
-          builder: (context, state) {
-            final isLoading = state.isCreating;
+      child: PopScope(
+        // Back always goes through _onBackPressed so unsaved work isn't lost.
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _onBackPressed();
+        },
+        child: Scaffold(
+          appBar: const PreferredSize(
+            preferredSize: Size.fromHeight(kToolbarHeight),
+            child: CreateEventHeader(),
+          ),
+          body: BlocBuilder<EventManagementBloc, EventManagementState>(
+            builder: (context, state) {
+              final isLoading = state.isCreating;
+              final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
 
-            return Stack(
-              children: [
-                Column(
+              // The button shows the loader; block edits while creating.
+              return AbsorbPointer(
+                absorbing: isLoading,
+                child: Column(
                   children: [
                     Expanded(child: _buildForm(context)),
-                    _buildBottomBar(context),
+                    // Give the fields the space while the keyboard is open.
+                    if (!keyboardOpen) _buildBottomBar(context, isLoading),
                   ],
                 ),
-                if (isLoading)
-                  Container(
-                    color: colorScheme.surface.withValues(alpha: 0.8),
-                    child: const Center(
-                      child: SpinKitLoadingWidget(),
-                    ),
-                  ),
-              ],
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -163,22 +208,26 @@ class _CreateEventViewState extends State<CreateEventView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            EventBasicInfoSection(
-              titleController: _titleController,
-              descriptionController: _descriptionController,
-              selectedCategory: _selectedCategory?.displayName,
-              categories:
-                  EventCategory.values.map((e) => e.displayName).toList(),
-              onCategoryChanged: (newValue) {
-                setState(() {
-                  _selectedCategory = EventCategory.values.firstWhere(
-                    (e) => e.displayName == newValue,
-                  );
-                  _categoryError =
-                      null; // Clear error when category is selected
-                });
-              },
-              categoryError: _showValidationErrors ? _categoryError : null,
+            KeyedSubtree(
+              key: _basicKey,
+              child: EventBasicInfoSection(
+                titleController: _titleController,
+                descriptionController: _descriptionController,
+                selectedCategory: _selectedCategory?.displayName,
+                categories:
+                    EventCategory.values.map((e) => e.displayName).toList(),
+                onCategoryChanged: (newValue) {
+                  setState(() {
+                    _selectedCategory = EventCategory.values.firstWhere(
+                      (e) => e.displayName == newValue,
+                    );
+                    _categoryError =
+                        null; // Clear error when category is selected
+                    _applySuggestedDescription(_selectedCategory!);
+                  });
+                },
+                categoryError: _showValidationErrors ? _categoryError : null,
+              ),
             ),
             SizedBox(height: 16.h),
             EventBannerSection(
@@ -190,35 +239,50 @@ class _CreateEventViewState extends State<CreateEventView> {
               },
             ),
             SizedBox(height: 16.h),
-            EventLocationDateTimeSection(
-              locationController: _locationController,
-              selectedDate: _selectedDate,
-              selectedTime: _selectedTime,
-              onSelectDate: () => _selectDate(context),
-              onSelectTime: () => _selectTime(context),
-              dateTimeError: _showValidationErrors ? _dateTimeError : null,
-            ),
-            SizedBox(height: 16.h),
-            TicketTypesSection(
-              ticketTypes: _ticketTypes,
-              onAddTicketType: _addTicketType,
-              onRemoveTicketType: _removeTicketType,
-            ),
-            SizedBox(height: 16.h),
-            _StaffCard(
-              child: StaffCreationWidget(
-                initialStaffMembers: _staffMembers,
-                onStaffMembersChanged: (staffMembers) {
-                  setState(() {
-                    _staffMembers.clear();
-                    _staffMembers.addAll(staffMembers);
-                  });
-                },
+            KeyedSubtree(
+              key: _locationKey,
+              child: EventLocationDateTimeSection(
+                locationController: _locationController,
+                selectedDate: _selectedDate,
+                selectedTime: _selectedTime,
+                onSelectDate: () => _selectDate(context),
+                onSelectTime: () => _selectTime(context),
+                onPickOnMap: _pickOnMap,
+                pickedPoint: _pickedPoint,
+                dateTimeError: _showValidationErrors ? _dateTimeError : null,
               ),
             ),
             SizedBox(height: 16.h),
-            EventCapacitySection(
-              capacityController: _capacityController,
+            KeyedSubtree(
+              key: _ticketsKey,
+              child: TicketTypesSection(
+                ticketTypes: _ticketTypes,
+                onAddTicketType: _addTicketType,
+                onRemoveTicketType: _removeTicketType,
+                errors: _ticketTypeErrors,
+              ),
+            ),
+            SizedBox(height: 16.h),
+            KeyedSubtree(
+              key: _staffKey,
+              child: _StaffCard(
+                child: StaffCreationWidget(
+                  initialStaffMembers: _staffMembers,
+                  onStaffMembersChanged: (staffMembers) {
+                    setState(() {
+                      _staffMembers.clear();
+                      _staffMembers.addAll(staffMembers);
+                    });
+                  },
+                ),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            KeyedSubtree(
+              key: _capacityKey,
+              child: EventCapacitySection(
+                capacityController: _capacityController,
+              ),
             ),
             SizedBox(height: 20.h),
           ],
@@ -227,7 +291,7 @@ class _CreateEventViewState extends State<CreateEventView> {
     );
   }
 
-  Widget _buildBottomBar(BuildContext context) {
+  Widget _buildBottomBar(BuildContext context, bool isLoading) {
     final scheme = Theme.of(context).colorScheme;
 
     return Container(
@@ -252,33 +316,63 @@ class _CreateEventViewState extends State<CreateEventView> {
         label: 'Create event',
         icon: AppIcons.arrowRight,
         variant: AppButtonVariant.accent,
+        isLoading: isLoading,
         onPressed: () => _createEvent(context),
       ),
     );
   }
 
-  Future<void> _selectDate(BuildContext context) async {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+  /// Fills the description with a short line for [category], unless the
+  /// organizer has already written their own.
+  void _applySuggestedDescription(EventCategory category) {
+    final current = _descriptionController.text.trim();
+    final untouched = current.isEmpty || current == _autoDescription;
+    if (!untouched) return;
+    final suggestion = category.suggestedDescription;
+    _descriptionController.text = suggestion;
+    _autoDescription = suggestion;
+  }
 
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now().add(const Duration(days: 1)),
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
-      builder: (context, child) {
-        return Theme(
-          data: theme.copyWith(
-            colorScheme: colorScheme.copyWith(
-              primary: colorScheme.primary,
-              onPrimary: colorScheme.onPrimary,
-              surface: colorScheme.surface,
-              onSurface: colorScheme.onSurface,
-            ),
-          ),
-          child: child!,
-        );
-      },
+  /// Runs [action] (a picker, sheet or page) with no text field focused.
+  ///
+  /// Flutter gives focus back to the last field when a route closes, which
+  /// would reopen the keyboard and scroll the page up to that field. So focus
+  /// is cleared before opening and again once we are back.
+  Future<T?> _withoutFocus<T>(Future<T?> Function() action) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final result = await action();
+    if (mounted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        FocusManager.instance.primaryFocus?.unfocus();
+      });
+    }
+    return result;
+  }
+
+  Future<void> _pickOnMap() async {
+    final picked = await _withoutFocus(
+      () => Navigator.of(context).push<PickedLocation>(
+        MaterialPageRoute(
+          builder: (_) => LocationPickerScreen(initial: _pickedPoint),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _pickedPoint = picked.latLng;
+      _locationController.text = picked.address;
+    });
+  }
+
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime? picked = await _withoutFocus(
+      () => showDatePicker(
+        context: context,
+        initialDate:
+            _selectedDate ?? DateTime.now().add(const Duration(days: 1)),
+        firstDate: DateTime.now(),
+        lastDate: DateTime.now().add(const Duration(days: 365)),
+      ),
     );
     if (picked != null && picked != _selectedDate) {
       setState(() {
@@ -289,25 +383,12 @@ class _CreateEventViewState extends State<CreateEventView> {
   }
 
   Future<void> _selectTime(BuildContext context) async {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    final TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-      builder: (context, child) {
-        return Theme(
-          data: theme.copyWith(
-            colorScheme: colorScheme.copyWith(
-              primary: colorScheme.primary,
-              onPrimary: colorScheme.onPrimary,
-              surface: colorScheme.surface,
-              onSurface: colorScheme.onSurface,
-            ),
-          ),
-          child: child!,
-        );
-      },
+    final TimeOfDay? picked = await _withoutFocus(
+      () => showTimePicker(
+        context: context,
+        // Most events start in the evening, so begin there.
+        initialTime: _selectedTime ?? const TimeOfDay(hour: 18, minute: 0),
+      ),
     );
     if (picked != null && picked != _selectedTime) {
       setState(() {
@@ -345,12 +426,14 @@ class _CreateEventViewState extends State<CreateEventView> {
       _categoryError = null;
       _dateTimeError = null;
       _ticketTypeErrors.clear();
-      _staffMemberErrors.clear();
     });
 
     // Validate form fields
     if (!_formKey.currentState!.validate()) {
-      _scrollToFirstError();
+      // The text validators live in the first two sections.
+      final basicMissing = _titleController.text.trim().isEmpty ||
+          _descriptionController.text.trim().isEmpty;
+      _scrollTo(basicMissing ? _basicKey : _locationKey);
       return;
     }
 
@@ -360,7 +443,7 @@ class _CreateEventViewState extends State<CreateEventView> {
         _categoryError = 'Please select an event category';
       });
       AppHelpers.showErrorSnackBar(context, 'Please select an event category');
-      _scrollToFirstError();
+      _scrollTo(_basicKey);
       return;
     }
 
@@ -371,79 +454,90 @@ class _CreateEventViewState extends State<CreateEventView> {
       });
       AppHelpers.showErrorSnackBar(
           context, 'Please select event date and time');
-      _scrollToFirstError();
+      _scrollTo(_locationKey);
+      return;
+    }
+
+    // The event must start in the future.
+    final startsAt = DateTime(
+      _selectedDate!.year,
+      _selectedDate!.month,
+      _selectedDate!.day,
+      _selectedTime!.hour,
+      _selectedTime!.minute,
+    );
+    if (!startsAt.isAfter(DateTime.now())) {
+      setState(() {
+        _dateTimeError = 'Pick a start time in the future';
+      });
+      AppHelpers.showErrorSnackBar(context, 'Pick a start time in the future');
+      _scrollTo(_locationKey);
       return;
     }
 
     // Validate ticket types
-    bool hasTicketError = false;
+    // Keep the first problem found for each ticket and show it on that card.
+    final ticketErrors = <int, String>{};
     for (int i = 0; i < _ticketTypes.length; i++) {
       final ticketType = _ticketTypes[i];
+      final price = double.tryParse(ticketType.priceController.text.trim());
+      final quantity = int.tryParse(ticketType.quantityController.text.trim());
       if (ticketType.nameController.text.trim().isEmpty) {
-        setState(() {
-          _ticketTypeErrors[i] = 'Ticket name is required';
-        });
-        hasTicketError = true;
-      }
-      if (ticketType.priceController.text.trim().isEmpty ||
-          double.tryParse(ticketType.priceController.text) == null) {
-        setState(() {
-          _ticketTypeErrors[i] = 'Valid price is required';
-        });
-        hasTicketError = true;
-      }
-      if (ticketType.quantityController.text.trim().isEmpty ||
-          int.tryParse(ticketType.quantityController.text) == null ||
-          int.parse(ticketType.quantityController.text) <= 0) {
-        setState(() {
-          _ticketTypeErrors[i] = 'Valid quantity is required';
-        });
-        hasTicketError = true;
+        ticketErrors[i] = 'Ticket name is required';
+      } else if (price == null || price < 0) {
+        ticketErrors[i] = 'Enter a valid price (0 for free)';
+      } else if (quantity == null || quantity <= 0) {
+        ticketErrors[i] = 'Quantity must be at least 1';
       }
     }
 
-    if (hasTicketError) {
-      AppHelpers.showErrorSnackBar(context, 'Please fix ticket type errors');
-      _scrollToFirstError();
+    if (ticketErrors.isNotEmpty) {
+      setState(() => _ticketTypeErrors.addAll(ticketErrors));
+      AppHelpers.showErrorSnackBar(context, 'Please fix the highlighted ticket');
+      _scrollTo(_ticketsKey);
       return;
     }
 
     // Validate staff members
-    bool hasStaffError = false;
     for (int i = 0; i < _staffMembers.length; i++) {
       final staffMember = _staffMembers[i];
+      String? problem;
       if (staffMember.name.trim().isEmpty) {
-        setState(() {
-          _staffMemberErrors[i] = 'Staff name is required';
-        });
-        hasStaffError = true;
-      }
-      if (staffMember.email.trim().isEmpty) {
-        setState(() {
-          _staffMemberErrors[i] = 'Staff email is required';
-        });
-        hasStaffError = true;
+        problem = 'name is required';
+      } else if (staffMember.email.trim().isEmpty) {
+        problem = 'email is required';
       } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
           .hasMatch(staffMember.email.trim())) {
-        setState(() {
-          _staffMemberErrors[i] = 'Valid email is required';
-        });
-        hasStaffError = true;
+        problem = 'enter a valid email';
       }
-    }
-
-    if (hasStaffError) {
-      AppHelpers.showErrorSnackBar(context, 'Please fix staff member errors');
-      _scrollToFirstError();
-      return;
+      if (problem != null) {
+        AppHelpers.showErrorSnackBar(
+            context, 'Staff member ${i + 1}: $problem');
+        _scrollTo(_staffKey);
+        return;
+      }
     }
 
     // Validate capacity
-    final capacity = int.tryParse(_capacityController.text);
+    final capacity = int.tryParse(_capacityController.text.trim());
     if (capacity == null || capacity <= 0) {
       AppHelpers.showErrorSnackBar(
           context, 'Please enter a valid event capacity');
-      _scrollToFirstError();
+      _scrollTo(_capacityKey);
+      return;
+    }
+
+    // Capacity must cover every ticket on sale.
+    final totalTickets = _ticketTypes.fold<int>(
+      0,
+      (sum, t) => sum + (int.tryParse(t.quantityController.text.trim()) ?? 0),
+    );
+    if (totalTickets > capacity) {
+      AppHelpers.showErrorSnackBar(
+        context,
+        'Capacity ($capacity) is lower than the $totalTickets tickets on sale',
+      );
+      _scrollTo(_capacityKey);
       return;
     }
 
@@ -487,6 +581,13 @@ class _CreateEventViewState extends State<CreateEventView> {
       ticketTypes: ticketTypeRequests,
       maxCapacity: capacity,
       staffMembers: staffMemberRequests,
+      // Venue coordinates, so attendees can later see the venue on a map.
+      metadata: _pickedPoint == null
+          ? null
+          : {
+              'latitude': _pickedPoint!.latitude,
+              'longitude': _pickedPoint!.longitude,
+            },
     );
 
     // Create the event
@@ -498,17 +599,17 @@ class _CreateEventViewState extends State<CreateEventView> {
         );
   }
 
-  void _scrollToFirstError() {
-    // Scroll to the first error field
-    // This is a simple implementation - you can enhance it
-    Future.delayed(const Duration(milliseconds: 100), () {
-      if (mounted) {
-        Scrollable.ensureVisible(
-          context,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-        );
-      }
+  /// Scrolls the section with [key] into view, after the error state rebuilds.
+  void _scrollTo(GlobalKey key) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = key.currentContext;
+      if (!mounted || target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        alignment: 0.05,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeInOutCubic,
+      );
     });
   }
 }

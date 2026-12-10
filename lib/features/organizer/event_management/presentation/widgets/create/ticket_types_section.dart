@@ -9,11 +9,15 @@ class TicketTypesSection extends StatelessWidget {
   final VoidCallback onAddTicketType;
   final Function(int) onRemoveTicketType;
 
+  /// First validation error for each ticket, keyed by ticket index.
+  final Map<int, String> errors;
+
   const TicketTypesSection({
     super.key,
     required this.ticketTypes,
     required this.onAddTicketType,
     required this.onRemoveTicketType,
+    this.errors = const {},
   });
 
   @override
@@ -60,6 +64,7 @@ class TicketTypesSection extends StatelessWidget {
       BuildContext context, int index, TicketTypeData ticketType) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final error = errors[index];
 
     return Container(
       margin:
@@ -68,6 +73,9 @@ class TicketTypesSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(22.r),
+        border: error == null
+            ? null
+            : Border.all(color: scheme.error, width: 1.2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,6 +142,22 @@ class TicketTypesSection extends StatelessWidget {
               ),
             ],
           ),
+          if (error != null) ...[
+            SizedBox(height: 10.h),
+            Row(
+              children: [
+                AppIcon(AppIcons.error, size: 16.sp, color: scheme.error),
+                SizedBox(width: 6.w),
+                Expanded(
+                  child: Text(
+                    error,
+                    style: theme.textTheme.labelMedium
+                        ?.copyWith(color: scheme.error),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
